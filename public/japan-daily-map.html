@@ -1292,7 +1292,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     transition: transform 160ms ease;
   }
 
-  #japan-daily-map .city-bubble.is-selected .city-bubble-chevron {
+  #japan-daily-map .city-bubble.is-expanded .city-bubble-chevron {
     transform: rotate(180deg);
   }
 
@@ -2108,6 +2108,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     stop: &quot;En-route stop&quot;
   };
   let selectedId = &quot;tokyo&quot;;
+  let expandedId = &quot;tokyo&quot;;
   let resizeFrame = null;
   let mapViewport = null;
   let mapWidth = 736;
@@ -2364,23 +2365,32 @@ html&gt;body{padding:0}&lt;/style&gt;
       detail.append(detailMeta, note, citySchedule);
 
       summary.addEventListener(&quot;click&quot;, () =&gt; {
-        selectStop(stop, { scrollBubble: false });
+        selectStop(stop, { scrollBubble: false, toggleBubble: true });
       });
       bubble.append(summary, detail);
       cityBubbleList.appendChild(bubble);
     });
   }
 
-  function selectStop(stop, { scrollBubble = true } = {}) {
+  function selectStop(stop, {
+    scrollBubble = true,
+    toggleBubble = false,
+    preserveExpanded = false
+  } = {}) {
     if (!stop) return;
     selectedId = stop.id;
+    if (!preserveExpanded) {
+      expandedId = toggleBubble &amp;&amp; expandedId === stop.id ? null : stop.id;
+    }
     cityBubbleList.querySelectorAll(&quot;.city-bubble&quot;).forEach((bubble) =&gt; {
       const isSelected = bubble.dataset.stopId === stop.id;
+      const isExpanded = bubble.dataset.stopId === expandedId;
       bubble.classList.toggle(&quot;is-selected&quot;, isSelected);
+      bubble.classList.toggle(&quot;is-expanded&quot;, isExpanded);
       const summary = bubble.querySelector(&quot;.city-bubble-summary&quot;);
       const detail = bubble.querySelector(&quot;.city-bubble-detail&quot;);
-      summary.setAttribute(&quot;aria-expanded&quot;, String(isSelected));
-      detail.hidden = !isSelected;
+      summary.setAttribute(&quot;aria-expanded&quot;, String(isExpanded));
+      detail.hidden = !isExpanded;
     });
     svg.querySelectorAll(&quot;.stop-link&quot;).forEach((node) =&gt; {
       node.classList.toggle(&quot;is-selected&quot;, node.dataset.stopId === stop.id);
@@ -2564,7 +2574,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       svg.appendChild(source);
 
       applyViewport();
-      selectStop(byId.get(selectedId), { scrollBubble: false });
+      selectStop(byId.get(selectedId), { scrollBubble: false, preserveExpanded: true });
     }
 
     const resizeObserver = new ResizeObserver(() =&gt; {

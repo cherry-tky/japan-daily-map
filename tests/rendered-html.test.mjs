@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const expectedSha256 =
-  "81158e11de61c0021c61833d7e2a9c801da51bf20c6966ed68ae89d5ffc71c1a";
+  "e78ada94cf3778831535ebf7256eacfe0c2bc857327614a01c3910161eb9bb10";
 const visualizationUrl = new URL(
   "../public/japan-daily-map.html",
   import.meta.url,
@@ -99,4 +99,5 @@ test("uses a full-screen map with expandable city bubbles", async () => {
   assert.match(srcdoc, /grid-template-columns:\s*minmax\(330px, 420px\)/);
   assert.match(srcdoc, /function buildCityBubbles\(\)/);
   assert.match(srcdoc, /aria-controls/);
+  assert.match(srcdoc, /toggleBubble && expandedId === stop\.id \? null : stop\.id/);
 });
