@@ -4,11 +4,21 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const expectedSha256 =
-  "39b159938c12f69915fd72b4264e6c4bb5b3611ae60b641d19d3a4543394ea5a";
+  "ed2ed96ff182ccc4a31aee42339d5bb709204b2f082818fdb0d9d7021a2854f2";
 const visualizationUrl = new URL(
   "../public/japan-daily-map.html",
   import.meta.url,
 );
+
+function decodeDataSrcdoc(html) {
+  const match = html.match(/data-srcdoc="([\s\S]*?)"><\/iframe>/i);
+  assert.ok(match, "expected a data-srcdoc visualization");
+  return match[1]
+    .replaceAll("&quot;", '"')
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">")
+    .replaceAll("&amp;", "&");
+}
 
 async function render() {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
@@ -38,7 +48,7 @@ async function render() {
   );
 }
 
-test("serves the supplied visualization unchanged at the site root", async () => {
+test("serves the interactive visualization unchanged at the site root", async () => {
   const response = await render();
   const body = Buffer.from(await response.arrayBuffer());
   const sha256 = createHash("sha256").update(body).digest("hex");
@@ -57,4 +67,23 @@ test("keeps the supplied CSP and sandboxed iframe", async () => {
   );
   assert.match(html, /<iframe[^>]+sandbox=["']allow-scripts["']/i);
   assert.equal((html.match(/<iframe\b/gi) ?? []).length, 1);
+});
+
+test("includes valid drag and zoom controls in the sandboxed map", async () => {
+  const html = await readFile(visualizationUrl, "utf8");
+  const srcdoc = decodeDataSrcdoc(html);
+
+  assert.match(srcdoc, /data-map-action="zoom-in"/);
+  assert.match(srcdoc, /data-map-action="zoom-out"/);
+  assert.match(srcdoc, /data-map-action="reset"/);
+  assert.match(srcdoc, /addEventListener\("wheel"/);
+  assert.match(srcdoc, /addEventListener\("pointerdown"/);
+  assert.match(srcdoc, /class: "map-viewport"/);
+
+  const scripts = [...srcdoc.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)];
+  for (const [, script] of scripts) {
+    if (script.trim()) {
+      Function(`return (async () => {\n${script}\n});`);
+    }
+  }
 });

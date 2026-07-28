@@ -1067,7 +1067,14 @@ html&gt;body{padding:0}&lt;/style&gt;
 
 &lt;div id=&quot;japan-daily-map&quot;&gt;
   &lt;div class=&quot;map-frame&quot;&gt;
-    &lt;svg class=&quot;route-map&quot; role=&quot;img&quot; aria-labelledby=&quot;japan-daily-map-title japan-daily-map-desc&quot;&gt;&lt;/svg&gt;
+    &lt;div class=&quot;map-toolbar&quot; role=&quot;group&quot; aria-label=&quot;Map zoom controls&quot;&gt;
+      &lt;button type=&quot;button&quot; data-map-action=&quot;zoom-out&quot; aria-label=&quot;Zoom out&quot;&gt;−&lt;/button&gt;
+      &lt;span id=&quot;japan-daily-map-zoom-level&quot; class=&quot;map-zoom-level&quot; aria-live=&quot;polite&quot;&gt;100%&lt;/span&gt;
+      &lt;button type=&quot;button&quot; data-map-action=&quot;zoom-in&quot; aria-label=&quot;Zoom in&quot;&gt;+&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;map-reset&quot; data-map-action=&quot;reset&quot;&gt;Reset&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;map-gesture-hint&quot;&gt;Drag to move • Scroll or pinch to zoom&lt;/div&gt;
+    &lt;svg class=&quot;route-map&quot; role=&quot;img&quot; tabindex=&quot;0&quot; aria-labelledby=&quot;japan-daily-map-title japan-daily-map-desc&quot;&gt;&lt;/svg&gt;
   &lt;/div&gt;
   &lt;div class=&quot;mobile-route text-small&quot;&gt;
     &lt;strong&gt;Route:&lt;/strong&gt; 1 Tokyo → 2 Kanazawa → 3 Takayama → 4 Kyoto → 5 Kinosaki → 6 Hiroshima → 7 Osaka&lt;br&gt;
@@ -1091,12 +1098,96 @@ html&gt;body{padding:0}&lt;/style&gt;
 
   #japan-daily-map .map-frame {
     position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
   }
 
   #japan-daily-map .route-map {
     display: block;
     width: 100%;
-    overflow: visible;
+    overflow: hidden;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    overscroll-behavior: contain;
+  }
+
+  #japan-daily-map .route-map.is-panning {
+    cursor: grabbing;
+  }
+
+  #japan-daily-map .map-toolbar {
+    position: absolute;
+    z-index: 3;
+    top: 0.6rem;
+    right: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--background) 90%, transparent);
+    box-shadow: 0 2px 10px color-mix(in srgb, var(--foreground) 12%, transparent);
+    backdrop-filter: blur(8px);
+  }
+
+  #japan-daily-map .map-toolbar button {
+    min-width: 2rem;
+    height: 2rem;
+    padding: 0 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius-md) - 2px);
+    color: var(--foreground);
+    background: var(--background);
+    font: inherit;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  #japan-daily-map .map-toolbar button:hover {
+    background: var(--muted);
+  }
+
+  #japan-daily-map .map-toolbar button:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  #japan-daily-map .map-toolbar button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  #japan-daily-map .map-toolbar .map-reset {
+    min-width: auto;
+    padding-inline: 0.65rem;
+    font-size: calc(var(--font-size-base) * 0.78);
+  }
+
+  #japan-daily-map .map-zoom-level {
+    min-width: 3.3rem;
+    color: var(--muted-foreground);
+    font-size: calc(var(--font-size-base) * 0.72);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  #japan-daily-map .map-gesture-hint {
+    position: absolute;
+    z-index: 2;
+    left: 0.6rem;
+    bottom: 0.55rem;
+    padding: 0.28rem 0.48rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--muted-foreground);
+    background: color-mix(in srgb, var(--background) 88%, transparent);
+    font-size: calc(var(--font-size-base) * 0.68);
+    pointer-events: none;
+    backdrop-filter: blur(6px);
   }
 
   #japan-daily-map .country {
@@ -1254,6 +1345,16 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
 
   @media (max-width: 480px) {
+    #japan-daily-map .map-toolbar {
+      top: 0.4rem;
+      right: 0.4rem;
+    }
+
+    #japan-daily-map .map-gesture-hint {
+      left: 0.4rem;
+      bottom: 0.4rem;
+    }
+
     #japan-daily-map .map-label,
     #japan-daily-map .label-leader {
       display: none;
@@ -1286,6 +1387,10 @@ html&gt;body{padding:0}&lt;/style&gt;
   const detailMeta = document.getElementById(&quot;japan-daily-map-detail-meta&quot;);
   const detailNote = document.getElementById(&quot;japan-daily-map-detail-note&quot;);
   const schedule = document.getElementById(&quot;japan-daily-map-schedule&quot;);
+  const zoomLevel = document.getElementById(&quot;japan-daily-map-zoom-level&quot;);
+  const zoomInButton = root.querySelector(&quot;[data-map-action='zoom-in']&quot;);
+  const zoomOutButton = root.querySelector(&quot;[data-map-action='zoom-out']&quot;);
+  const resetMapButton = root.querySelector(&quot;[data-map-action='reset']&quot;);
   const ns = &quot;http://www.w3.org/2000/svg&quot;;
 
   const days = [
@@ -1738,6 +1843,16 @@ html&gt;body{padding:0}&lt;/style&gt;
   };
   let selectedId = &quot;tokyo&quot;;
   let resizeFrame = null;
+  let mapViewport = null;
+  let mapWidth = 736;
+  let mapHeight = 470;
+  let zoomScale = 1;
+  let panX = 0;
+  let panY = 0;
+  const minZoom = 0.65;
+  const maxZoom = 5;
+  const activePointers = new Map();
+  let gesture = null;
 
   function svgElement(name, attributes = {}) {
     const node = document.createElementNS(ns, name);
@@ -1753,6 +1868,163 @@ html&gt;body{padding:0}&lt;/style&gt;
     if (text !== undefined) node.textContent = text;
     return node;
   }
+
+  function clampZoom(value) {
+    return Math.max(minZoom, Math.min(maxZoom, value));
+  }
+
+  function updateZoomControls() {
+    zoomLevel.textContent = `${Math.round(zoomScale * 100)}%`;
+    zoomInButton.disabled = zoomScale &gt;= maxZoom;
+    zoomOutButton.disabled = zoomScale &lt;= minZoom;
+  }
+
+  function applyViewport() {
+    if (mapViewport) {
+      mapViewport.setAttribute(&quot;transform&quot;, `translate(${panX} ${panY}) scale(${zoomScale})`);
+    }
+    updateZoomControls();
+  }
+
+  function clientToMapPoint(clientX, clientY) {
+    const bounds = svg.getBoundingClientRect();
+    return {
+      x: (clientX - bounds.left) * (mapWidth / Math.max(bounds.width, 1)),
+      y: (clientY - bounds.top) * (mapHeight / Math.max(bounds.height, 1))
+    };
+  }
+
+  function zoomTo(nextScale, clientX, clientY) {
+    const previousScale = zoomScale;
+    const clampedScale = clampZoom(nextScale);
+    if (Math.abs(clampedScale - previousScale) &lt; 0.0001) return;
+    const bounds = svg.getBoundingClientRect();
+    const focus = clientX === undefined || clientY === undefined
+      ? { x: mapWidth / 2, y: mapHeight / 2 }
+      : clientToMapPoint(clientX, clientY);
+    const ratio = clampedScale / previousScale;
+    panX = focus.x - (focus.x - panX) * ratio;
+    panY = focus.y - (focus.y - panY) * ratio;
+    zoomScale = clampedScale;
+    applyViewport();
+  }
+
+  function panByClientDelta(deltaX, deltaY) {
+    const bounds = svg.getBoundingClientRect();
+    panX += deltaX * (mapWidth / Math.max(bounds.width, 1));
+    panY += deltaY * (mapHeight / Math.max(bounds.height, 1));
+    applyViewport();
+  }
+
+  function resetViewport() {
+    zoomScale = 1;
+    panX = 0;
+    panY = 0;
+    applyViewport();
+  }
+
+  function pointerMetrics() {
+    const pointers = [...activePointers.values()];
+    if (pointers.length &lt; 2) return null;
+    const [first, second] = pointers;
+    return {
+      centerX: (first.x + second.x) / 2,
+      centerY: (first.y + second.y) / 2,
+      distance: Math.hypot(second.x - first.x, second.y - first.y)
+    };
+  }
+
+  zoomInButton.addEventListener(&quot;click&quot;, () =&gt; zoomTo(zoomScale * 1.25));
+  zoomOutButton.addEventListener(&quot;click&quot;, () =&gt; zoomTo(zoomScale / 1.25));
+  resetMapButton.addEventListener(&quot;click&quot;, resetViewport);
+
+  svg.addEventListener(&quot;wheel&quot;, (event) =&gt; {
+    event.preventDefault();
+    zoomTo(zoomScale * Math.exp(-event.deltaY * 0.0015), event.clientX, event.clientY);
+  }, { passive: false });
+
+  svg.addEventListener(&quot;dblclick&quot;, (event) =&gt; {
+    event.preventDefault();
+    zoomTo(zoomScale * 1.5, event.clientX, event.clientY);
+  });
+
+  svg.addEventListener(&quot;pointerdown&quot;, (event) =&gt; {
+    if (event.button !== 0 || event.target.closest(&quot;.stop-link&quot;)) return;
+    activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    svg.setPointerCapture(event.pointerId);
+    svg.classList.add(&quot;is-panning&quot;);
+    if (activePointers.size === 1) {
+      gesture = { mode: &quot;pan&quot;, lastX: event.clientX, lastY: event.clientY };
+    } else {
+      const metrics = pointerMetrics();
+      gesture = { mode: &quot;pinch&quot;, ...metrics };
+    }
+  });
+
+  svg.addEventListener(&quot;pointermove&quot;, (event) =&gt; {
+    if (!activePointers.has(event.pointerId)) return;
+    activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (activePointers.size === 1 &amp;&amp; gesture?.mode === &quot;pan&quot;) {
+      panByClientDelta(event.clientX - gesture.lastX, event.clientY - gesture.lastY);
+      gesture.lastX = event.clientX;
+      gesture.lastY = event.clientY;
+      return;
+    }
+    if (activePointers.size &gt;= 2) {
+      const metrics = pointerMetrics();
+      if (gesture?.mode === &quot;pinch&quot; &amp;&amp; gesture.distance &gt; 0) {
+        zoomTo(zoomScale * (metrics.distance / gesture.distance), metrics.centerX, metrics.centerY);
+        panByClientDelta(metrics.centerX - gesture.centerX, metrics.centerY - gesture.centerY);
+      }
+      gesture = { mode: &quot;pinch&quot;, ...metrics };
+    }
+  });
+
+  function endPointerGesture(event) {
+    if (!activePointers.has(event.pointerId)) return;
+    activePointers.delete(event.pointerId);
+    if (svg.hasPointerCapture(event.pointerId)) svg.releasePointerCapture(event.pointerId);
+    if (activePointers.size === 1) {
+      const remaining = [...activePointers.values()][0];
+      gesture = { mode: &quot;pan&quot;, lastX: remaining.x, lastY: remaining.y };
+    } else if (activePointers.size === 0) {
+      gesture = null;
+      svg.classList.remove(&quot;is-panning&quot;);
+    }
+  }
+
+  svg.addEventListener(&quot;pointerup&quot;, endPointerGesture);
+  svg.addEventListener(&quot;pointercancel&quot;, endPointerGesture);
+
+  svg.addEventListener(&quot;keydown&quot;, (event) =&gt; {
+    const panStep = 24;
+    if (event.key === &quot;+&quot; || event.key === &quot;=&quot;) {
+      event.preventDefault();
+      zoomTo(zoomScale * 1.25);
+    } else if (event.key === &quot;-&quot;) {
+      event.preventDefault();
+      zoomTo(zoomScale / 1.25);
+    } else if (event.key === &quot;0&quot;) {
+      event.preventDefault();
+      resetViewport();
+    } else if (event.key === &quot;ArrowLeft&quot;) {
+      event.preventDefault();
+      panX += panStep;
+      applyViewport();
+    } else if (event.key === &quot;ArrowRight&quot;) {
+      event.preventDefault();
+      panX -= panStep;
+      applyViewport();
+    } else if (event.key === &quot;ArrowUp&quot;) {
+      event.preventDefault();
+      panY += panStep;
+      applyViewport();
+    } else if (event.key === &quot;ArrowDown&quot;) {
+      event.preventDefault();
+      panY -= panStep;
+      applyViewport();
+    }
+  });
 
   function renderSchedule(stop) {
     schedule.replaceChildren();
@@ -1892,6 +2164,8 @@ html&gt;body{padding:0}&lt;/style&gt;
     function render() {
       const width = Math.max(320, Math.min(736, Math.round(root.clientWidth || 736)));
       const height = width &lt; 480 ? 520 : 470;
+      mapWidth = width;
+      mapHeight = height;
       svg.replaceChildren();
       svg.setAttribute(&quot;viewBox&quot;, `0 0 ${width} ${height}`);
       svg.setAttribute(&quot;width&quot;, width);
@@ -1903,6 +2177,8 @@ html&gt;body{padding:0}&lt;/style&gt;
       const desc = svgElement(&quot;desc&quot;, { id: &quot;japan-daily-map-desc&quot; });
       desc.textContent = &quot;Select any city, side trip, transfer stop or airport to show its detailed morning, afternoon, evening, food and practical plan.&quot;;
       svg.appendChild(desc);
+      mapViewport = svgElement(&quot;g&quot;, { class: &quot;map-viewport&quot; });
+      svg.appendChild(mapViewport);
 
       const framePoints = {
         type: &quot;FeatureCollection&quot;,
@@ -1921,7 +2197,7 @@ html&gt;body{padding:0}&lt;/style&gt;
           d: path(country)
         }));
       });
-      svg.appendChild(countryGroup);
+      mapViewport.appendChild(countryGroup);
 
       const sideGroup = svgElement(&quot;g&quot;, { &quot;aria-hidden&quot;: &quot;true&quot; });
       sideLinks.forEach(([fromId, toId]) =&gt; {
@@ -1933,9 +2209,9 @@ html&gt;body{padding:0}&lt;/style&gt;
           })
         }));
       });
-      svg.appendChild(sideGroup);
+      mapViewport.appendChild(sideGroup);
 
-      svg.appendChild(svgElement(&quot;path&quot;, {
+      mapViewport.appendChild(svgElement(&quot;path&quot;, {
         class: &quot;route-line&quot;,
         d: path({ type: &quot;LineString&quot;, coordinates: routeIds.map((id) =&gt; byId.get(id).coordinates) }),
         &quot;aria-hidden&quot;: &quot;true&quot;
@@ -1946,7 +2222,7 @@ html&gt;body{padding:0}&lt;/style&gt;
         const [x, y] = projection(stop.coordinates);
         addMarker(markerGroup, stop, x, y);
       });
-      svg.appendChild(markerGroup);
+      mapViewport.appendChild(markerGroup);
 
       const legendGroup = svgElement(&quot;g&quot;, { &quot;aria-hidden&quot;: &quot;true&quot; });
       addLegend(legendGroup);
@@ -1961,6 +2237,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       source.textContent = &quot;Coordinates: Wego • Boundaries: @d3-maps/atlas 110m&quot;;
       svg.appendChild(source);
 
+      applyViewport();
       selectStop(byId.get(selectedId));
     }
 
