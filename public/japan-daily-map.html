@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>japan-daily-map.html</title>
-<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;max-width:736px;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
+<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{width:100%;height:100%;margin:0;overflow:hidden}body{box-sizing:border-box;background:inherit}iframe{display:block;width:100%;height:100vh;margin:0;border:0}</style>
 </head>
 <body>
 <iframe id="codex-visualization" sandbox="allow-scripts" scrolling="no" referrerpolicy="no-referrer" title="japan-daily-map.html" data-srcdoc="&lt;!doctype html&gt;
@@ -1066,45 +1066,333 @@ html&gt;body{padding:0}&lt;/style&gt;
 &lt;/script&gt;
 
 &lt;div id=&quot;japan-daily-map&quot;&gt;
-  &lt;div class=&quot;map-frame&quot;&gt;
-    &lt;div class=&quot;map-toolbar&quot; role=&quot;group&quot; aria-label=&quot;Map zoom controls&quot;&gt;
-      &lt;button type=&quot;button&quot; data-map-action=&quot;zoom-out&quot; aria-label=&quot;Zoom out&quot;&gt;−&lt;/button&gt;
-      &lt;span id=&quot;japan-daily-map-zoom-level&quot; class=&quot;map-zoom-level&quot; aria-live=&quot;polite&quot;&gt;100%&lt;/span&gt;
-      &lt;button type=&quot;button&quot; data-map-action=&quot;zoom-in&quot; aria-label=&quot;Zoom in&quot;&gt;+&lt;/button&gt;
-      &lt;button type=&quot;button&quot; class=&quot;map-reset&quot; data-map-action=&quot;reset&quot;&gt;Reset&lt;/button&gt;
+  &lt;aside class=&quot;city-sidebar&quot; aria-label=&quot;Japan itinerary by city&quot;&gt;
+    &lt;header class=&quot;city-sidebar-header&quot;&gt;
+      &lt;div class=&quot;sidebar-eyebrow&quot;&gt;Japan • 25 days • 2 travellers&lt;/div&gt;
+      &lt;h1&gt;Your route, day by day&lt;/h1&gt;
+      &lt;p&gt;Select a city on the map or open a card to see what to visit, eat and do each day.&lt;/p&gt;
+      &lt;div class=&quot;route-key&quot; aria-label=&quot;Map marker legend&quot;&gt;
+        &lt;span&gt;&lt;i class=&quot;key-dot key-base&quot;&gt;&lt;/i&gt;Stay&lt;/span&gt;
+        &lt;span&gt;&lt;i class=&quot;key-dot key-side&quot;&gt;&lt;/i&gt;Side trip&lt;/span&gt;
+        &lt;span&gt;&lt;i class=&quot;key-dot key-stop&quot;&gt;&lt;/i&gt;Transfer&lt;/span&gt;
+        &lt;span&gt;&lt;i class=&quot;key-dot key-airport&quot;&gt;&lt;/i&gt;Airport&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+    &lt;div id=&quot;japan-daily-map-city-list&quot; class=&quot;city-bubble-list&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+    &lt;p id=&quot;japan-daily-map-status&quot; class=&quot;map-status&quot; hidden&gt;&lt;/p&gt;
+  &lt;/aside&gt;
+  &lt;main class=&quot;map-stage&quot;&gt;
+    &lt;div class=&quot;map-frame&quot;&gt;
+      &lt;div class=&quot;map-toolbar&quot; role=&quot;group&quot; aria-label=&quot;Map zoom controls&quot;&gt;
+        &lt;button type=&quot;button&quot; data-map-action=&quot;zoom-out&quot; aria-label=&quot;Zoom out&quot;&gt;−&lt;/button&gt;
+        &lt;span id=&quot;japan-daily-map-zoom-level&quot; class=&quot;map-zoom-level&quot; aria-live=&quot;polite&quot;&gt;100%&lt;/span&gt;
+        &lt;button type=&quot;button&quot; data-map-action=&quot;zoom-in&quot; aria-label=&quot;Zoom in&quot;&gt;+&lt;/button&gt;
+        &lt;button type=&quot;button&quot; class=&quot;map-reset&quot; data-map-action=&quot;reset&quot;&gt;Reset&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;map-gesture-hint&quot;&gt;Drag to move • Scroll or pinch to zoom&lt;/div&gt;
+      &lt;svg class=&quot;route-map&quot; role=&quot;img&quot; tabindex=&quot;0&quot; aria-labelledby=&quot;japan-daily-map-title japan-daily-map-desc&quot;&gt;&lt;/svg&gt;
     &lt;/div&gt;
-    &lt;div class=&quot;map-gesture-hint&quot;&gt;Drag to move • Scroll or pinch to zoom&lt;/div&gt;
-    &lt;svg class=&quot;route-map&quot; role=&quot;img&quot; tabindex=&quot;0&quot; aria-labelledby=&quot;japan-daily-map-title japan-daily-map-desc&quot;&gt;&lt;/svg&gt;
-  &lt;/div&gt;
-  &lt;div class=&quot;mobile-route text-small&quot;&gt;
-    &lt;strong&gt;Route:&lt;/strong&gt; 1 Tokyo → 2 Kanazawa → 3 Takayama → 4 Kyoto → 5 Kinosaki → 6 Hiroshima → 7 Osaka&lt;br&gt;
-    &lt;span class=&quot;text-muted&quot;&gt;Diamonds are side trips • triangles are en-route stops • squares are airports&lt;/span&gt;
-  &lt;/div&gt;
-  &lt;section class=&quot;card detail-panel&quot; id=&quot;japan-daily-map-detail&quot; aria-live=&quot;polite&quot;&gt;
-    &lt;div class=&quot;viz-row&quot;&gt;
-      &lt;strong id=&quot;japan-daily-map-detail-name&quot;&gt;Tokyo&lt;/strong&gt;
-      &lt;span class=&quot;viz-badge&quot; id=&quot;japan-daily-map-detail-type&quot;&gt;Overnight base&lt;/span&gt;
-      &lt;span id=&quot;japan-daily-map-detail-meta&quot;&gt;5 nights • Days 2–6&lt;/span&gt;
-    &lt;/div&gt;
-    &lt;p id=&quot;japan-daily-map-detail-note&quot;&gt;Central base for eastern and western Tokyo, plus a weather-flexible Kamakura day trip.&lt;/p&gt;
-    &lt;div id=&quot;japan-daily-map-schedule&quot; class=&quot;daily-schedule&quot;&gt;&lt;/div&gt;
-  &lt;/section&gt;
+  &lt;/main&gt;
 &lt;/div&gt;
 
 &lt;style&gt;
   #japan-daily-map {
+    display: grid;
+    grid-template-columns: minmax(330px, 420px) minmax(0, 1fr);
+    width: 100%;
+    height: 100dvh;
+    min-height: 600px;
+    overflow: hidden;
     color: var(--foreground);
+    background: var(--muted);
+  }
+
+  #japan-daily-map .city-sidebar {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    flex-direction: column;
+    overflow: hidden;
+    border-right: 1px solid var(--border);
+    background: var(--background);
+    box-shadow: 12px 0 32px color-mix(in srgb, var(--foreground) 10%, transparent);
+  }
+
+  #japan-daily-map .city-sidebar-header {
+    flex: 0 0 auto;
+    padding: 1.2rem 1.2rem 1rem;
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--background) 94%, var(--viz-series-1));
+  }
+
+  #japan-daily-map .sidebar-eyebrow {
+    color: var(--viz-series-1);
+    font-size: calc(var(--font-size-base) * 0.72);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  #japan-daily-map .city-sidebar h1 {
+    margin: 0.28rem 0 0;
+    font-size: clamp(1.35rem, 2vw, 1.8rem);
+    line-height: 1.1;
+  }
+
+  #japan-daily-map .city-sidebar-header &gt; p {
+    margin: 0.55rem 0 0;
+    color: var(--muted-foreground);
+    font-size: calc(var(--font-size-base) * 0.86);
+    line-height: 1.45;
+  }
+
+  #japan-daily-map .route-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.8rem;
+    margin-top: 0.8rem;
+    color: var(--muted-foreground);
+    font-size: calc(var(--font-size-base) * 0.72);
+  }
+
+  #japan-daily-map .route-key span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+  }
+
+  #japan-daily-map .key-dot {
+    display: inline-block;
+    width: 0.58rem;
+    height: 0.58rem;
+    border-radius: 999px;
+    background: var(--viz-series-1);
+  }
+
+  #japan-daily-map .key-side {
+    border-radius: 2px;
+    background: var(--viz-series-2);
+    transform: rotate(45deg);
+  }
+
+  #japan-daily-map .key-stop {
+    border-radius: 1px;
+    background: var(--viz-series-4);
+  }
+
+  #japan-daily-map .key-airport {
+    border-radius: 2px;
+    background: var(--viz-series-3);
+  }
+
+  #japan-daily-map .city-bubble-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    padding: 0.85rem;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+  }
+
+  #japan-daily-map .city-bubble {
+    margin-bottom: 0.65rem;
+    overflow: clip;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--background);
+    box-shadow: 0 3px 14px color-mix(in srgb, var(--foreground) 7%, transparent);
+    transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+  }
+
+  #japan-daily-map .city-bubble:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--foreground) 10%, transparent);
+  }
+
+  #japan-daily-map .city-bubble.is-selected {
+    border-color: color-mix(in srgb, var(--viz-series-1) 62%, var(--border));
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--viz-series-1) 18%, transparent);
+  }
+
+  #japan-daily-map .city-bubble-summary {
+    display: grid;
+    width: 100%;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.78rem 0.82rem;
+    border: 0;
+    color: var(--foreground);
+    background: transparent;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  #japan-daily-map .city-bubble-summary:focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: -3px;
+  }
+
+  #japan-daily-map .city-bubble-icon {
+    display: grid;
+    width: 2.2rem;
+    height: 2.2rem;
+    place-items: center;
+    border-radius: 999px;
+    color: var(--background);
+    background: var(--viz-series-1);
+    font-size: calc(var(--font-size-base) * 0.76);
+    font-weight: 700;
+  }
+
+  #japan-daily-map .category-side .city-bubble-icon {
+    background: var(--viz-series-2);
+  }
+
+  #japan-daily-map .category-stop .city-bubble-icon {
+    background: var(--viz-series-4);
+  }
+
+  #japan-daily-map .category-airport .city-bubble-icon {
+    border-radius: 9px;
+    background: var(--viz-series-3);
+  }
+
+  #japan-daily-map .city-bubble-copy {
+    min-width: 0;
+  }
+
+  #japan-daily-map .city-bubble-title,
+  #japan-daily-map .city-bubble-meta {
+    display: block;
+  }
+
+  #japan-daily-map .city-bubble-title {
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  #japan-daily-map .city-bubble-meta {
+    margin-top: 0.18rem;
+    overflow: hidden;
+    color: var(--muted-foreground);
+    font-size: calc(var(--font-size-base) * 0.74);
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  #japan-daily-map .city-bubble-chevron {
+    color: var(--muted-foreground);
+    font-size: 1.2rem;
+    line-height: 1;
+    transition: transform 160ms ease;
+  }
+
+  #japan-daily-map .city-bubble.is-selected .city-bubble-chevron {
+    transform: rotate(180deg);
+  }
+
+  #japan-daily-map .city-bubble-detail {
+    padding: 0 0.9rem 0.9rem;
+    border-top: 1px solid var(--border);
+  }
+
+  #japan-daily-map .city-bubble-detail[hidden] {
+    display: none;
+  }
+
+  #japan-daily-map .city-detail-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.38rem 0.55rem;
+    padding-top: 0.7rem;
+    color: var(--muted-foreground);
+    font-size: calc(var(--font-size-base) * 0.72);
+  }
+
+  #japan-daily-map .city-bubble-note {
+    margin: 0.55rem 0 0;
+    color: var(--foreground);
+    font-size: calc(var(--font-size-base) * 0.82);
+    line-height: 1.42;
+  }
+
+  #japan-daily-map .daily-schedule {
+    margin-top: 0.65rem;
+  }
+
+  #japan-daily-map .day-row {
+    padding: 0.72rem 0 0;
+    border-top: 1px solid var(--border);
+  }
+
+  #japan-daily-map .day-heading {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.18rem 0.48rem;
+    margin-bottom: 0.42rem;
+  }
+
+  #japan-daily-map .day-heading strong {
+    color: var(--viz-series-1);
+  }
+
+  #japan-daily-map .day-plan {
+    font-size: calc(var(--font-size-base) * 0.78);
+    line-height: 1.42;
+  }
+
+  #japan-daily-map .day-plan p {
+    margin: 0 0 0.34rem;
+  }
+
+  #japan-daily-map .day-plan p:last-child {
+    margin-bottom: 0;
+  }
+
+  #japan-daily-map .food-line {
+    color: var(--foreground);
+  }
+
+  #japan-daily-map .practical-line {
+    color: var(--muted-foreground);
+  }
+
+  #japan-daily-map .map-status {
+    margin: 0;
+    padding: 0.8rem 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--destructive);
+    font-size: calc(var(--font-size-base) * 0.8);
+  }
+
+  #japan-daily-map .map-stage {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
   }
 
   #japan-daily-map .map-frame {
     position: relative;
+    width: 100%;
+    height: 100%;
     overflow: hidden;
-    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(circle at 70% 20%, color-mix(in srgb, var(--viz-series-1) 12%, transparent), transparent 34%),
+      var(--muted);
   }
 
   #japan-daily-map .route-map {
     display: block;
     width: 100%;
+    height: 100%;
     overflow: hidden;
     cursor: grab;
     touch-action: none;
@@ -1298,50 +1586,43 @@ html&gt;body{padding:0}&lt;/style&gt;
     stroke-width: 3;
   }
 
-  #japan-daily-map .detail-panel {
-    margin-top: 0.5rem;
-  }
+  @media (max-width: 860px) {
+    #japan-daily-map {
+      grid-template-columns: 1fr;
+      grid-template-rows: minmax(52vh, 58vh) minmax(0, 1fr);
+      min-height: 560px;
+    }
 
-  #japan-daily-map .detail-panel &gt; p {
-    margin: 0.65rem 0 0;
-  }
+    #japan-daily-map .map-stage {
+      grid-row: 1;
+    }
 
-  #japan-daily-map .daily-schedule {
-    margin-top: 0.5rem;
-  }
+    #japan-daily-map .city-sidebar {
+      grid-row: 2;
+      border-top: 1px solid var(--border);
+      border-right: 0;
+      box-shadow: 0 -12px 28px color-mix(in srgb, var(--foreground) 10%, transparent);
+    }
 
-  #japan-daily-map .day-row {
-    display: grid;
-    grid-template-columns: minmax(110px, 0.75fr) minmax(0, 3fr);
-    gap: 0.75rem;
-    padding: 0.75rem 0;
-    border-top: 1px solid var(--border);
-  }
+    #japan-daily-map .city-sidebar-header {
+      padding: 0.78rem 0.9rem 0.7rem;
+    }
 
-  #japan-daily-map .day-heading {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-  }
+    #japan-daily-map .city-sidebar h1 {
+      font-size: 1.22rem;
+    }
 
-  #japan-daily-map .day-plan p {
-    margin: 0 0 0.3rem;
-  }
+    #japan-daily-map .city-sidebar-header &gt; p {
+      display: none;
+    }
 
-  #japan-daily-map .day-plan p:last-child {
-    margin-bottom: 0;
-  }
+    #japan-daily-map .route-key {
+      margin-top: 0.45rem;
+    }
 
-  #japan-daily-map .food-line {
-    color: var(--foreground);
-  }
-
-  #japan-daily-map .practical-line {
-    color: var(--muted-foreground);
-  }
-
-  #japan-daily-map .mobile-route {
-    display: none;
+    #japan-daily-map .city-bubble-list {
+      padding: 0.65rem;
+    }
   }
 
   @media (max-width: 480px) {
@@ -1360,21 +1641,8 @@ html&gt;body{padding:0}&lt;/style&gt;
       display: none;
     }
 
-    #japan-daily-map .mobile-route {
-      display: block;
-      margin-top: 0.25rem;
-    }
-
-    #japan-daily-map .day-row {
-      grid-template-columns: 1fr;
-      gap: 0.35rem;
-    }
-
-    #japan-daily-map .day-heading {
-      flex-direction: row;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 0.5rem;
+    #japan-daily-map .map-gesture-hint {
+      display: none;
     }
   }
 &lt;/style&gt;
@@ -1382,11 +1650,9 @@ html&gt;body{padding:0}&lt;/style&gt;
 &lt;script type=&quot;module&quot;&gt;
   const root = document.getElementById(&quot;japan-daily-map&quot;);
   const svg = root.querySelector(&quot;.route-map&quot;);
-  const detailName = document.getElementById(&quot;japan-daily-map-detail-name&quot;);
-  const detailType = document.getElementById(&quot;japan-daily-map-detail-type&quot;);
-  const detailMeta = document.getElementById(&quot;japan-daily-map-detail-meta&quot;);
-  const detailNote = document.getElementById(&quot;japan-daily-map-detail-note&quot;);
-  const schedule = document.getElementById(&quot;japan-daily-map-schedule&quot;);
+  const mapFrame = root.querySelector(&quot;.map-frame&quot;);
+  const cityBubbleList = document.getElementById(&quot;japan-daily-map-city-list&quot;);
+  const mapStatus = document.getElementById(&quot;japan-daily-map-status&quot;);
   const zoomLevel = document.getElementById(&quot;japan-daily-map-zoom-level&quot;);
   const zoomInButton = root.querySelector(&quot;[data-map-action='zoom-in']&quot;);
   const zoomOutButton = root.querySelector(&quot;[data-map-action='zoom-out']&quot;);
@@ -2026,8 +2292,8 @@ html&gt;body{padding:0}&lt;/style&gt;
     }
   });
 
-  function renderSchedule(stop) {
-    schedule.replaceChildren();
+  function renderSchedule(stop, target) {
+    target.replaceChildren();
     stop.dayIds.map((id) =&gt; dayById.get(id)).forEach((day) =&gt; {
       const row = htmlElement(&quot;article&quot;, &quot;day-row&quot;);
       const heading = htmlElement(&quot;div&quot;, &quot;day-heading&quot;);
@@ -2053,25 +2319,83 @@ html&gt;body{padding:0}&lt;/style&gt;
       practical.append(day.practical);
       plan.append(morning, afternoon, evening, food, practical);
       row.append(heading, plan);
-      schedule.appendChild(row);
+      target.appendChild(row);
     });
   }
 
-  function selectStop(stop) {
+  function buildCityBubbles() {
+    cityBubbleList.replaceChildren();
+    stops.forEach((stop) =&gt; {
+      const bubble = htmlElement(&quot;article&quot;, `city-bubble category-${stop.category}`);
+      bubble.id = `city-bubble-${stop.id}`;
+      bubble.dataset.stopId = stop.id;
+
+      const summary = htmlElement(&quot;button&quot;, &quot;city-bubble-summary&quot;);
+      summary.type = &quot;button&quot;;
+      summary.dataset.stopId = stop.id;
+      summary.setAttribute(&quot;aria-expanded&quot;, &quot;false&quot;);
+      summary.setAttribute(&quot;aria-controls&quot;, `city-bubble-detail-${stop.id}`);
+
+      const iconLabel = stop.order || {
+        airport: &quot;✈&quot;,
+        side: &quot;◆&quot;,
+        stop: &quot;▲&quot;
+      }[stop.category] || &quot;•&quot;;
+      const icon = htmlElement(&quot;span&quot;, &quot;city-bubble-icon&quot;, iconLabel);
+      icon.setAttribute(&quot;aria-hidden&quot;, &quot;true&quot;);
+
+      const copy = htmlElement(&quot;span&quot;, &quot;city-bubble-copy&quot;);
+      copy.appendChild(htmlElement(&quot;span&quot;, &quot;city-bubble-title&quot;, stop.name));
+      copy.appendChild(htmlElement(&quot;span&quot;, &quot;city-bubble-meta&quot;, stop.meta));
+
+      const chevron = htmlElement(&quot;span&quot;, &quot;city-bubble-chevron&quot;, &quot;⌄&quot;);
+      chevron.setAttribute(&quot;aria-hidden&quot;, &quot;true&quot;);
+      summary.append(icon, copy, chevron);
+
+      const detail = htmlElement(&quot;div&quot;, &quot;city-bubble-detail&quot;);
+      detail.id = `city-bubble-detail-${stop.id}`;
+      detail.hidden = true;
+      const detailMeta = htmlElement(&quot;div&quot;, &quot;city-detail-meta&quot;);
+      detailMeta.appendChild(htmlElement(&quot;span&quot;, &quot;viz-badge&quot;, categoryLabel[stop.category]));
+      detailMeta.appendChild(htmlElement(&quot;span&quot;, &quot;&quot;, stop.meta));
+      const note = htmlElement(&quot;p&quot;, &quot;city-bubble-note&quot;, stop.note);
+      const citySchedule = htmlElement(&quot;div&quot;, &quot;daily-schedule&quot;);
+      renderSchedule(stop, citySchedule);
+      detail.append(detailMeta, note, citySchedule);
+
+      summary.addEventListener(&quot;click&quot;, () =&gt; {
+        selectStop(stop, { scrollBubble: false });
+      });
+      bubble.append(summary, detail);
+      cityBubbleList.appendChild(bubble);
+    });
+  }
+
+  function selectStop(stop, { scrollBubble = true } = {}) {
+    if (!stop) return;
     selectedId = stop.id;
-    detailName.textContent = stop.name;
-    detailType.textContent = categoryLabel[stop.category];
-    detailMeta.textContent = stop.meta;
-    detailNote.textContent = stop.note;
-    renderSchedule(stop);
+    cityBubbleList.querySelectorAll(&quot;.city-bubble&quot;).forEach((bubble) =&gt; {
+      const isSelected = bubble.dataset.stopId === stop.id;
+      bubble.classList.toggle(&quot;is-selected&quot;, isSelected);
+      const summary = bubble.querySelector(&quot;.city-bubble-summary&quot;);
+      const detail = bubble.querySelector(&quot;.city-bubble-detail&quot;);
+      summary.setAttribute(&quot;aria-expanded&quot;, String(isSelected));
+      detail.hidden = !isSelected;
+    });
     svg.querySelectorAll(&quot;.stop-link&quot;).forEach((node) =&gt; {
       node.classList.toggle(&quot;is-selected&quot;, node.dataset.stopId === stop.id);
     });
+    if (scrollBubble) {
+      cityBubbleList.querySelector(`[data-stop-id=&quot;${stop.id}&quot;]`)?.scrollIntoView({
+        block: &quot;nearest&quot;,
+        behavior: &quot;smooth&quot;
+      });
+    }
   }
 
   function addMarker(group, stop, x, y) {
     const link = svgElement(&quot;a&quot;, {
-      href: &quot;#japan-daily-map-detail&quot;,
+      href: `#city-bubble-${stop.id}`,
       &quot;aria-label&quot;: `${stop.name}. ${categoryLabel[stop.category]}. ${stop.meta}. Select to show the detailed daily schedule.`
     });
     link.classList.add(&quot;stop-link&quot;, `stop-${stop.category}`);
@@ -2147,7 +2471,8 @@ html&gt;body{padding:0}&lt;/style&gt;
     });
   }
 
-  selectStop(byId.get(&quot;tokyo&quot;));
+  buildCityBubbles();
+  selectStop(byId.get(&quot;tokyo&quot;), { scrollBubble: false });
 
   try {
     const [{ geoMercator, geoPath }, topojson, atlasModule] = await Promise.all([
@@ -2162,8 +2487,8 @@ html&gt;body{padding:0}&lt;/style&gt;
     if (!japan) throw new Error(&quot;Japan boundary missing&quot;);
 
     function render() {
-      const width = Math.max(320, Math.min(736, Math.round(root.clientWidth || 736)));
-      const height = width &lt; 480 ? 520 : 470;
+      const width = Math.max(320, Math.round(mapFrame.clientWidth || 960));
+      const height = Math.max(420, Math.round(mapFrame.clientHeight || 700));
       mapWidth = width;
       mapHeight = height;
       svg.replaceChildren();
@@ -2184,8 +2509,9 @@ html&gt;body{padding:0}&lt;/style&gt;
         type: &quot;FeatureCollection&quot;,
         features: stops.map((stop) =&gt; ({ type: &quot;Feature&quot;, geometry: { type: &quot;Point&quot;, coordinates: stop.coordinates } }))
       };
+      const horizontalInset = width &lt; 480 ? 28 : Math.max(64, Math.min(150, width * 0.1));
       const projection = geoMercator().fitExtent(
-        [[width &lt; 480 ? 28 : 54, 70], [width - 28, height - 38]],
+        [[horizontalInset, 76], [width - horizontalInset, height - 48]],
         framePoints
       );
       const path = geoPath(projection);
@@ -2238,20 +2564,18 @@ html&gt;body{padding:0}&lt;/style&gt;
       svg.appendChild(source);
 
       applyViewport();
-      selectStop(byId.get(selectedId));
+      selectStop(byId.get(selectedId), { scrollBubble: false });
     }
 
     const resizeObserver = new ResizeObserver(() =&gt; {
       cancelAnimationFrame(resizeFrame);
       resizeFrame = requestAnimationFrame(render);
     });
-    resizeObserver.observe(root);
+    resizeObserver.observe(mapFrame);
     render();
   } catch (error) {
-    detailName.textContent = &quot;Map unavailable&quot;;
-    detailType.textContent = &quot;Load error&quot;;
-    detailMeta.textContent = &quot;&quot;;
-    detailNote.textContent = &quot;The geographic boundary resource could not be loaded.&quot;;
+    mapStatus.hidden = false;
+    mapStatus.textContent = &quot;The geographic boundary resource could not be loaded. City schedules remain available in the panel.&quot;;
   }
 &lt;/script&gt;
 

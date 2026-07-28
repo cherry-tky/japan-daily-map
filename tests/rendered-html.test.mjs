@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const expectedSha256 =
-  "ed2ed96ff182ccc4a31aee42339d5bb709204b2f082818fdb0d9d7021a2854f2";
+  "81158e11de61c0021c61833d7e2a9c801da51bf20c6966ed68ae89d5ffc71c1a";
 const visualizationUrl = new URL(
   "../public/japan-daily-map.html",
   import.meta.url,
@@ -86,4 +86,17 @@ test("includes valid drag and zoom controls in the sandboxed map", async () => {
       Function(`return (async () => {\n${script}\n});`);
     }
   }
+});
+
+test("uses a full-screen map with expandable city bubbles", async () => {
+  const html = await readFile(visualizationUrl, "utf8");
+  const srcdoc = decodeDataSrcdoc(html);
+
+  assert.match(html, /iframe\{[^}]*width:100%;height:100vh/);
+  assert.match(srcdoc, /class="city-sidebar"/);
+  assert.match(srcdoc, /class="city-bubble-list"/);
+  assert.match(srcdoc, /class="map-stage"/);
+  assert.match(srcdoc, /grid-template-columns:\s*minmax\(330px, 420px\)/);
+  assert.match(srcdoc, /function buildCityBubbles\(\)/);
+  assert.match(srcdoc, /aria-controls/);
 });
