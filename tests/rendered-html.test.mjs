@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const expectedSha256 =
-  "077a6a1328aea1664c74e77a8cfb80213a0bb9d7234e7327fe9b928d42b42b02";
+  "8063635e71079649e2afe88d29d0e470ce640644aafe49e9edb49c68fbd393ec";
 const visualizationUrl = new URL(
   "../public/japan-daily-map.html",
   import.meta.url,
@@ -147,7 +147,13 @@ test("contains the complete 22-day Hong Kong and Japan route", async () => {
   assert.match(srcdoc, /class: "transport-hit"/);
   assert.match(srcdoc, /segmentGroup\.addEventListener\("pointerenter", activateSegment\)/);
   assert.match(srcdoc, /transportGroup\.classList\.add\("is-hovering"\)/);
-  assert.match(srcdoc, /data-tooltip/);
+  assert.doesNotMatch(srcdoc, /"data-tooltip": segment\.label/);
+  assert.doesNotMatch(srcdoc, /tabindex: 0,\s*"aria-label": segment\.label/);
+  assert.doesNotMatch(srcdoc, /segmentGroup\.addEventListener\("focus"/);
+  assert.doesNotMatch(srcdoc, /const segmentTitle = svgElement\("title"\)/);
+  assert.doesNotMatch(srcdoc, /Trajet interactif Hong Kong et Japon/);
+  assert.doesNotMatch(html, /Trajet Cassandra/);
+  assert.match(srcdoc, /Hong Kong et Japon, jour par jour/);
   assert.doesNotMatch(srcdoc, /coordinates: routeIds\.map/);
   assert.doesNotMatch(srcdoc, /mapName: "4 Osaka"/);
   assert.doesNotMatch(srcdoc, /mapName: "5 Okayama"/);
