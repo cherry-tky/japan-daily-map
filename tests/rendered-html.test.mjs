@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const expectedSha256 =
-  "e78ada94cf3778831535ebf7256eacfe0c2bc857327614a01c3910161eb9bb10";
+  "f20af2ed1189c600f45941c6f4c5c65b192ee2532aa1b48d177b9ce9f31baaee";
 const visualizationUrl = new URL(
   "../public/japan-daily-map.html",
   import.meta.url,
@@ -100,4 +100,18 @@ test("uses a full-screen map with expandable city bubbles", async () => {
   assert.match(srcdoc, /function buildCityBubbles\(\)/);
   assert.match(srcdoc, /aria-controls/);
   assert.match(srcdoc, /toggleBubble && expandedId === stop\.id \? null : stop\.id/);
+});
+
+test("contains the complete 22-day Hong Kong and Japan route", async () => {
+  const html = await readFile(visualizationUrl, "utf8");
+  const srcdoc = decodeDataSrcdoc(html);
+
+  assert.match(srcdoc, /Hong Kong \+ Japon • 22 jours • 2 voyageurs/);
+  assert.equal((srcdoc.match(/\bid: \d+,/g) ?? []).length, 22);
+  assert.match(srcdoc, /Bruxelles → Hong Kong/);
+  assert.match(srcdoc, /Naoshima → Okayama/);
+  assert.match(srcdoc, /Kanazawa → Shirakawa-go → Takayama/);
+  assert.match(srcdoc, /Tokyo → Bruxelles/);
+  assert.match(srcdoc, /routeIds = \["hkg-airport", "hong-kong"/);
+  assert.match(srcdoc, /sideLinks = \[\["naoshima", "teshima"\]\]/);
 });
