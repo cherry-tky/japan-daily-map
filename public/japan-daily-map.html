@@ -1499,19 +1499,34 @@ html&gt;body{padding:0}&lt;/style&gt;
     stroke-width: 1.2;
   }
 
-  #japan-daily-map .route-line {
+  #japan-daily-map .transport-line {
     fill: none;
-    stroke: var(--viz-series-1);
-    stroke-width: 2.4;
     stroke-linecap: round;
     stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
   }
 
-  #japan-daily-map .side-line {
-    fill: none;
+  #japan-daily-map .route-train {
+    stroke: var(--viz-series-1);
+    stroke-width: 2.4;
+  }
+
+  #japan-daily-map .route-local {
+    stroke: var(--viz-series-3);
+    stroke-width: 2.1;
+    stroke-dasharray: 5 3;
+  }
+
+  #japan-daily-map .route-ferry {
     stroke: var(--viz-series-2);
-    stroke-width: 1.4;
+    stroke-width: 2;
     stroke-dasharray: 4 4;
+  }
+
+  #japan-daily-map .route-flight {
+    stroke: var(--viz-series-5);
+    stroke-width: 1.9;
+    stroke-dasharray: 9 5;
   }
 
   #japan-daily-map .label-leader {
@@ -2070,6 +2085,92 @@ html&gt;body{padding:0}&lt;/style&gt;
   const dayById = new Map(days.map((day) =&gt; [day.id, day]));
   const routeIds = [&quot;hkg-airport&quot;, &quot;hong-kong&quot;, &quot;hkg-airport&quot;, &quot;narita&quot;, &quot;hakone&quot;, &quot;kyoto&quot;, &quot;uno&quot;, &quot;naoshima&quot;, &quot;uno&quot;, &quot;hikone&quot;, &quot;kaga&quot;, &quot;kanazawa&quot;, &quot;tokyo&quot;, &quot;tokyo-airport&quot;];
   const sideLinks = [[&quot;naoshima&quot;, &quot;teshima&quot;]];
+  const transportSegments = [
+    {
+      id: &quot;hong-kong-airport-express&quot;,
+      mode: &quot;train&quot;,
+      label: &quot;Airport Express • Aéroport de Hong Kong ↔ Hong Kong Station&quot;,
+      coordinates: [[113.91460, 22.30800], [113.99500, 22.31600], [114.10700, 22.35800], [114.16400, 22.30400], [114.15820, 22.28480], [114.16940, 22.31930]]
+    },
+    {
+      id: &quot;hong-kong-narita-flight&quot;,
+      mode: &quot;flight&quot;,
+      label: &quot;Vol • Hong Kong → Narita&quot;,
+      coordinates: [[113.91460, 22.30800], [118.70000, 25.50000], [124.40000, 29.20000], [130.80000, 32.70000], [136.30000, 34.80000], [140.39290, 35.77200]]
+    },
+    {
+      id: &quot;narita-odawara&quot;,
+      mode: &quot;train&quot;,
+      label: &quot;Narita Express et Tokaido Shinkansen • Narita → Tokyo/Shinagawa → Odawara&quot;,
+      coordinates: [[140.39290, 35.77200], [140.31990, 35.77790], [140.11300, 35.61300], [139.76707, 35.68130], [139.73890, 35.62850], [139.61770, 35.50750], [139.15580, 35.25640]]
+    },
+    {
+      id: &quot;odawara-hakone&quot;,
+      mode: &quot;local&quot;,
+      label: &quot;Hakone Tozan train ou bus local • Odawara ↔ Hakone&quot;,
+      coordinates: [[139.15580, 35.25640], [139.10370, 35.23340], [139.07350, 35.24130], [139.04830, 35.25060], [139.02680, 35.23240]]
+    },
+    {
+      id: &quot;odawara-kyoto&quot;,
+      mode: &quot;train&quot;,
+      label: &quot;Tokaido Shinkansen • Odawara → Kyoto&quot;,
+      coordinates: [[139.15580, 35.25640], [138.91260, 35.12680], [138.38900, 34.97170], [138.01580, 34.76960], [137.73400, 34.70370], [137.38270, 34.76280], [136.88150, 35.17090], [136.68570, 35.31550], [136.28900, 35.31400], [135.75880, 34.98580], [135.76810, 35.01160]]
+    },
+    {
+      id: &quot;kyoto-uno&quot;,
+      mode: &quot;train&quot;,
+      label: &quot;Tokaido/Sanyo Shinkansen et JR Uno Line • Kyoto → Okayama → Uno&quot;,
+      coordinates: [[135.76810, 35.01160], [135.75880, 34.98580], [135.50000, 34.73350], [135.19600, 34.70700], [134.69100, 34.82700], [133.91950, 34.66660], [133.82500, 34.57700], [133.95310, 34.49480]]
+    },
+    {
+      id: &quot;uno-naoshima&quot;,
+      mode: &quot;ferry&quot;,
+      label: &quot;Ferry Shikoku Kisen • Uno ↔ Naoshima&quot;,
+      coordinates: [[133.95310, 34.49480], [133.97200, 34.47800], [133.99570, 34.45970]]
+    },
+    {
+      id: &quot;naoshima-teshima&quot;,
+      mode: &quot;ferry&quot;,
+      label: &quot;Bateau rapide • Naoshima ↔ Teshima&quot;,
+      coordinates: [[133.99570, 34.45970], [134.03900, 34.47000], [134.08150, 34.48530]]
+    },
+    {
+      id: &quot;uno-hikone&quot;,
+      mode: &quot;train&quot;,
+      label: &quot;JR Uno Line, Sanyo Shinkansen et Biwako Line • Uno → Hikone&quot;,
+      coordinates: [[133.95310, 34.49480], [133.82500, 34.57700], [133.91950, 34.66660], [134.69100, 34.82700], [135.19600, 34.70700], [135.50000, 34.73350], [135.75880, 34.98580], [135.86400, 35.00300], [135.96200, 35.02200], [136.10300, 35.12300], [136.25970, 35.27450]]
+    },
+    {
+      id: &quot;hikone-kaga-station&quot;,
+      mode: &quot;train&quot;,
+      label: &quot;Biwako Line, Shirasagi et Hokuriku Shinkansen • Hikone → Kagaonsen&quot;,
+      coordinates: [[136.25970, 35.27450], [136.28900, 35.31400], [136.07600, 35.64550], [136.17180, 35.90400], [136.22300, 36.06150], [136.23500, 36.21400], [136.35200, 36.32000]]
+    },
+    {
+      id: &quot;kaga-local-transfer&quot;,
+      mode: &quot;local&quot;,
+      label: &quot;Navette ou bus local • Kagaonsen Station ↔ Yamanaka Onsen&quot;,
+      coordinates: [[136.35200, 36.32000], [136.35000, 36.28500], [136.37000, 36.24700]]
+    },
+    {
+      id: &quot;kaga-kanazawa&quot;,
+      mode: &quot;train&quot;,
+      label: &quot;Hokuriku Shinkansen • Kagaonsen → Kanazawa&quot;,
+      coordinates: [[136.35200, 36.32000], [136.45200, 36.40200], [136.64967, 36.57755]]
+    },
+    {
+      id: &quot;kanazawa-tokyo&quot;,
+      mode: &quot;train&quot;,
+      label: &quot;Hokuriku Shinkansen • Kanazawa → Tokyo&quot;,
+      coordinates: [[136.64967, 36.57755], [137.01100, 36.72700], [137.21300, 36.70200], [137.44900, 36.87500], [137.86200, 37.04400], [138.24800, 37.08200], [138.35900, 36.84700], [138.18800, 36.64300], [138.24900, 36.39600], [138.47300, 36.27800], [138.63500, 36.34200], [139.01200, 36.32200], [139.62400, 35.90700], [139.77700, 35.71400], [139.76707, 35.68130]]
+    },
+    {
+      id: &quot;tokyo-haneda&quot;,
+      mode: &quot;train&quot;,
+      label: &quot;Tokyo Monorail ou Keikyu • Tokyo → Haneda&quot;,
+      coordinates: [[139.76707, 35.68130], [139.75770, 35.65560], [139.76800, 35.54500], [139.77980, 35.54940]]
+    }
+  ];
   const categoryLabel = {
     base: &quot;Nuitée&quot;,
     side: &quot;Excursion&quot;,
@@ -2484,6 +2585,20 @@ html&gt;body{padding:0}&lt;/style&gt;
       text.textContent = label;
       group.appendChild(text);
     });
+    const transportEntries = [[&quot;train&quot;, &quot;Train&quot;], [&quot;local&quot;, &quot;Transport local&quot;], [&quot;ferry&quot;, &quot;Ferry&quot;], [&quot;flight&quot;, &quot;Vol&quot;]];
+    transportEntries.forEach(([mode, label], index) =&gt; {
+      const y = 103 + index * 19;
+      group.appendChild(svgElement(&quot;line&quot;, {
+        class: `transport-line route-${mode}`,
+        x1: 14,
+        y1: y,
+        x2: 24,
+        y2: y
+      }));
+      const text = svgElement(&quot;text&quot;, { class: &quot;legend-label&quot;, x: 31, y, &quot;dominant-baseline&quot;: &quot;middle&quot; });
+      text.textContent = label;
+      group.appendChild(text);
+    });
   }
 
   buildCityBubbles();
@@ -2515,14 +2630,17 @@ html&gt;body{padding:0}&lt;/style&gt;
       title.textContent = &quot;Trajet interactif Hong Kong et Japon avec programme quotidien par ville&quot;;
       svg.appendChild(title);
       const desc = svgElement(&quot;desc&quot;, { id: &quot;japan-daily-map-desc&quot; });
-      desc.textContent = &quot;Sélectionnez une ville, une excursion, une correspondance ou un aéroport pour afficher son programme détaillé du matin au soir.&quot;;
+      desc.textContent = &quot;Sélectionnez une étape pour afficher son programme. Les tracés suivent les principaux corridors empruntés en avion, train, ferry et transport local.&quot;;
       svg.appendChild(desc);
       mapViewport = svgElement(&quot;g&quot;, { class: &quot;map-viewport&quot; });
       svg.appendChild(mapViewport);
 
       const framePoints = {
         type: &quot;FeatureCollection&quot;,
-        features: stops.map((stop) =&gt; ({ type: &quot;Feature&quot;, geometry: { type: &quot;Point&quot;, coordinates: stop.coordinates } }))
+        features: [
+          ...stops.map((stop) =&gt; stop.coordinates),
+          ...transportSegments.flatMap((segment) =&gt; segment.coordinates)
+        ].map((coordinates) =&gt; ({ type: &quot;Feature&quot;, geometry: { type: &quot;Point&quot;, coordinates } }))
       };
       const horizontalInset = width &lt; 480 ? 28 : Math.max(64, Math.min(150, width * 0.1));
       const projection = geoMercator().fitExtent(
@@ -2540,23 +2658,19 @@ html&gt;body{padding:0}&lt;/style&gt;
       });
       mapViewport.appendChild(countryGroup);
 
-      const sideGroup = svgElement(&quot;g&quot;, { &quot;aria-hidden&quot;: &quot;true&quot; });
-      sideLinks.forEach(([fromId, toId]) =&gt; {
-        sideGroup.appendChild(svgElement(&quot;path&quot;, {
-          class: &quot;side-line&quot;,
-          d: path({
-            type: &quot;LineString&quot;,
-            coordinates: [byId.get(fromId).coordinates, byId.get(toId).coordinates]
-          })
-        }));
+      const transportGroup = svgElement(&quot;g&quot;, { &quot;aria-label&quot;: &quot;Tracés des transports du voyage&quot; });
+      transportSegments.forEach((segment) =&gt; {
+        const transportPath = svgElement(&quot;path&quot;, {
+          class: `transport-line route-${segment.mode}`,
+          d: path({ type: &quot;LineString&quot;, coordinates: segment.coordinates }),
+          &quot;aria-label&quot;: segment.label
+        });
+        const segmentTitle = svgElement(&quot;title&quot;);
+        segmentTitle.textContent = segment.label;
+        transportPath.appendChild(segmentTitle);
+        transportGroup.appendChild(transportPath);
       });
-      mapViewport.appendChild(sideGroup);
-
-      mapViewport.appendChild(svgElement(&quot;path&quot;, {
-        class: &quot;route-line&quot;,
-        d: path({ type: &quot;LineString&quot;, coordinates: routeIds.map((id) =&gt; byId.get(id).coordinates) }),
-        &quot;aria-hidden&quot;: &quot;true&quot;
-      }));
+      mapViewport.appendChild(transportGroup);
 
       const markerGroup = svgElement(&quot;g&quot;);
       projectedStopPositions.clear();

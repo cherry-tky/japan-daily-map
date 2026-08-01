@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const expectedSha256 =
-  "91b73c1b4ac2b90d9e87b1d8c41a470fb0a98f548da630f848a87865909611c2";
+  "fa6c34498dccaba9ff27c999c90d25aabfc424b2056435764d8a9b82859516b2";
 const visualizationUrl = new URL(
   "../public/japan-daily-map.html",
   import.meta.url,
@@ -128,6 +128,18 @@ test("contains the complete 22-day Hong Kong and Japan route", async () => {
   assert.match(srcdoc, /5 nuits • Jours 17–22/);
   assert.match(srcdoc, /Tokyo → Bruxelles/);
   assert.match(srcdoc, /routeIds = \["hkg-airport", "hong-kong"/);
+  assert.match(srcdoc, /const transportSegments = \[/);
+  assert.match(srcdoc, /id: "narita-odawara"/);
+  assert.match(srcdoc, /id: "odawara-kyoto"/);
+  assert.match(srcdoc, /id: "kyoto-uno"/);
+  assert.match(srcdoc, /id: "uno-hikone"/);
+  assert.match(srcdoc, /id: "kanazawa-tokyo"/);
+  assert.match(srcdoc, /route-train/);
+  assert.match(srcdoc, /route-local/);
+  assert.match(srcdoc, /route-ferry/);
+  assert.match(srcdoc, /route-flight/);
+  assert.match(srcdoc, /transportSegments\.forEach\(\(segment\)/);
+  assert.doesNotMatch(srcdoc, /coordinates: routeIds\.map/);
   assert.doesNotMatch(srcdoc, /mapName: "4 Osaka"/);
   assert.doesNotMatch(srcdoc, /mapName: "5 Okayama"/);
   assert.doesNotMatch(srcdoc, /Shirakawa-go/);
