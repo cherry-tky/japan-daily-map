@@ -2132,7 +2132,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   function applyViewport() {
     if (mapViewport) {
       mapViewport.setAttribute(&quot;transform&quot;, `translate(${panX} ${panY}) scale(${zoomScale})`);
-      const detailScale = Math.pow(zoomScale, -1.35);
+      const detailScale = Math.pow(zoomScale, -1.18);
       const detailTransform = `scale(${detailScale.toFixed(4)})`;
       mapViewport.querySelectorAll(&quot;.marker-visual&quot;).forEach((node) =&gt; {
         node.setAttribute(&quot;transform&quot;, detailTransform);

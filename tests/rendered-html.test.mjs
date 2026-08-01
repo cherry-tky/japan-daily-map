@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const expectedSha256 =
-  "7c40bf00b5885fd71420bb8004b7407850bd91a290e04b95aa0cb5082fff1ee7";
+  "55dd8e087a2d22a2faecf0135e392c044605727b36e9d5fed2e16f735a555e95";
 const visualizationUrl = new URL(
   "../public/japan-daily-map.html",
   import.meta.url,
@@ -79,7 +79,7 @@ test("includes valid drag and zoom controls in the sandboxed map", async () => {
   assert.match(srcdoc, /addEventListener\("wheel"/);
   assert.match(srcdoc, /addEventListener\("pointerdown"/);
   assert.match(srcdoc, /class: "map-viewport"/);
-  assert.match(srcdoc, /Math\.pow\(zoomScale, -1\.35\)/);
+  assert.match(srcdoc, /Math\.pow\(zoomScale, -1\.18\)/);
   assert.match(srcdoc, /class: "marker-visual"/);
   assert.match(srcdoc, /class: "label-visual"/);
 
