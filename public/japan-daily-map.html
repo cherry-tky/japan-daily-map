@@ -1732,6 +1732,179 @@ html&gt;body{padding:0}&lt;/style&gt;
       display: none;
     }
   }
+
+  /* Arc-inspired app theme */
+  #japan-daily-map {
+    --trip-ink: #263044;
+    --trip-muted: #788397;
+    --trip-sidebar: #6373eb;
+    --trip-header: transparent;
+    --trip-panel: rgba(255, 255, 255, 0.13);
+    --trip-panel-hover: rgba(255, 255, 255, 0.19);
+    --trip-panel-selected: rgba(255, 255, 255, 0.24);
+    --trip-border: #e2e7ef;
+    --trip-map: #fbfcfe;
+    --trip-land: #edf1f5;
+    --trip-land-japan: #dfe7ef;
+    --trip-coast: #9baaba;
+    --trip-blue: #526bc8;
+    --trip-sage: #6d9990;
+    --trip-terracotta: #c87d68;
+    --trip-sand: #b9955e;
+    --trip-mauve: #8b79ad;
+    --trip-focus: #4b5fd1;
+    box-sizing: border-box;
+    gap: 8px;
+    padding: 8px;
+    background: #6373eb;
+  }
+
+  #japan-daily-map .city-sidebar {
+    color: #ffffff;
+    border: 0;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #7480f2 0%, #5d6ee7 100%);
+  }
+
+  #japan-daily-map .city-sidebar-header {
+    border-bottom-color: rgba(255, 255, 255, 0.2);
+    background: transparent;
+  }
+
+  #japan-daily-map .sidebar-eyebrow,
+  #japan-daily-map .city-sidebar h1,
+  #japan-daily-map .city-bubble-title,
+  #japan-daily-map .city-bubble-note,
+  #japan-daily-map .day-plan,
+  #japan-daily-map .food-line {
+    color: #ffffff;
+  }
+
+  #japan-daily-map .city-sidebar-header &gt; p,
+  #japan-daily-map .route-key,
+  #japan-daily-map .city-bubble-meta,
+  #japan-daily-map .city-bubble-chevron,
+  #japan-daily-map .city-detail-meta,
+  #japan-daily-map .practical-line {
+    color: rgba(255, 255, 255, 0.73);
+  }
+
+  #japan-daily-map .sidebar-eyebrow {
+    color: #dfe3ff;
+  }
+
+  #japan-daily-map .route-key span,
+  #japan-daily-map .city-bubble {
+    border-color: rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.13);
+  }
+
+  #japan-daily-map .city-bubble:hover {
+    border-color: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.19);
+  }
+
+  #japan-daily-map .city-bubble.is-selected {
+    border-color: rgba(255, 255, 255, 0.62);
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  #japan-daily-map .city-bubble-detail,
+  #japan-daily-map .day-row {
+    border-top-color: rgba(255, 255, 255, 0.19);
+  }
+
+  #japan-daily-map .city-bubble-icon {
+    color: #5262cc;
+    background: #eef0ff;
+  }
+
+  #japan-daily-map .category-side .city-bubble-icon {
+    color: #8d4e3b;
+    background: #ffd9ca;
+  }
+
+  #japan-daily-map .category-stop .city-bubble-icon {
+    color: #655376;
+    background: #e8ddf1;
+  }
+
+  #japan-daily-map .category-airport .city-bubble-icon {
+    color: #426c62;
+    background: #d8eee7;
+  }
+
+  #japan-daily-map .day-heading strong {
+    color: #ffd5c4;
+  }
+
+  #japan-daily-map .viz-badge {
+    border-color: rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.13);
+  }
+
+  #japan-daily-map .city-bubble-summary:focus-visible {
+    outline-color: #ffffff;
+  }
+
+  #japan-daily-map .map-stage {
+    overflow: hidden;
+    border-radius: 16px;
+    background: #fbfcfe;
+  }
+
+  #japan-daily-map .map-frame {
+    background: #fbfcfe;
+  }
+
+  #japan-daily-map .map-toolbar,
+  #japan-daily-map .map-gesture-hint {
+    border-color: #e2e7ef;
+    background: #ffffff;
+  }
+
+  #japan-daily-map .map-toolbar button {
+    border-color: #e2e7ef;
+    color: #263044;
+    background: #f5f7fa;
+  }
+
+  #japan-daily-map .map-toolbar button:hover {
+    border-color: #c8d0de;
+    background: #edf1f6;
+  }
+
+  #japan-daily-map .map-legend-panel {
+    fill: #ffffff;
+    stroke: #e2e7ef;
+  }
+
+  #japan-daily-map .map-label,
+  #japan-daily-map .legend-label,
+  #japan-daily-map .source-label {
+    stroke: #fbfcfe;
+  }
+
+  #japan-daily-map .marker-shape {
+    stroke: #ffffff;
+  }
+
+  #japan-daily-map .marker-number {
+    fill: #ffffff;
+  }
+
+  @media (max-width: 860px) {
+    #japan-daily-map {
+      gap: 0;
+      padding: 0;
+    }
+
+    #japan-daily-map .city-sidebar,
+    #japan-daily-map .map-stage {
+      border-radius: 0;
+    }
+  }
 &lt;/style&gt;
 
 &lt;script type=&quot;module&quot;&gt;

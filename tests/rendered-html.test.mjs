@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const expectedSha256 =
-  "62d5b149d0ed93960a72aeb5f3fcb8dd0d8ab633760dac08038ed3d86ede8ebf";
+  "2d93e1cb00931d35e59a7f070dbaa516f92e8b8e59e55e53e248f5d37c8088a1";
 const visualizationUrl = new URL(
   "../public/japan-daily-map.html",
   import.meta.url,
@@ -123,6 +123,11 @@ test("uses a full-screen map with expandable city bubbles", async () => {
   assert.doesNotMatch(srcdoc, /drop-shadow\(/);
   assert.match(srcdoc, /--trip-map: #252c31/);
   assert.match(srcdoc, /--trip-terracotta: #cd8b69/);
+  assert.match(srcdoc, /--trip-sidebar: #6373eb/);
+  assert.match(srcdoc, /background: linear-gradient\(180deg, #7480f2 0%, #5d6ee7 100%\)/);
+  assert.match(srcdoc, /border-radius: 16px/);
+  assert.match(srcdoc, /background: #fbfcfe/);
+  assert.match(srcdoc, /rgba\(255, 255, 255, 0\.24\)/);
   assert.match(srcdoc, /background: var\(--trip-panel\)/);
   assert.match(srcdoc, /stroke: var\(--trip-blue\)/);
   assert.match(srcdoc, /class: "map-legend-panel"/);
