@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const expectedSha256 =
-  "9fdb13ccdeecb1c99d32229bb0638ed936ece7fd68eeb5e43271183e3c5f1079";
+  "8301a76f8a9ba4bbf9b88134dbcbb3229f297e65b82f3c0be6efe79d72cfd239";
 const visualizationUrl = new URL(
   "../public/japan-daily-map.html",
   import.meta.url,
@@ -117,12 +117,15 @@ test("contains the complete 22-day Hong Kong and Japan route", async () => {
   assert.match(srcdoc, /Hong Kong → Narita → Hakone/);
   assert.match(srcdoc, /Hakone → Kyoto/);
   assert.match(srcdoc, /Kyoto → Naoshima/);
-  assert.match(srcdoc, /Naoshima → Okayama/);
-  assert.match(srcdoc, /Okayama → Hikone/);
+  assert.match(srcdoc, /Naoshima → Hikone/);
   assert.match(srcdoc, /Hikone → Kaga Onsen/);
-  assert.match(srcdoc, /Kanazawa → Shirakawa-go → Takayama/);
+  assert.match(srcdoc, /Kanazawa → Tokyo/);
+  assert.match(srcdoc, /5 nuits • Jours 17–22/);
   assert.match(srcdoc, /Tokyo → Bruxelles/);
   assert.match(srcdoc, /routeIds = \["hkg-airport", "hong-kong"/);
   assert.doesNotMatch(srcdoc, /mapName: "4 Osaka"/);
+  assert.doesNotMatch(srcdoc, /mapName: "5 Okayama"/);
+  assert.doesNotMatch(srcdoc, /Shirakawa-go/);
+  assert.doesNotMatch(srcdoc, /Takayama/);
   assert.match(srcdoc, /sideLinks = \[\["naoshima", "teshima"\]\]/);
 });
