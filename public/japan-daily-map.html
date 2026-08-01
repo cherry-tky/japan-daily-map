@@ -2132,6 +2132,17 @@ html&gt;body{padding:0}&lt;/style&gt;
   function applyViewport() {
     if (mapViewport) {
       mapViewport.setAttribute(&quot;transform&quot;, `translate(${panX} ${panY}) scale(${zoomScale})`);
+      const detailScale = Math.pow(zoomScale, -1.35);
+      const detailTransform = `scale(${detailScale.toFixed(4)})`;
+      mapViewport.querySelectorAll(&quot;.marker-visual&quot;).forEach((node) =&gt; {
+        node.setAttribute(&quot;transform&quot;, detailTransform);
+      });
+      mapViewport.querySelectorAll(&quot;.label-visual&quot;).forEach((node) =&gt; {
+        node.setAttribute(
+          &quot;transform&quot;,
+          `translate(${node.dataset.x} ${node.dataset.y}) ${detailTransform}`
+        );
+      });
     }
     updateZoomControls();
   }
@@ -2395,8 +2406,9 @@ html&gt;body{padding:0}&lt;/style&gt;
     link.dataset.stopId = stop.id;
 
     const markerGroup = svgElement(&quot;g&quot;, { transform: `translate(${x},${y})` });
-    markerGroup.appendChild(svgElement(&quot;circle&quot;, { class: &quot;marker-hit&quot;, r: 14 }));
-    markerGroup.appendChild(svgElement(&quot;circle&quot;, { class: &quot;focus-ring&quot;, r: 12 }));
+    const markerVisual = svgElement(&quot;g&quot;, { class: &quot;marker-visual&quot; });
+    markerVisual.appendChild(svgElement(&quot;circle&quot;, { class: &quot;marker-hit&quot;, r: 14 }));
+    markerVisual.appendChild(svgElement(&quot;circle&quot;, { class: &quot;focus-ring&quot;, r: 12 }));
 
     let marker;
     if (stop.category === &quot;airport&quot;) {
@@ -2409,31 +2421,39 @@ html&gt;body{padding:0}&lt;/style&gt;
       marker = svgElement(&quot;circle&quot;, { r: 9 });
     }
     marker.classList.add(&quot;marker-shape&quot;, `marker-${stop.category}`);
-    markerGroup.appendChild(marker);
+    markerVisual.appendChild(marker);
     if (stop.order) {
       const number = svgElement(&quot;text&quot;, { class: &quot;marker-number&quot;, x: 0, y: 0 });
       number.textContent = stop.order;
-      markerGroup.appendChild(number);
+      markerVisual.appendChild(number);
     }
+    markerGroup.appendChild(markerVisual);
     link.appendChild(markerGroup);
 
-    group.appendChild(svgElement(&quot;line&quot;, {
+    const labelVisual = svgElement(&quot;g&quot;, {
+      class: &quot;label-visual&quot;,
+      transform: `translate(${x} ${y})`
+    });
+    labelVisual.dataset.x = x;
+    labelVisual.dataset.y = y;
+    labelVisual.appendChild(svgElement(&quot;line&quot;, {
       class: &quot;label-leader&quot;,
-      x1: x + Math.sign(stop.dx) * 7,
-      y1: y + Math.sign(stop.dy || 1) * 5,
-      x2: x + stop.dx - Math.sign(stop.dx) * 2,
-      y2: y + stop.dy - Math.sign(stop.dy || 1) * 3
+      x1: Math.sign(stop.dx) * 7,
+      y1: Math.sign(stop.dy || 1) * 5,
+      x2: stop.dx - Math.sign(stop.dx) * 2,
+      y2: stop.dy - Math.sign(stop.dy || 1) * 3
     }));
 
     const label = svgElement(&quot;text&quot;, {
       class: &quot;map-label&quot;,
-      x: x + stop.dx,
-      y: y + stop.dy,
+      x: stop.dx,
+      y: stop.dy,
       &quot;text-anchor&quot;: stop.anchor,
       &quot;dominant-baseline&quot;: &quot;middle&quot;
     });
     label.textContent = stop.mapName || stop.name;
-    group.appendChild(label);
+    labelVisual.appendChild(label);
+    group.appendChild(labelVisual);
 
     link.addEventListener(&quot;click&quot;, (event) =&gt; {
       event.preventDefault();
