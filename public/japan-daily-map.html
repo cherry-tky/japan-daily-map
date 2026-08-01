@@ -2346,7 +2346,12 @@ html&gt;body{padding:0}&lt;/style&gt;
 
   function buildCityBubbles() {
     cityBubbleList.replaceChildren();
-    stops.forEach((stop) =&gt; {
+    const itineraryStops = [...stops].sort((a, b) =&gt; {
+      const firstDayDifference = Math.min(...a.dayIds) - Math.min(...b.dayIds);
+      if (firstDayDifference !== 0) return firstDayDifference;
+      return routeIds.indexOf(a.id) - routeIds.indexOf(b.id);
+    });
+    itineraryStops.forEach((stop) =&gt; {
       const bubble = htmlElement(&quot;article&quot;, `city-bubble category-${stop.category}`);
       bubble.id = `city-bubble-${stop.id}`;
       bubble.dataset.stopId = stop.id;
