@@ -2174,7 +2174,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   function focusMapOnStop(stop) {
     const point = projectedStopPositions.get(stop.id);
     if (!point || !mapViewport) return;
-    zoomScale = clampZoom(Math.max(zoomScale, 2.35));
+    zoomScale = clampZoom(Math.max(zoomScale, 3.4));
     panX = mapWidth / 2 - point.x * zoomScale;
     panY = mapHeight / 2 - point.y * zoomScale;
     applyViewport();
