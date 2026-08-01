@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const expectedSha256 =
-  "2d93e1cb00931d35e59a7f070dbaa516f92e8b8e59e55e53e248f5d37c8088a1";
+  "58c1f5d7c80161194b9501f93cd3337b2d2e574ffa9aac542f8f747c69784abc";
 const visualizationUrl = new URL(
   "../public/japan-daily-map.html",
   import.meta.url,
@@ -131,6 +131,7 @@ test("uses a full-screen map with expandable city bubbles", async () => {
   assert.match(srcdoc, /background: var\(--trip-panel\)/);
   assert.match(srcdoc, /stroke: var\(--trip-blue\)/);
   assert.match(srcdoc, /class: "map-legend-panel"/);
+  assert.match(srcdoc, /id: "naoshima",[\s\S]*?dx: 10,[\s\S]*?dy: 26/);
 });
 
 test("contains the complete 22-day Hong Kong and Japan route", async () => {
