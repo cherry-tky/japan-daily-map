@@ -2088,6 +2088,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   const minZoom = 0.65;
   const maxZoom = 5;
   const activePointers = new Map();
+  const projectedStopPositions = new Map();
   let gesture = null;
 
   function svgElement(name, attributes = {}) {
@@ -2167,6 +2168,15 @@ html&gt;body{padding:0}&lt;/style&gt;
     zoomScale = 1;
     panX = 0;
     panY = 0;
+    applyViewport();
+  }
+
+  function focusMapOnStop(stop) {
+    const point = projectedStopPositions.get(stop.id);
+    if (!point || !mapViewport) return;
+    zoomScale = clampZoom(Math.max(zoomScale, 2.35));
+    panX = mapWidth / 2 - point.x * zoomScale;
+    panY = mapHeight / 2 - point.y * zoomScale;
     applyViewport();
   }
 
@@ -2351,6 +2361,7 @@ html&gt;body{padding:0}&lt;/style&gt;
 
       summary.addEventListener(&quot;click&quot;, () =&gt; {
         selectStop(stop, { scrollBubble: false, toggleBubble: true });
+        focusMapOnStop(stop);
       });
       bubble.append(summary, detail);
       cityBubbleList.appendChild(bubble);
@@ -2548,8 +2559,10 @@ html&gt;body{padding:0}&lt;/style&gt;
       }));
 
       const markerGroup = svgElement(&quot;g&quot;);
+      projectedStopPositions.clear();
       stops.forEach((stop) =&gt; {
         const [x, y] = projection(stop.coordinates);
+        projectedStopPositions.set(stop.id, { x, y });
         addMarker(markerGroup, stop, x, y);
       });
       mapViewport.appendChild(markerGroup);
