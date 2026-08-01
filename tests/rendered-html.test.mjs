@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const expectedSha256 =
-  "3e4c6c02a79c4486fa3e73444f1b06bdebdaee9ad154b2b86b022b40ab6b6691";
+  "5fb808dbee5748f6e0accd64274952cc4251bf5a83deca4a9ff88b0ec3332905";
 const visualizationUrl = new URL(
   "../public/japan-daily-map.html",
   import.meta.url,
@@ -65,7 +65,10 @@ test("keeps the supplied CSP and sandboxed iframe", async () => {
     html,
     /<meta[^>]+http-equiv=["']Content-Security-Policy["'][^>]*>/i,
   );
-  assert.match(html, /<iframe[^>]+sandbox=["']allow-scripts["']/i);
+  assert.match(
+    html,
+    /<iframe[^>]+sandbox=["']allow-scripts allow-popups allow-popups-to-escape-sandbox["']/i,
+  );
   assert.equal((html.match(/<iframe\b/gi) ?? []).length, 1);
 });
 
@@ -151,6 +154,13 @@ test("contains the complete 22-day Hong Kong and Japan route", async () => {
   assert.match(srcdoc, /class: "transport-hit"/);
   assert.match(srcdoc, /segmentGroup\.addEventListener\("pointerenter", activateSegment\)/);
   assert.match(srcdoc, /transportGroup\.classList\.add\("is-hovering"\)/);
+  assert.match(srcdoc, /function googleMapsDirectionsUrl\(segment\)/);
+  assert.match(srcdoc, /https:\/\/www\.google\.com\/maps\/dir\/\?\$\{parameters\}/);
+  assert.match(srcdoc, /api: "1"/);
+  assert.match(srcdoc, /parameters\.set\("travelmode", segment\.travelMode\)/);
+  assert.match(srcdoc, /globalThis\.open\(googleMapsDirectionsUrl\(segment\), "_blank", "noopener,noreferrer"\)/);
+  assert.match(srcdoc, /closest\("\.stop-link, \.transport-segment"\)/);
+  assert.equal((srcdoc.match(/destination: "/g) ?? []).length, 14);
   assert.doesNotMatch(srcdoc, /"data-tooltip": segment\.label/);
   assert.doesNotMatch(srcdoc, /tabindex: 0,\s*"aria-label": segment\.label/);
   assert.doesNotMatch(srcdoc, /segmentGroup\.addEventListener\("focus"/);

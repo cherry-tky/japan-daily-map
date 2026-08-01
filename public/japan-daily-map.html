@@ -18,7 +18,7 @@
 <style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{width:100%;height:100%;margin:0;overflow:hidden}body{box-sizing:border-box;background:inherit}iframe{display:block;width:100%;height:100vh;margin:0;border:0}</style>
 </head>
 <body>
-<iframe id="codex-visualization" sandbox="allow-scripts" scrolling="no" referrerpolicy="no-referrer" title="japan-daily-map.html" data-srcdoc="&lt;!doctype html&gt;
+<iframe id="codex-visualization" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" scrolling="no" referrerpolicy="no-referrer" title="japan-daily-map.html" data-srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;fr-FR&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
@@ -2112,84 +2112,125 @@ html&gt;body{padding:0}&lt;/style&gt;
       id: &quot;hong-kong-airport-express&quot;,
       mode: &quot;train&quot;,
       label: &quot;Airport Express • Aéroport de Hong Kong ↔ Hong Kong Station&quot;,
+      origin: &quot;Hong Kong International Airport&quot;,
+      destination: &quot;Hong Kong Station, Hong Kong&quot;,
+      travelMode: &quot;transit&quot;,
       coordinates: [[113.91460, 22.30800], [113.99500, 22.31600], [114.10700, 22.35800], [114.16400, 22.30400], [114.15820, 22.28480], [114.16940, 22.31930]]
     },
     {
       id: &quot;hong-kong-narita-flight&quot;,
       mode: &quot;flight&quot;,
       label: &quot;Vol • Hong Kong → Narita&quot;,
+      origin: &quot;Hong Kong International Airport&quot;,
+      destination: &quot;Narita International Airport&quot;,
       coordinates: [[113.91460, 22.30800], [118.70000, 25.50000], [124.40000, 29.20000], [130.80000, 32.70000], [136.30000, 34.80000], [140.39290, 35.77200]]
     },
     {
       id: &quot;narita-odawara&quot;,
       mode: &quot;train&quot;,
       label: &quot;Narita Express et Tokaido Shinkansen • Narita → Tokyo/Shinagawa → Odawara&quot;,
+      origin: &quot;Narita International Airport&quot;,
+      destination: &quot;Odawara Station&quot;,
+      travelMode: &quot;transit&quot;,
       coordinates: [[140.39290, 35.77200], [140.31990, 35.77790], [140.11300, 35.61300], [139.76707, 35.68130], [139.73890, 35.62850], [139.61770, 35.50750], [139.15580, 35.25640]]
     },
     {
       id: &quot;odawara-hakone&quot;,
       mode: &quot;local&quot;,
       label: &quot;Hakone Tozan train ou bus local • Odawara ↔ Hakone&quot;,
+      origin: &quot;Odawara Station&quot;,
+      destination: &quot;Hakone-Yumoto Station&quot;,
+      travelMode: &quot;transit&quot;,
       coordinates: [[139.15580, 35.25640], [139.10370, 35.23340], [139.07350, 35.24130], [139.04830, 35.25060], [139.02680, 35.23240]]
     },
     {
       id: &quot;odawara-kyoto&quot;,
       mode: &quot;train&quot;,
       label: &quot;Tokaido Shinkansen • Odawara → Kyoto&quot;,
+      origin: &quot;Odawara Station&quot;,
+      destination: &quot;Kyoto Station&quot;,
+      travelMode: &quot;transit&quot;,
       coordinates: [[139.15580, 35.25640], [138.91260, 35.12680], [138.38900, 34.97170], [138.01580, 34.76960], [137.73400, 34.70370], [137.38270, 34.76280], [136.88150, 35.17090], [136.68570, 35.31550], [136.28900, 35.31400], [135.75880, 34.98580], [135.76810, 35.01160]]
     },
     {
       id: &quot;kyoto-uno&quot;,
       mode: &quot;train&quot;,
       label: &quot;Tokaido/Sanyo Shinkansen et JR Uno Line • Kyoto → Okayama → Uno&quot;,
+      origin: &quot;Kyoto Station&quot;,
+      destination: &quot;Uno Station, Okayama&quot;,
+      travelMode: &quot;transit&quot;,
       coordinates: [[135.76810, 35.01160], [135.75880, 34.98580], [135.50000, 34.73350], [135.19600, 34.70700], [134.69100, 34.82700], [133.91950, 34.66660], [133.82500, 34.57700], [133.95310, 34.49480]]
     },
     {
       id: &quot;uno-naoshima&quot;,
       mode: &quot;ferry&quot;,
       label: &quot;Ferry Shikoku Kisen • Uno ↔ Naoshima&quot;,
+      origin: &quot;Uno Port, Okayama&quot;,
+      destination: &quot;Miyanoura Port, Naoshima&quot;,
+      travelMode: &quot;transit&quot;,
       coordinates: [[133.95310, 34.49480], [133.97200, 34.47800], [133.99570, 34.45970]]
     },
     {
       id: &quot;naoshima-teshima&quot;,
       mode: &quot;ferry&quot;,
       label: &quot;Bateau rapide • Naoshima ↔ Teshima&quot;,
+      origin: &quot;Miyanoura Port, Naoshima&quot;,
+      destination: &quot;Ieura Port, Teshima&quot;,
+      travelMode: &quot;transit&quot;,
       coordinates: [[133.99570, 34.45970], [134.03900, 34.47000], [134.08150, 34.48530]]
     },
     {
       id: &quot;uno-hikone&quot;,
       mode: &quot;train&quot;,
       label: &quot;JR Uno Line, Sanyo Shinkansen et Biwako Line • Uno → Hikone&quot;,
+      origin: &quot;Uno Station, Okayama&quot;,
+      destination: &quot;Hikone Station&quot;,
+      travelMode: &quot;transit&quot;,
       coordinates: [[133.95310, 34.49480], [133.82500, 34.57700], [133.91950, 34.66660], [134.69100, 34.82700], [135.19600, 34.70700], [135.50000, 34.73350], [135.75880, 34.98580], [135.86400, 35.00300], [135.96200, 35.02200], [136.10300, 35.12300], [136.25970, 35.27450]]
     },
     {
       id: &quot;hikone-kaga-station&quot;,
       mode: &quot;train&quot;,
       label: &quot;Biwako Line, Shirasagi et Hokuriku Shinkansen • Hikone → Kagaonsen&quot;,
+      origin: &quot;Hikone Station&quot;,
+      destination: &quot;Kagaonsen Station&quot;,
+      travelMode: &quot;transit&quot;,
       coordinates: [[136.25970, 35.27450], [136.28900, 35.31400], [136.07600, 35.64550], [136.17180, 35.90400], [136.22300, 36.06150], [136.23500, 36.21400], [136.35200, 36.32000]]
     },
     {
       id: &quot;kaga-local-transfer&quot;,
       mode: &quot;local&quot;,
       label: &quot;Navette ou bus local • Kagaonsen Station ↔ Yamanaka Onsen&quot;,
+      origin: &quot;Kagaonsen Station&quot;,
+      destination: &quot;Yamanaka Onsen, Kaga&quot;,
+      travelMode: &quot;transit&quot;,
       coordinates: [[136.35200, 36.32000], [136.35000, 36.28500], [136.37000, 36.24700]]
     },
     {
       id: &quot;kaga-kanazawa&quot;,
       mode: &quot;train&quot;,
       label: &quot;Hokuriku Shinkansen • Kagaonsen → Kanazawa&quot;,
+      origin: &quot;Kagaonsen Station&quot;,
+      destination: &quot;Kanazawa Station&quot;,
+      travelMode: &quot;transit&quot;,
       coordinates: [[136.35200, 36.32000], [136.45200, 36.40200], [136.64967, 36.57755]]
     },
     {
       id: &quot;kanazawa-tokyo&quot;,
       mode: &quot;train&quot;,
       label: &quot;Hokuriku Shinkansen • Kanazawa → Tokyo&quot;,
+      origin: &quot;Kanazawa Station&quot;,
+      destination: &quot;Tokyo Station&quot;,
+      travelMode: &quot;transit&quot;,
       coordinates: [[136.64967, 36.57755], [137.01100, 36.72700], [137.21300, 36.70200], [137.44900, 36.87500], [137.86200, 37.04400], [138.24800, 37.08200], [138.35900, 36.84700], [138.18800, 36.64300], [138.24900, 36.39600], [138.47300, 36.27800], [138.63500, 36.34200], [139.01200, 36.32200], [139.62400, 35.90700], [139.77700, 35.71400], [139.76707, 35.68130]]
     },
     {
       id: &quot;tokyo-haneda&quot;,
       mode: &quot;train&quot;,
       label: &quot;Tokyo Monorail ou Keikyu • Tokyo → Haneda&quot;,
+      origin: &quot;Tokyo Station&quot;,
+      destination: &quot;Haneda Airport&quot;,
+      travelMode: &quot;transit&quot;,
       coordinates: [[139.76707, 35.68130], [139.75770, 35.65560], [139.76800, 35.54500], [139.77980, 35.54940]]
     }
   ];
@@ -2305,6 +2346,16 @@ html&gt;body{padding:0}&lt;/style&gt;
     applyViewport();
   }
 
+  function googleMapsDirectionsUrl(segment) {
+    const parameters = new URLSearchParams({
+      api: &quot;1&quot;,
+      origin: segment.origin,
+      destination: segment.destination
+    });
+    if (segment.travelMode) parameters.set(&quot;travelmode&quot;, segment.travelMode);
+    return `https://www.google.com/maps/dir/?${parameters}`;
+  }
+
   function pointerMetrics() {
     const pointers = [...activePointers.values()];
     if (pointers.length &lt; 2) return null;
@@ -2331,7 +2382,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   });
 
   svg.addEventListener(&quot;pointerdown&quot;, (event) =&gt; {
-    if (event.button !== 0 || event.target.closest(&quot;.stop-link&quot;)) return;
+    if (event.button !== 0 || event.target.closest(&quot;.stop-link, .transport-segment&quot;)) return;
     activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     svg.setPointerCapture(event.pointerId);
     svg.classList.add(&quot;is-panning&quot;);
@@ -2688,7 +2739,7 @@ html&gt;body{padding:0}&lt;/style&gt;
         const segmentPathData = path({ type: &quot;LineString&quot;, coordinates: segment.coordinates });
         const segmentGroup = svgElement(&quot;g&quot;, {
           class: &quot;transport-segment&quot;,
-          &quot;aria-label&quot;: segment.label
+          &quot;aria-label&quot;: `${segment.label}. Ouvrir l’itinéraire dans Google Maps.`
         });
         const transportPath = svgElement(&quot;path&quot;, {
           class: `transport-line route-${segment.mode}`,
@@ -2709,6 +2760,10 @@ html&gt;body{padding:0}&lt;/style&gt;
         };
         segmentGroup.addEventListener(&quot;pointerenter&quot;, activateSegment);
         segmentGroup.addEventListener(&quot;pointerleave&quot;, deactivateSegment);
+        segmentGroup.addEventListener(&quot;click&quot;, (event) =&gt; {
+          event.stopPropagation();
+          globalThis.open(googleMapsDirectionsUrl(segment), &quot;_blank&quot;, &quot;noopener,noreferrer&quot;);
+        });
         segmentGroup.append(transportPath, transportHit);
         transportGroup.appendChild(segmentGroup);
       });
