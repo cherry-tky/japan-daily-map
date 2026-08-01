@@ -1106,14 +1106,33 @@ html&gt;body{padding:0}&lt;/style&gt;
 
 &lt;style&gt;
   #japan-daily-map {
+    --trip-ink: #f2eee7;
+    --trip-muted: #a7afb4;
+    --trip-sidebar: #13171b;
+    --trip-header: #171c21;
+    --trip-panel: #1a2025;
+    --trip-panel-hover: #20272d;
+    --trip-panel-selected: #222a30;
+    --trip-border: #343e45;
+    --trip-map: #252c31;
+    --trip-land: #30383e;
+    --trip-land-japan: #39444b;
+    --trip-coast: #65747d;
+    --trip-blue: #9fb2bf;
+    --trip-sage: #91a894;
+    --trip-terracotta: #cd8b69;
+    --trip-sand: #d0aa78;
+    --trip-mauve: #aa9ab6;
+    --trip-focus: #db9878;
     display: grid;
     grid-template-columns: minmax(330px, 420px) minmax(0, 1fr);
     width: 100%;
     height: 100dvh;
     min-height: 600px;
     overflow: hidden;
-    color: var(--foreground);
-    background: var(--muted);
+    color: var(--trip-ink);
+    background: var(--trip-map);
+    font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;
   }
 
   #japan-daily-map .city-sidebar {
@@ -1124,20 +1143,20 @@ html&gt;body{padding:0}&lt;/style&gt;
     min-height: 0;
     flex-direction: column;
     overflow: hidden;
-    border-right: 1px solid var(--border);
-    background: var(--background);
+    border-right: 1px solid var(--trip-border);
+    background: var(--trip-sidebar);
     box-shadow: none;
   }
 
   #japan-daily-map .city-sidebar-header {
     flex: 0 0 auto;
-    padding: 1.2rem 1.2rem 1rem;
-    border-bottom: 1px solid var(--border);
-    background: color-mix(in srgb, var(--background) 94%, var(--viz-series-1));
+    padding: 1.25rem 1.25rem 1.05rem;
+    border-bottom: 1px solid var(--trip-border);
+    background: var(--trip-header);
   }
 
   #japan-daily-map .sidebar-eyebrow {
-    color: var(--viz-series-1);
+    color: var(--trip-terracotta);
     font-size: calc(var(--font-size-base) * 0.72);
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -1152,7 +1171,7 @@ html&gt;body{padding:0}&lt;/style&gt;
 
   #japan-daily-map .city-sidebar-header &gt; p {
     margin: 0.55rem 0 0;
-    color: var(--muted-foreground);
+    color: var(--trip-muted);
     font-size: calc(var(--font-size-base) * 0.86);
     line-height: 1.45;
   }
@@ -1162,7 +1181,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     flex-wrap: wrap;
     gap: 0.4rem 0.8rem;
     margin-top: 0.8rem;
-    color: var(--muted-foreground);
+    color: var(--trip-muted);
     font-size: calc(var(--font-size-base) * 0.72);
   }
 
@@ -1170,6 +1189,10 @@ html&gt;body{padding:0}&lt;/style&gt;
     display: inline-flex;
     align-items: center;
     gap: 0.32rem;
+    padding: 0.24rem 0.46rem;
+    border: 1px solid var(--trip-border);
+    border-radius: 999px;
+    background: var(--trip-panel);
   }
 
   #japan-daily-map .key-dot {
@@ -1177,23 +1200,23 @@ html&gt;body{padding:0}&lt;/style&gt;
     width: 0.58rem;
     height: 0.58rem;
     border-radius: 999px;
-    background: var(--viz-series-1);
+    background: var(--trip-blue);
   }
 
   #japan-daily-map .key-side {
     border-radius: 2px;
-    background: var(--viz-series-2);
+    background: var(--trip-terracotta);
     transform: rotate(45deg);
   }
 
   #japan-daily-map .key-stop {
     border-radius: 1px;
-    background: var(--viz-series-4);
+    background: var(--trip-mauve);
   }
 
   #japan-daily-map .key-airport {
     border-radius: 2px;
-    background: var(--viz-series-3);
+    background: var(--trip-sage);
   }
 
   #japan-daily-map .city-bubble-list {
@@ -1203,25 +1226,29 @@ html&gt;body{padding:0}&lt;/style&gt;
     padding: 0.85rem;
     scroll-behavior: smooth;
     scrollbar-width: thin;
+    scrollbar-color: var(--trip-border) transparent;
   }
 
   #japan-daily-map .city-bubble {
     margin-bottom: 0.65rem;
     overflow: clip;
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    background: var(--background);
+    border: 1px solid var(--trip-border);
+    border-radius: 14px;
+    background: var(--trip-panel);
     box-shadow: none;
     transition: border-color 160ms ease, transform 160ms ease;
   }
 
   #japan-daily-map .city-bubble:hover {
     transform: translateY(-1px);
+    border-color: var(--trip-coast);
+    background: var(--trip-panel-hover);
     box-shadow: none;
   }
 
   #japan-daily-map .city-bubble.is-selected {
-    border-color: color-mix(in srgb, var(--viz-series-1) 62%, var(--border));
+    border-color: var(--trip-terracotta);
+    background: var(--trip-panel-selected);
     box-shadow: none;
   }
 
@@ -1233,7 +1260,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     gap: 0.7rem;
     padding: 0.78rem 0.82rem;
     border: 0;
-    color: var(--foreground);
+    color: var(--trip-ink);
     background: transparent;
     font: inherit;
     text-align: left;
@@ -1241,7 +1268,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
 
   #japan-daily-map .city-bubble-summary:focus-visible {
-    outline: 3px solid var(--ring);
+    outline: 2px solid var(--trip-focus);
     outline-offset: -3px;
   }
 
@@ -1251,23 +1278,23 @@ html&gt;body{padding:0}&lt;/style&gt;
     height: 2.2rem;
     place-items: center;
     border-radius: 999px;
-    color: var(--background);
-    background: var(--viz-series-1);
+    color: var(--trip-sidebar);
+    background: var(--trip-blue);
     font-size: calc(var(--font-size-base) * 0.76);
     font-weight: 700;
   }
 
   #japan-daily-map .category-side .city-bubble-icon {
-    background: var(--viz-series-2);
+    background: var(--trip-terracotta);
   }
 
   #japan-daily-map .category-stop .city-bubble-icon {
-    background: var(--viz-series-4);
+    background: var(--trip-mauve);
   }
 
   #japan-daily-map .category-airport .city-bubble-icon {
     border-radius: 9px;
-    background: var(--viz-series-3);
+    background: var(--trip-sage);
   }
 
   #japan-daily-map .city-bubble-copy {
@@ -1287,7 +1314,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   #japan-daily-map .city-bubble-meta {
     margin-top: 0.18rem;
     overflow: hidden;
-    color: var(--muted-foreground);
+    color: var(--trip-muted);
     font-size: calc(var(--font-size-base) * 0.74);
     line-height: 1.25;
     text-overflow: ellipsis;
@@ -1295,7 +1322,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
 
   #japan-daily-map .city-bubble-chevron {
-    color: var(--muted-foreground);
+    color: var(--trip-muted);
     font-size: 1.2rem;
     line-height: 1;
     transition: transform 160ms ease;
@@ -1307,7 +1334,7 @@ html&gt;body{padding:0}&lt;/style&gt;
 
   #japan-daily-map .city-bubble-detail {
     padding: 0 0.9rem 0.9rem;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--trip-border);
   }
 
   #japan-daily-map .city-bubble-detail[hidden] {
@@ -1320,13 +1347,13 @@ html&gt;body{padding:0}&lt;/style&gt;
     flex-wrap: wrap;
     gap: 0.38rem 0.55rem;
     padding-top: 0.7rem;
-    color: var(--muted-foreground);
+    color: var(--trip-muted);
     font-size: calc(var(--font-size-base) * 0.72);
   }
 
   #japan-daily-map .city-bubble-note {
     margin: 0.55rem 0 0;
-    color: var(--foreground);
+    color: var(--trip-ink);
     font-size: calc(var(--font-size-base) * 0.82);
     line-height: 1.42;
   }
@@ -1337,7 +1364,7 @@ html&gt;body{padding:0}&lt;/style&gt;
 
   #japan-daily-map .day-row {
     padding: 0.72rem 0 0;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--trip-border);
   }
 
   #japan-daily-map .day-heading {
@@ -1349,7 +1376,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
 
   #japan-daily-map .day-heading strong {
-    color: var(--viz-series-1);
+    color: var(--trip-terracotta);
   }
 
   #japan-daily-map .day-plan {
@@ -1366,17 +1393,24 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
 
   #japan-daily-map .food-line {
-    color: var(--foreground);
+    color: var(--trip-ink);
   }
 
   #japan-daily-map .practical-line {
-    color: var(--muted-foreground);
+    color: var(--trip-muted);
+
+  }
+
+  #japan-daily-map .viz-badge {
+    border: 1px solid var(--trip-border);
+    color: var(--trip-blue);
+    background: #263139;
   }
 
   #japan-daily-map .map-status {
     margin: 0;
     padding: 0.8rem 1rem;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--trip-border);
     color: var(--destructive);
     font-size: calc(var(--font-size-base) * 0.8);
   }
@@ -1393,7 +1427,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background: var(--muted);
+    background: var(--trip-map);
   }
 
   #japan-daily-map .route-map {
@@ -1420,9 +1454,9 @@ html&gt;body{padding:0}&lt;/style&gt;
     align-items: center;
     gap: 0.25rem;
     padding: 0.25rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    background: color-mix(in srgb, var(--background) 90%, transparent);
+    border: 1px solid var(--trip-border);
+    border-radius: 12px;
+    background: var(--trip-sidebar);
     box-shadow: none;
     backdrop-filter: none;
   }
@@ -1431,10 +1465,10 @@ html&gt;body{padding:0}&lt;/style&gt;
     min-width: 2rem;
     height: 2rem;
     padding: 0 0.5rem;
-    border: 1px solid var(--border);
-    border-radius: calc(var(--radius-md) - 2px);
-    color: var(--foreground);
-    background: var(--background);
+    border: 1px solid var(--trip-border);
+    border-radius: 9px;
+    color: var(--trip-ink);
+    background: var(--trip-panel);
     font: inherit;
     font-weight: 600;
     line-height: 1;
@@ -1443,11 +1477,12 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
 
   #japan-daily-map .map-toolbar button:hover {
-    background: var(--muted);
+    border-color: var(--trip-coast);
+    background: var(--trip-panel-hover);
   }
 
   #japan-daily-map .map-toolbar button:focus-visible {
-    outline: 2px solid var(--ring);
+    outline: 2px solid var(--trip-focus);
     outline-offset: 2px;
   }
 
@@ -1464,7 +1499,7 @@ html&gt;body{padding:0}&lt;/style&gt;
 
   #japan-daily-map .map-zoom-level {
     min-width: 3.3rem;
-    color: var(--muted-foreground);
+    color: var(--trip-muted);
     font-size: calc(var(--font-size-base) * 0.72);
     font-variant-numeric: tabular-nums;
     text-align: center;
@@ -1476,24 +1511,24 @@ html&gt;body{padding:0}&lt;/style&gt;
     left: 0.6rem;
     bottom: 0.55rem;
     padding: 0.28rem 0.48rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    color: var(--muted-foreground);
-    background: color-mix(in srgb, var(--background) 88%, transparent);
+    border: 1px solid var(--trip-border);
+    border-radius: 8px;
+    color: var(--trip-muted);
+    background: var(--trip-sidebar);
     font-size: calc(var(--font-size-base) * 0.68);
     pointer-events: none;
     backdrop-filter: none;
   }
 
   #japan-daily-map .country {
-    fill: color-mix(in srgb, var(--muted) 54%, transparent);
-    stroke: var(--border);
+    fill: var(--trip-land);
+    stroke: #465159;
     stroke-width: 0.8;
   }
 
   #japan-daily-map .country-japan {
-    fill: color-mix(in srgb, var(--viz-series-1) 14%, var(--muted));
-    stroke: color-mix(in srgb, var(--viz-series-1) 48%, var(--border));
+    fill: var(--trip-land-japan);
+    stroke: var(--trip-coast);
     stroke-width: 1.2;
   }
 
@@ -1522,55 +1557,61 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
 
   #japan-daily-map .transport-segment.is-active .transport-line {
-    stroke: var(--foreground);
+    stroke: var(--trip-ink);
     stroke-width: 5;
     opacity: 1;
     filter: none;
   }
 
   #japan-daily-map .route-train {
-    stroke: var(--viz-series-1);
+    stroke: var(--trip-blue);
     stroke-width: 2.4;
   }
 
   #japan-daily-map .route-local {
-    stroke: var(--viz-series-3);
+    stroke: var(--trip-sage);
     stroke-width: 2.1;
     stroke-dasharray: 5 3;
   }
 
   #japan-daily-map .route-ferry {
-    stroke: var(--viz-series-2);
+    stroke: var(--trip-sand);
     stroke-width: 2;
     stroke-dasharray: 4 4;
   }
 
   #japan-daily-map .route-flight {
-    stroke: var(--viz-series-5);
+    stroke: var(--trip-mauve);
     stroke-width: 1.9;
     stroke-dasharray: 9 5;
   }
 
+  #japan-daily-map .map-legend-panel {
+    fill: var(--trip-sidebar);
+    stroke: var(--trip-border);
+    stroke-width: 1;
+  }
+
   #japan-daily-map .label-leader {
-    stroke: var(--muted-foreground);
+    stroke: var(--trip-muted);
     stroke-width: 0.8;
   }
 
   #japan-daily-map .map-label,
   #japan-daily-map .legend-label,
   #japan-daily-map .source-label {
-    fill: var(--foreground);
+    fill: var(--trip-ink);
     font-size: calc(var(--font-size-base) * 0.78);
     font-weight: 500;
     paint-order: stroke;
-    stroke: var(--background);
-    stroke-width: 3px;
+    stroke: var(--trip-map);
+    stroke-width: 2.2px;
     stroke-linejoin: round;
   }
 
   #japan-daily-map .legend-label,
   #japan-daily-map .source-label {
-    fill: var(--muted-foreground);
+    fill: var(--trip-muted);
     font-weight: 400;
   }
 
@@ -1579,23 +1620,23 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
 
   #japan-daily-map .marker-base {
-    fill: var(--viz-series-1);
+    fill: var(--trip-blue);
   }
 
   #japan-daily-map .marker-side {
-    fill: var(--viz-series-2);
+    fill: var(--trip-terracotta);
   }
 
   #japan-daily-map .marker-airport {
-    fill: var(--viz-series-3);
+    fill: var(--trip-sage);
   }
 
   #japan-daily-map .marker-stop {
-    fill: var(--viz-series-4);
+    fill: var(--trip-mauve);
   }
 
   #japan-daily-map .marker-shape {
-    stroke: var(--background);
+    stroke: var(--trip-sidebar);
     stroke-width: 1.8;
   }
 
@@ -1605,7 +1646,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
 
   #japan-daily-map .marker-number {
-    fill: var(--background);
+    fill: var(--trip-sidebar);
     font-size: 11px;
     font-weight: 500;
     pointer-events: none;
@@ -1618,7 +1659,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
 
   #japan-daily-map .stop-link.is-selected .marker-shape {
-    stroke: var(--primary);
+    stroke: var(--trip-terracotta);
     stroke-width: 3;
   }
 
@@ -1628,7 +1669,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
 
   #japan-daily-map .stop-link:focus-visible .focus-ring {
-    stroke: var(--ring);
+    stroke: var(--trip-focus);
     stroke-width: 3;
   }
 
@@ -1645,7 +1686,7 @@ html&gt;body{padding:0}&lt;/style&gt;
 
     #japan-daily-map .city-sidebar {
       grid-row: 2;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--trip-border);
       border-right: 0;
       box-shadow: none;
     }
@@ -2642,6 +2683,14 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
 
   function addLegend(group) {
+    group.appendChild(svgElement(&quot;rect&quot;, {
+      class: &quot;map-legend-panel&quot;,
+      x: 7,
+      y: 6,
+      width: 132,
+      height: 171,
+      rx: 12
+    }));
     const entries = [[&quot;base&quot;, &quot;Nuitée&quot;], [&quot;side&quot;, &quot;Excursion&quot;], [&quot;stop&quot;, &quot;Correspondance&quot;], [&quot;airport&quot;, &quot;Aéroport&quot;]];
     entries.forEach(([category, label], index) =&gt; {
       const y = 18 + index * 19;

@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const expectedSha256 =
-  "5fb808dbee5748f6e0accd64274952cc4251bf5a83deca4a9ff88b0ec3332905";
+  "62d5b149d0ed93960a72aeb5f3fcb8dd0d8ab633760dac08038ed3d86ede8ebf";
 const visualizationUrl = new URL(
   "../public/japan-daily-map.html",
   import.meta.url,
@@ -121,6 +121,11 @@ test("uses a full-screen map with expandable city bubbles", async () => {
   assert.match(srcdoc, /if \(!isClosing\) focusMapOnStop\(stop\)/);
   assert.doesNotMatch(srcdoc, /radial-gradient\(circle at 70% 20%/);
   assert.doesNotMatch(srcdoc, /drop-shadow\(/);
+  assert.match(srcdoc, /--trip-map: #252c31/);
+  assert.match(srcdoc, /--trip-terracotta: #cd8b69/);
+  assert.match(srcdoc, /background: var\(--trip-panel\)/);
+  assert.match(srcdoc, /stroke: var\(--trip-blue\)/);
+  assert.match(srcdoc, /class: "map-legend-panel"/);
 });
 
 test("contains the complete 22-day Hong Kong and Japan route", async () => {
