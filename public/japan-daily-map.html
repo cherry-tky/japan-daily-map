@@ -1126,7 +1126,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     overflow: hidden;
     border-right: 1px solid var(--border);
     background: var(--background);
-    box-shadow: 12px 0 32px color-mix(in srgb, var(--foreground) 10%, transparent);
+    box-shadow: none;
   }
 
   #japan-daily-map .city-sidebar-header {
@@ -1211,18 +1211,18 @@ html&gt;body{padding:0}&lt;/style&gt;
     border: 1px solid var(--border);
     border-radius: 18px;
     background: var(--background);
-    box-shadow: 0 3px 14px color-mix(in srgb, var(--foreground) 7%, transparent);
-    transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+    box-shadow: none;
+    transition: border-color 160ms ease, transform 160ms ease;
   }
 
   #japan-daily-map .city-bubble:hover {
     transform: translateY(-1px);
-    box-shadow: 0 6px 18px color-mix(in srgb, var(--foreground) 10%, transparent);
+    box-shadow: none;
   }
 
   #japan-daily-map .city-bubble.is-selected {
     border-color: color-mix(in srgb, var(--viz-series-1) 62%, var(--border));
-    box-shadow: 0 8px 24px color-mix(in srgb, var(--viz-series-1) 18%, transparent);
+    box-shadow: none;
   }
 
   #japan-daily-map .city-bubble-summary {
@@ -1393,9 +1393,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background:
-      radial-gradient(circle at 70% 20%, color-mix(in srgb, var(--viz-series-1) 12%, transparent), transparent 34%),
-      var(--muted);
+    background: var(--muted);
   }
 
   #japan-daily-map .route-map {
@@ -1425,8 +1423,8 @@ html&gt;body{padding:0}&lt;/style&gt;
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
     background: color-mix(in srgb, var(--background) 90%, transparent);
-    box-shadow: 0 2px 10px color-mix(in srgb, var(--foreground) 12%, transparent);
-    backdrop-filter: blur(8px);
+    box-shadow: none;
+    backdrop-filter: none;
   }
 
   #japan-daily-map .map-toolbar button {
@@ -1484,7 +1482,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     background: color-mix(in srgb, var(--background) 88%, transparent);
     font-size: calc(var(--font-size-base) * 0.68);
     pointer-events: none;
-    backdrop-filter: blur(6px);
+    backdrop-filter: none;
   }
 
   #japan-daily-map .country {
@@ -1504,7 +1502,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     stroke-linecap: round;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
-    transition: opacity 140ms ease, stroke 140ms ease, stroke-width 140ms ease, filter 140ms ease;
+    transition: opacity 140ms ease, stroke 140ms ease, stroke-width 140ms ease;
   }
 
   #japan-daily-map .transport-segment {
@@ -1527,7 +1525,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     stroke: var(--foreground);
     stroke-width: 5;
     opacity: 1;
-    filter: drop-shadow(0 0 4px var(--background)) drop-shadow(0 0 5px var(--foreground));
+    filter: none;
   }
 
   #japan-daily-map .route-train {
@@ -1649,7 +1647,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       grid-row: 2;
       border-top: 1px solid var(--border);
       border-right: 0;
-      box-shadow: 0 -12px 28px color-mix(in srgb, var(--foreground) 10%, transparent);
+      box-shadow: none;
     }
 
     #japan-daily-map .city-sidebar-header {
@@ -2487,8 +2485,9 @@ html&gt;body{padding:0}&lt;/style&gt;
       detail.append(detailMeta, note, citySchedule);
 
       summary.addEventListener(&quot;click&quot;, () =&gt; {
+        const isClosing = expandedId === stop.id;
         selectStop(stop, { scrollBubble: false, toggleBubble: true });
-        focusMapOnStop(stop);
+        if (!isClosing) focusMapOnStop(stop);
       });
       bubble.append(summary, detail);
       cityBubbleList.appendChild(bubble);
