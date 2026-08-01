@@ -1504,6 +1504,30 @@ html&gt;body{padding:0}&lt;/style&gt;
     stroke-linecap: round;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
+    transition: opacity 140ms ease, stroke 140ms ease, stroke-width 140ms ease, filter 140ms ease;
+  }
+
+  #japan-daily-map .transport-segment {
+    cursor: pointer;
+  }
+
+  #japan-daily-map .transport-hit {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 18;
+    vector-effect: non-scaling-stroke;
+    pointer-events: stroke;
+  }
+
+  #japan-daily-map .transport-layer.is-hovering .transport-segment:not(.is-active) .transport-line {
+    opacity: 0.14;
+  }
+
+  #japan-daily-map .transport-segment.is-active .transport-line {
+    stroke: var(--foreground);
+    stroke-width: 5;
+    opacity: 1;
+    filter: drop-shadow(0 0 4px var(--background)) drop-shadow(0 0 5px var(--foreground));
   }
 
   #japan-daily-map .route-train {
@@ -2187,7 +2211,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   let panX = 0;
   let panY = 0;
   const minZoom = 0.65;
-  const maxZoom = 5;
+  const maxZoom = 14;
   const activePointers = new Map();
   const projectedStopPositions = new Map();
   let gesture = null;
@@ -2275,7 +2299,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   function focusMapOnStop(stop) {
     const point = projectedStopPositions.get(stop.id);
     if (!point || !mapViewport) return;
-    zoomScale = clampZoom(Math.max(zoomScale, 3.4));
+    zoomScale = clampZoom(Math.max(zoomScale, 7));
     panX = mapWidth / 2 - point.x * zoomScale;
     panY = mapHeight / 2 - point.y * zoomScale;
     applyViewport();
@@ -2292,18 +2316,18 @@ html&gt;body{padding:0}&lt;/style&gt;
     };
   }
 
-  zoomInButton.addEventListener(&quot;click&quot;, () =&gt; zoomTo(zoomScale * 1.25));
-  zoomOutButton.addEventListener(&quot;click&quot;, () =&gt; zoomTo(zoomScale / 1.25));
+  zoomInButton.addEventListener(&quot;click&quot;, () =&gt; zoomTo(zoomScale * 1.5));
+  zoomOutButton.addEventListener(&quot;click&quot;, () =&gt; zoomTo(zoomScale / 1.5));
   resetMapButton.addEventListener(&quot;click&quot;, resetViewport);
 
   svg.addEventListener(&quot;wheel&quot;, (event) =&gt; {
     event.preventDefault();
-    zoomTo(zoomScale * Math.exp(-event.deltaY * 0.0015), event.clientX, event.clientY);
+    zoomTo(zoomScale * Math.exp(-event.deltaY * 0.0023), event.clientX, event.clientY);
   }, { passive: false });
 
   svg.addEventListener(&quot;dblclick&quot;, (event) =&gt; {
     event.preventDefault();
-    zoomTo(zoomScale * 1.5, event.clientX, event.clientY);
+    zoomTo(zoomScale * 2, event.clientX, event.clientY);
   });
 
   svg.addEventListener(&quot;pointerdown&quot;, (event) =&gt; {
@@ -2358,10 +2382,10 @@ html&gt;body{padding:0}&lt;/style&gt;
     const panStep = 24;
     if (event.key === &quot;+&quot; || event.key === &quot;=&quot;) {
       event.preventDefault();
-      zoomTo(zoomScale * 1.25);
+      zoomTo(zoomScale * 1.5);
     } else if (event.key === &quot;-&quot;) {
       event.preventDefault();
-      zoomTo(zoomScale / 1.25);
+      zoomTo(zoomScale / 1.5);
     } else if (event.key === &quot;0&quot;) {
       event.preventDefault();
       resetViewport();
@@ -2658,17 +2682,45 @@ html&gt;body{padding:0}&lt;/style&gt;
       });
       mapViewport.appendChild(countryGroup);
 
-      const transportGroup = svgElement(&quot;g&quot;, { &quot;aria-label&quot;: &quot;Tracés des transports du voyage&quot; });
+      const transportGroup = svgElement(&quot;g&quot;, {
+        class: &quot;transport-layer&quot;,
+        &quot;aria-label&quot;: &quot;Tracés des transports du voyage&quot;
+      });
       transportSegments.forEach((segment) =&gt; {
+        const segmentPathData = path({ type: &quot;LineString&quot;, coordinates: segment.coordinates });
+        const segmentGroup = svgElement(&quot;g&quot;, {
+          class: &quot;transport-segment&quot;,
+          tabindex: 0,
+          &quot;aria-label&quot;: segment.label,
+          &quot;data-tooltip&quot;: segment.label,
+          &quot;data-tooltip-placement&quot;: &quot;top&quot;
+        });
         const transportPath = svgElement(&quot;path&quot;, {
           class: `transport-line route-${segment.mode}`,
-          d: path({ type: &quot;LineString&quot;, coordinates: segment.coordinates }),
-          &quot;aria-label&quot;: segment.label
+          d: segmentPathData
+        });
+        const transportHit = svgElement(&quot;path&quot;, {
+          class: &quot;transport-hit&quot;,
+          d: segmentPathData,
+          &quot;aria-hidden&quot;: &quot;true&quot;
         });
         const segmentTitle = svgElement(&quot;title&quot;);
         segmentTitle.textContent = segment.label;
         transportPath.appendChild(segmentTitle);
-        transportGroup.appendChild(transportPath);
+        const activateSegment = () =&gt; {
+          transportGroup.classList.add(&quot;is-hovering&quot;);
+          segmentGroup.classList.add(&quot;is-active&quot;);
+        };
+        const deactivateSegment = () =&gt; {
+          transportGroup.classList.remove(&quot;is-hovering&quot;);
+          segmentGroup.classList.remove(&quot;is-active&quot;);
+        };
+        segmentGroup.addEventListener(&quot;pointerenter&quot;, activateSegment);
+        segmentGroup.addEventListener(&quot;pointerleave&quot;, deactivateSegment);
+        segmentGroup.addEventListener(&quot;focus&quot;, activateSegment);
+        segmentGroup.addEventListener(&quot;blur&quot;, deactivateSegment);
+        segmentGroup.append(transportPath, transportHit);
+        transportGroup.appendChild(segmentGroup);
       });
       mapViewport.appendChild(transportGroup);
 

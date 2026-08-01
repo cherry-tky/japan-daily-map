@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const expectedSha256 =
-  "fa6c34498dccaba9ff27c999c90d25aabfc424b2056435764d8a9b82859516b2";
+  "4d11031f72a1f462d766d3678b9e0b489ee1cb1fc918358d0b5e78b9fe60c75f";
 const visualizationUrl = new URL(
   "../public/japan-daily-map.html",
   import.meta.url,
@@ -79,6 +79,8 @@ test("includes valid drag and zoom controls in the sandboxed map", async () => {
   assert.match(srcdoc, /addEventListener\("wheel"/);
   assert.match(srcdoc, /addEventListener\("pointerdown"/);
   assert.match(srcdoc, /class: "map-viewport"/);
+  assert.match(srcdoc, /const maxZoom = 14/);
+  assert.match(srcdoc, /event\.deltaY \* 0\.0023/);
   assert.match(srcdoc, /Math\.pow\(zoomScale, -1\.18\)/);
   assert.match(srcdoc, /class: "marker-visual"/);
   assert.match(srcdoc, /class: "label-visual"/);
@@ -102,7 +104,7 @@ test("uses a full-screen map with expandable city bubbles", async () => {
   assert.match(srcdoc, /grid-template-columns:\s*minmax\(330px, 420px\)/);
   assert.match(srcdoc, /function buildCityBubbles\(\)/);
   assert.match(srcdoc, /function focusMapOnStop\(stop\)/);
-  assert.match(srcdoc, /Math\.max\(zoomScale, 3\.4\)/);
+  assert.match(srcdoc, /Math\.max\(zoomScale, 7\)/);
   assert.match(srcdoc, /panX = mapWidth \/ 2 - point\.x \* zoomScale/);
   assert.match(srcdoc, /panY = mapHeight \/ 2 - point\.y \* zoomScale/);
   assert.match(srcdoc, /focusMapOnStop\(stop\)/);
@@ -139,6 +141,11 @@ test("contains the complete 22-day Hong Kong and Japan route", async () => {
   assert.match(srcdoc, /route-ferry/);
   assert.match(srcdoc, /route-flight/);
   assert.match(srcdoc, /transportSegments\.forEach\(\(segment\)/);
+  assert.match(srcdoc, /class: "transport-segment"/);
+  assert.match(srcdoc, /class: "transport-hit"/);
+  assert.match(srcdoc, /segmentGroup\.addEventListener\("pointerenter", activateSegment\)/);
+  assert.match(srcdoc, /transportGroup\.classList\.add\("is-hovering"\)/);
+  assert.match(srcdoc, /data-tooltip/);
   assert.doesNotMatch(srcdoc, /coordinates: routeIds\.map/);
   assert.doesNotMatch(srcdoc, /mapName: "4 Osaka"/);
   assert.doesNotMatch(srcdoc, /mapName: "5 Okayama"/);
