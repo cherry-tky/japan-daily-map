@@ -1,0 +1,22 @@
+{
+  "name": "Hong Kong et Japon 2026",
+  "short_name": "Japon 2026",
+  "start_url": "/japan-daily-map",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#bc002d",
+  "icons": [
+    {
+      "src": "/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

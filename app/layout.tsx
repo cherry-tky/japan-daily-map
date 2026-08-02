@@ -7,9 +7,19 @@ export const metadata: Metadata = {
   description:
     "Un programme détaillé pour deux voyageurs, de Bruxelles à Hong Kong puis au Japon, du 3 au 25 août 2026.",
   icons: {
-    icon: [{ url: "/favicon.png", type: "image/png", sizes: "512x512" }],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+    icon: [
+      { url: "/favicon.ico", type: "image/x-icon", sizes: "32x32" },
+      { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { url: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
+    ],
+    shortcut: ["/favicon.ico"],
+    apple: [
+      { url: "/apple-touch-icon-180x180.png", sizes: "180x180" },
+      { url: "/apple-touch-icon-167x167.png", sizes: "167x167" },
+      { url: "/apple-touch-icon-152x152.png", sizes: "152x152" },
+    ],
   },
+  manifest: "/site.webmanifest",
   openGraph: {
     type: "website",
     title: "Hong Kong et Japon 2026 — itinéraire jour par jour",

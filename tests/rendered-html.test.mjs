@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const expectedSha256 =
-  "81c8b6c0204e99be4c3ca9040697aaa3b50045a67189811093dbe5fb8871a315";
+  "4ed87f7f48e069bf81b5dbb289d3d66944c50c1f05d3f6372c66fa8cabaf3003";
 const visualizationUrl = new URL(
   "../public/japan-daily-map.html",
   import.meta.url,
@@ -73,8 +73,14 @@ test("keeps the supplied CSP and sandboxed iframe", async () => {
     /<iframe[^>]+sandbox=["']allow-scripts allow-popups allow-popups-to-escape-sandbox["']/i,
   );
   assert.equal((html.match(/<iframe\b/gi) ?? []).length, 1);
-  assert.match(html, /rel="icon"[^>]+href="\/favicon\.png\?v=1"/);
-  assert.match(html, /rel="apple-touch-icon"[^>]+href="\/apple-touch-icon\.png\?v=1"/);
+  assert.match(html, /rel="icon"[^>]+href="\/favicon\.ico"/);
+  assert.match(html, /rel="shortcut icon"[^>]+href="\/favicon\.ico"/);
+  assert.match(html, /rel="icon"[^>]+sizes="32x32"[^>]+href="\/favicon-32x32\.png"/);
+  assert.match(html, /rel="icon"[^>]+sizes="16x16"[^>]+href="\/favicon-16x16\.png"/);
+  assert.match(html, /rel="apple-touch-icon"[^>]+sizes="180x180"[^>]+href="\/apple-touch-icon-180x180\.png"/);
+  assert.match(html, /rel="apple-touch-icon"[^>]+sizes="167x167"[^>]+href="\/apple-touch-icon-167x167\.png"/);
+  assert.match(html, /rel="apple-touch-icon"[^>]+sizes="152x152"[^>]+href="\/apple-touch-icon-152x152\.png"/);
+  assert.match(html, /rel="manifest" href="\/site\.webmanifest"/);
 });
 
 test("includes valid drag and zoom controls in the sandboxed map", async () => {
