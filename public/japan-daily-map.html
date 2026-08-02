@@ -29,35 +29,9 @@
 html,body{width:100%;height:100%;margin:0;overflow:hidden}
 body{box-sizing:border-box;background:inherit;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 iframe{display:block;width:100%;height:100vh;height:100dvh;margin:0;border:0}
-.route-switcher{position:fixed;top:14px;right:14px;z-index:20;color:#263044}
-.route-switcher details{position:relative}
-.route-switcher summary{display:grid;width:44px;height:44px;padding:0;place-items:center;list-style:none;cursor:pointer;border:1px solid #e2e7ef;border-radius:14px;background:#fff}
-.route-switcher summary::-webkit-details-marker{display:none}
-.route-switcher summary:focus-visible{outline:3px solid #6373eb;outline-offset:2px}
-.menu-icon{display:grid;width:19px;gap:4px}
-.menu-icon i{display:block;height:2px;border-radius:999px;background:#263044}
-.route-menu{position:absolute;top:52px;right:0;display:grid;width:min(310px,calc(100vw - 28px));box-sizing:border-box;padding:8px;gap:4px;border:1px solid #e2e7ef;border-radius:16px;background:#fff}
-.route-menu strong{padding:9px 10px 6px;color:#788397;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-.route-menu a{display:grid;padding:11px 12px;gap:3px;border-radius:11px;color:#263044;text-decoration:none}
-.route-menu a:hover{background:#f0f2f7}
-.route-menu a[aria-current="page"]{color:#fff;background:#6373eb}
-.route-menu span{font-size:14px;font-weight:750}
-.route-menu small{color:#788397;font-size:12px;line-height:1.35}
-.route-menu a[aria-current="page"] small{color:rgba(255,255,255,.78)}
 </style>
 </head>
 <body>
-<nav class="route-switcher" aria-label="Alternatives d’itinéraire">
-  <details>
-    <summary aria-label="Ouvrir le menu des itinéraires">
-      <span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>
-    </summary>
-    <div class="route-menu">
-      <strong>Itinéraire</strong>
-      <a href="/japan-daily-map" data-route="current" aria-current="page"><span>Plan actuel</span><small>Kyoto + Hikone</small></a>
-    </div>
-  </details>
-</nav>
 <iframe id="codex-visualization" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" scrolling="no" referrerpolicy="no-referrer" title="japan-daily-map.html" data-srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;fr-FR&quot;&gt;
 &lt;head&gt;
@@ -1150,11 +1124,14 @@ html&gt;body{padding:0}&lt;/style&gt;
   &lt;/aside&gt;
   &lt;main class=&quot;map-stage&quot;&gt;
     &lt;div class=&quot;map-frame&quot;&gt;
-      &lt;div class=&quot;map-toolbar&quot; role=&quot;group&quot; aria-label=&quot;Commandes de zoom&quot;&gt;
+      &lt;div class=&quot;map-toolbar&quot; role=&quot;group&quot; aria-label=&quot;Commandes de la carte&quot;&gt;
         &lt;button type=&quot;button&quot; data-map-action=&quot;zoom-out&quot; aria-label=&quot;Dézoomer&quot;&gt;−&lt;/button&gt;
         &lt;span id=&quot;japan-daily-map-zoom-level&quot; class=&quot;map-zoom-level&quot; aria-live=&quot;polite&quot;&gt;100%&lt;/span&gt;
         &lt;button type=&quot;button&quot; data-map-action=&quot;zoom-in&quot; aria-label=&quot;Zoomer&quot;&gt;+&lt;/button&gt;
-        &lt;button type=&quot;button&quot; class=&quot;map-reset&quot; data-map-action=&quot;reset&quot;&gt;Recentrer&lt;/button&gt;
+        &lt;button type=&quot;button&quot; class=&quot;map-reset&quot; data-map-action=&quot;reset&quot; aria-label=&quot;Recentrer la carte&quot;&gt;
+          &lt;span class=&quot;map-reset-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+          &lt;span class=&quot;map-reset-label&quot;&gt;Recentrer&lt;/span&gt;
+        &lt;/button&gt;
       &lt;/div&gt;
       &lt;div class=&quot;map-gesture-hint&quot;&gt;Glissez pour déplacer • Molette ou pincement pour zoomer&lt;/div&gt;
       &lt;svg class=&quot;route-map&quot; role=&quot;img&quot; tabindex=&quot;0&quot; aria-label=&quot;Carte interactive du voyage à Hong Kong et au Japon&quot; aria-describedby=&quot;japan-daily-map-desc&quot;&gt;&lt;/svg&gt;
@@ -1619,9 +1596,31 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
 
   #japan-daily-map .map-toolbar .map-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.38rem;
     min-width: auto;
     padding-inline: 0.65rem;
     font-size: calc(var(--font-size-base) * 0.78);
+  }
+
+  #japan-daily-map .map-reset-icon {
+    position: relative;
+    display: none;
+    width: 1rem;
+    height: 1rem;
+    box-sizing: border-box;
+    border: 2px solid currentColor;
+    border-radius: 999px;
+  }
+
+  #japan-daily-map .map-reset-icon::after {
+    position: absolute;
+    inset: 0.2rem;
+    border-radius: 999px;
+    background: currentColor;
+    content: &quot;&quot;;
   }
 
   #japan-daily-map .map-zoom-level {
@@ -2268,7 +2267,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
 
   #japan-daily-map .map-toolbar {
-    right: 4.7rem;
+    right: 0.6rem;
   }
 
   #japan-daily-map .trip-progress {
@@ -2462,7 +2461,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     }
 
     #japan-daily-map .map-toolbar {
-      right: 4.2rem;
+      right: 0.6rem;
     }
 
     #japan-daily-map .trip-progress {
@@ -2564,6 +2563,8 @@ html&gt;body{padding:0}&lt;/style&gt;
       flex: 0 0 auto;
       padding: 0 0.72rem;
       background: #6373eb;
+      cursor: ns-resize;
+      touch-action: none;
     }
 
     #japan-daily-map .mobile-sheet-handle {
@@ -2704,6 +2705,37 @@ html&gt;body{padding:0}&lt;/style&gt;
     #japan-daily-map .map-toolbar {
       top: max(0.5rem, env(safe-area-inset-top));
       right: 0.5rem;
+      gap: 0.12rem;
+      padding: 0.2rem;
+      border-radius: 13px;
+    }
+
+    #japan-daily-map .map-toolbar [data-map-action=&quot;zoom-out&quot;],
+    #japan-daily-map .map-toolbar [data-map-action=&quot;zoom-in&quot;] {
+      display: none;
+    }
+
+    #japan-daily-map .map-zoom-level {
+      min-width: 3.65rem;
+      padding-inline: 0.25rem;
+      font-size: calc(var(--font-size-base) * 0.78);
+      font-weight: 700;
+    }
+
+    #japan-daily-map .map-toolbar .map-reset {
+      width: 2.5rem;
+      min-width: 2.5rem;
+      height: 2.5rem;
+      padding: 0;
+      border-radius: 10px;
+    }
+
+    #japan-daily-map .map-reset-icon {
+      display: block;
+    }
+
+    #japan-daily-map .map-reset-label {
+      display: none;
     }
   }
 
@@ -2732,6 +2764,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   const nextProgressButton = root.querySelector(&quot;[data-progress-action='next']&quot;);
   const sidebarOrderButtons = [...root.querySelectorAll(&quot;[data-sidebar-order]&quot;)];
   const citySidebar = root.querySelector(&quot;.city-sidebar&quot;);
+  const mobileSheetDragZone = root.querySelector(&quot;.mobile-sheet-chrome&quot;);
   const mobileSheetHandle = root.querySelector(&quot;.mobile-sheet-handle&quot;);
   const mobileSheetCurrent = root.querySelector(&quot;.mobile-sheet-current&quot;);
   const mobileSheetDay = document.getElementById(&quot;japan-mobile-sheet-day&quot;);
@@ -3577,6 +3610,10 @@ html&gt;body{padding:0}&lt;/style&gt;
   function endMobileSheetGesture(event) {
     if (!mobileSheetGesture || event.pointerId !== mobileSheetGesture.pointerId) return;
     const gestureData = mobileSheetGesture;
+    if (!gestureData.dragging) {
+      mobileSheetGesture = null;
+      return;
+    }
     const deltaY = event.clientY - gestureData.startY;
     const duration = Math.max(performance.now() - gestureData.startedAt, 1);
     const velocity = deltaY / duration;
@@ -3591,8 +3628,8 @@ html&gt;body{padding:0}&lt;/style&gt;
     suppressMobileSheetClick = Math.abs(deltaY) &gt; 5;
     mobileSheetGesture = null;
     setMobileSheetState(nextState);
-    if (mobileSheetHandle.hasPointerCapture(event.pointerId)) {
-      mobileSheetHandle.releasePointerCapture(event.pointerId);
+    if (mobileSheetDragZone.hasPointerCapture(event.pointerId)) {
+      mobileSheetDragZone.releasePointerCapture(event.pointerId);
     }
     if (suppressMobileSheetClick) {
       globalThis.setTimeout(() =&gt; { suppressMobileSheetClick = false; }, 0);
@@ -3820,22 +3857,31 @@ html&gt;body{padding:0}&lt;/style&gt;
           : &quot;normal&quot;
     );
   });
-  mobileSheetHandle.addEventListener(&quot;pointerdown&quot;, (event) =&gt; {
+  mobileSheetDragZone.addEventListener(&quot;pointerdown&quot;, (event) =&gt; {
     if (!globalThis.matchMedia(&quot;(max-width: 680px)&quot;).matches || event.button !== 0) return;
     const snapHeights = mobileSheetSnapHeights();
     mobileSheetGesture = {
       pointerId: event.pointerId,
+      startX: event.clientX,
       startY: event.clientY,
       startHeight: snapHeights[mobileSheetState],
-      startedAt: performance.now()
+      startedAt: performance.now(),
+      dragging: false
     };
     suppressMobileSheetClick = false;
-    mobileSheetHandle.setPointerCapture(event.pointerId);
-    citySidebar.classList.add(&quot;is-mobile-sheet-dragging&quot;);
-    citySidebar.style.setProperty(&quot;--mobile-sheet-drag-height&quot;, `${mobileSheetGesture.startHeight}px`);
   });
-  mobileSheetHandle.addEventListener(&quot;pointermove&quot;, (event) =&gt; {
+  mobileSheetDragZone.addEventListener(&quot;pointermove&quot;, (event) =&gt; {
     if (!mobileSheetGesture || event.pointerId !== mobileSheetGesture.pointerId) return;
+    const horizontalDistance = Math.abs(event.clientX - mobileSheetGesture.startX);
+    const verticalDistance = Math.abs(event.clientY - mobileSheetGesture.startY);
+    if (!mobileSheetGesture.dragging) {
+      if (verticalDistance &lt; 7 || verticalDistance &lt; horizontalDistance) return;
+      mobileSheetGesture.dragging = true;
+      mobileSheetDragZone.setPointerCapture(event.pointerId);
+      citySidebar.classList.add(&quot;is-mobile-sheet-dragging&quot;);
+      citySidebar.style.setProperty(&quot;--mobile-sheet-drag-height&quot;, `${mobileSheetGesture.startHeight}px`);
+    }
+    event.preventDefault();
     const snapHeights = mobileSheetSnapHeights();
     const nextHeight = Math.max(
       snapHeights.minimized,
@@ -3843,8 +3889,8 @@ html&gt;body{padding:0}&lt;/style&gt;
     );
     citySidebar.style.setProperty(&quot;--mobile-sheet-drag-height&quot;, `${nextHeight}px`);
   });
-  mobileSheetHandle.addEventListener(&quot;pointerup&quot;, endMobileSheetGesture);
-  mobileSheetHandle.addEventListener(&quot;pointercancel&quot;, endMobileSheetGesture);
+  globalThis.addEventListener(&quot;pointerup&quot;, endMobileSheetGesture);
+  globalThis.addEventListener(&quot;pointercancel&quot;, endMobileSheetGesture);
   document.addEventListener(&quot;keydown&quot;, (event) =&gt; {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     const target = event.target;

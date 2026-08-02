@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const expectedSha256 =
-  "765430160ddee378022f25142c9027931bfd506c1d644e3266a8f12312482b75";
+  "d3e208de6bce0cd901d6f7629c4ebf6f3746859bfe389409434e745f1d22f813";
 const visualizationUrl = new URL(
   "../public/japan-daily-map.html",
   import.meta.url,
@@ -277,6 +277,9 @@ test("turns the phone sidebar into a solid three-position bottom sheet", async (
   assert.match(srcdoc, /class="mobile-sheet-handle"/);
   assert.match(srcdoc, /aria-controls="japan-daily-map-city-list"/);
   assert.match(srcdoc, /class="mobile-sheet-summary"/);
+  assert.match(srcdoc, /class="map-reset-icon"/);
+  assert.match(srcdoc, /class="map-reset-label"/);
+  assert.match(srcdoc, /aria-label="Recentrer la carte"/);
   assert.match(srcdoc, /data-mobile-progress-action="previous"/);
   assert.match(srcdoc, /data-mobile-progress-action="next"/);
   assert.match(srcdoc, /@media \(max-width: 680px\)/);
@@ -288,15 +291,21 @@ test("turns the phone sidebar into a solid three-position bottom sheet", async (
   assert.match(srcdoc, /-webkit-overflow-scrolling: touch/);
   assert.match(srcdoc, /background: #6373eb/);
   assert.match(srcdoc, /touch-action: none/);
+  assert.match(srcdoc, /\.map-toolbar \[data-map-action="zoom-out"\],[\s\S]*?display: none/);
+  assert.match(srcdoc, /\.map-reset-icon \{[\s\S]*?display: block/);
+  assert.match(srcdoc, /\.map-reset-label \{[\s\S]*?display: none/);
   assert.match(srcdoc, /\.map-legend \{[\s\S]*?display: none/);
   assert.match(srcdoc, /function mobileSheetSnapHeights\(\)/);
   assert.match(srcdoc, /function setMobileSheetState\(nextState\)/);
   assert.match(srcdoc, /function closestMobileSheetState\(height\)/);
   assert.match(srcdoc, /function endMobileSheetGesture\(event\)/);
   assert.match(srcdoc, /const snapOrder = \["minimized", "normal", "expanded"\]/);
-  assert.match(srcdoc, /mobileSheetHandle\.addEventListener\("pointerdown"/);
-  assert.match(srcdoc, /mobileSheetHandle\.addEventListener\("pointermove"/);
-  assert.match(srcdoc, /mobileSheetHandle\.addEventListener\("pointerup", endMobileSheetGesture\)/);
+  assert.match(srcdoc, /const mobileSheetDragZone = root\.querySelector\("\.mobile-sheet-chrome"\)/);
+  assert.match(srcdoc, /mobileSheetDragZone\.addEventListener\("pointerdown"/);
+  assert.match(srcdoc, /mobileSheetDragZone\.addEventListener\("pointermove"/);
+  assert.match(srcdoc, /verticalDistance < 7 \|\| verticalDistance < horizontalDistance/);
+  assert.match(srcdoc, /mobileSheetDragZone\.setPointerCapture\(event\.pointerId\)/);
+  assert.match(srcdoc, /globalThis\.addEventListener\("pointerup", endMobileSheetGesture\)/);
   assert.match(srcdoc, /mobileSheetCurrent\.addEventListener\("click"/);
   assert.match(srcdoc, /previousMobileDayButton\.addEventListener\("click", \(\) => stepProgressDay\(-1\)\)/);
   assert.match(srcdoc, /nextMobileDayButton\.addEventListener\("click", \(\) => stepProgressDay\(1\)\)/);
@@ -401,14 +410,13 @@ test("keeps every train corridor detailed enough to follow its railway geography
   }
 });
 
-test("keeps only the current itinerary", async () => {
+test("keeps only the current itinerary without a burger switcher", async () => {
   const currentHtml = await readFile(visualizationUrl, "utf8");
-  assert.match(
-    currentHtml,
-    /data-route="current" aria-current="page"/,
-  );
-  assert.match(currentHtml, /class="route-switcher"/);
-  assert.match(currentHtml, />Plan actuel</);
+  assert.doesNotMatch(currentHtml, /class="route-switcher"/);
+  assert.doesNotMatch(currentHtml, /class="menu-icon"/);
+  assert.doesNotMatch(currentHtml, /Ouvrir le menu des itinéraires/);
+  assert.doesNotMatch(currentHtml, />Plan actuel</);
+  assert.doesNotMatch(currentHtml, /data-route="current"/);
   assert.doesNotMatch(currentHtml, /data-route="alternative-/);
   assert.doesNotMatch(currentHtml, /\/japan-alternative-/);
   for (const url of removedAlternativeUrls) {
