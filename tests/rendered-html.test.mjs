@@ -4,11 +4,46 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const expectedSha256 =
-  "58c1f5d7c80161194b9501f93cd3337b2d2e574ffa9aac542f8f747c69784abc";
+  "b758a71ba2497551ead267ebffe65fbedc0b3a9e99c4a4fa941562462b0de203";
 const visualizationUrl = new URL(
   "../public/japan-daily-map.html",
   import.meta.url,
 );
+const alternatives = [
+  {
+    key: "alternative-1",
+    url: new URL("../public/japan-alternative-1.html", import.meta.url),
+    heading: "Osaka et six nuits à Tokyo, jour par jour",
+    checks: [
+      /&quot;id&quot;: &quot;osaka&quot;/,
+      /&quot;meta&quot;: &quot;2 nuits • Jours 7–9&quot;/,
+      /&quot;meta&quot;: &quot;6 nuits • Jours 16–22&quot;/,
+      /&quot;id&quot;: &quot;uno-kaga&quot;/,
+    ],
+  },
+  {
+    key: "alternative-2",
+    url: new URL("../public/japan-alternative-2.html", import.meta.url),
+    heading: "Osaka, Naoshima et Kyoto, jour par jour",
+    checks: [
+      /&quot;id&quot;: &quot;osaka&quot;/,
+      /&quot;meta&quot;: &quot;2 nuits • Jours 11–13&quot;/,
+      /&quot;id&quot;: &quot;uno-kyoto&quot;/,
+      /&quot;id&quot;: &quot;kyoto-kaga&quot;/,
+    ],
+  },
+  {
+    key: "alternative-3",
+    url: new URL("../public/japan-alternative-3.html", import.meta.url),
+    heading: "Osaka, Hikone et Kanazawa, jour par jour",
+    checks: [
+      /&quot;id&quot;: &quot;osaka&quot;/,
+      /&quot;meta&quot;: &quot;1 nuit • Jours 11–12&quot;/,
+      /&quot;meta&quot;: &quot;3 nuits • Jours 14–17&quot;/,
+      /&quot;id&quot;: &quot;hikone-kaga-station&quot;/,
+    ],
+  },
+];
 
 function decodeDataSrcdoc(html) {
   const match = html.match(/data-srcdoc="([\s\S]*?)"><\/iframe>/i);
@@ -185,4 +220,35 @@ test("contains the complete 22-day Hong Kong and Japan route", async () => {
   assert.doesNotMatch(srcdoc, /Shirakawa-go/);
   assert.doesNotMatch(srcdoc, /Takayama/);
   assert.match(srcdoc, /sideLinks = \[\["naoshima", "teshima"\]\]/);
+});
+
+test("provides a navigable page for every workbook alternative", async () => {
+  const currentHtml = await readFile(visualizationUrl, "utf8");
+  for (const route of ["current", ...alternatives.map((item) => item.key)]) {
+    assert.match(currentHtml, new RegExp(`data-route="${route}"`));
+  }
+  assert.match(
+    currentHtml,
+    /data-route="current" aria-current="page"/,
+  );
+  assert.match(currentHtml, /class="route-switcher"/);
+
+  for (const alternative of alternatives) {
+    const html = await readFile(alternative.url, "utf8");
+    const srcdoc = decodeDataSrcdoc(html);
+    assert.match(
+      html,
+      new RegExp(
+        `data-route="${alternative.key}" aria-current="page"`,
+      ),
+    );
+    assert.match(srcdoc, new RegExp(alternative.heading));
+    assert.match(srcdoc, /"id": 22/);
+    assert.match(srcdoc, /const transportSegments = \[/);
+    assert.match(
+      html,
+      /sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"/,
+    );
+    for (const check of alternative.checks) assert.match(html, check);
+  }
 });

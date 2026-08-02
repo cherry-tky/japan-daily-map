@@ -15,9 +15,43 @@
 <meta name="twitter:title" content="Hong Kong et Japon 2026 — itinéraire jour par jour">
 <meta name="twitter:description" content="22 jours, 2 voyageurs : itinéraire quotidien, étapes, repas et conseils pratiques.">
 <meta name="twitter:image" content="https://edouardcherry.com/og.png">
-<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{width:100%;height:100%;margin:0;overflow:hidden}body{box-sizing:border-box;background:inherit}iframe{display:block;width:100%;height:100vh;margin:0;border:0}</style>
+<style>
+:root{color-scheme:light dark;background:light-dark(rgb(255 255 255),rgb(24 24 24))}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{box-sizing:border-box;background:inherit;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+iframe{display:block;width:100%;height:100vh;margin:0;border:0}
+.route-switcher{position:fixed;top:14px;right:14px;z-index:20;color:#263044}
+.route-switcher details{position:relative}
+.route-switcher summary{display:grid;width:44px;height:44px;padding:0;place-items:center;list-style:none;cursor:pointer;border:1px solid #e2e7ef;border-radius:14px;background:#fff}
+.route-switcher summary::-webkit-details-marker{display:none}
+.route-switcher summary:focus-visible{outline:3px solid #6373eb;outline-offset:2px}
+.menu-icon{display:grid;width:19px;gap:4px}
+.menu-icon i{display:block;height:2px;border-radius:999px;background:#263044}
+.route-menu{position:absolute;top:52px;right:0;display:grid;width:min(310px,calc(100vw - 28px));box-sizing:border-box;padding:8px;gap:4px;border:1px solid #e2e7ef;border-radius:16px;background:#fff}
+.route-menu strong{padding:9px 10px 6px;color:#788397;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.route-menu a{display:grid;padding:11px 12px;gap:3px;border-radius:11px;color:#263044;text-decoration:none}
+.route-menu a:hover{background:#f0f2f7}
+.route-menu a[aria-current="page"]{color:#fff;background:#6373eb}
+.route-menu span{font-size:14px;font-weight:750}
+.route-menu small{color:#788397;font-size:12px;line-height:1.35}
+.route-menu a[aria-current="page"] small{color:rgba(255,255,255,.78)}
+</style>
 </head>
 <body>
+<nav class="route-switcher" aria-label="Alternatives d’itinéraire">
+  <details>
+    <summary aria-label="Ouvrir le menu des itinéraires">
+      <span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+    </summary>
+    <div class="route-menu">
+      <strong>Choisir un itinéraire</strong>
+      <a href="/japan-daily-map" data-route="current" aria-current="page"><span>Plan actuel</span><small>Kyoto + Hikone</small></a>
+      <a href="/japan-alternative-1" data-route="alternative-1"><span>Alternative 1</span><small>Osaka · 6 nuits à Tokyo</small></a>
+      <a href="/japan-alternative-2" data-route="alternative-2"><span>Alternative 2</span><small>Osaka + Kyoto</small></a>
+      <a href="/japan-alternative-3" data-route="alternative-3"><span>Alternative 3</span><small>Osaka + Hikone · 3 nuits à Kanazawa</small></a>
+    </div>
+  </details>
+</nav>
 <iframe id="codex-visualization" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" scrolling="no" referrerpolicy="no-referrer" title="japan-daily-map.html" data-srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;fr-FR&quot;&gt;
 &lt;head&gt;
@@ -1894,6 +1928,10 @@ html&gt;body{padding:0}&lt;/style&gt;
     fill: #ffffff;
   }
 
+  #japan-daily-map .map-toolbar {
+    right: 4.7rem;
+  }
+
   @media (max-width: 860px) {
     #japan-daily-map {
       gap: 0;
@@ -1903,6 +1941,10 @@ html&gt;body{padding:0}&lt;/style&gt;
     #japan-daily-map .city-sidebar,
     #japan-daily-map .map-stage {
       border-radius: 0;
+    }
+
+    #japan-daily-map .map-toolbar {
+      right: 4.2rem;
     }
   }
 &lt;/style&gt;
