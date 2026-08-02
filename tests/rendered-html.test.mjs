@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const expectedSha256 =
-  "4ed87f7f48e069bf81b5dbb289d3d66944c50c1f05d3f6372c66fa8cabaf3003";
+  "e8f8c8ce1eb2c88a6f7d6fa854d48f8e35b341668d43ca9dd90f697ebd453442";
 const visualizationUrl = new URL(
   "../public/japan-daily-map.html",
   import.meta.url,
@@ -159,7 +159,13 @@ test("uses a full-screen map with expandable city bubbles", async () => {
   assert.match(srcdoc, /background: var\(--trip-panel\)/);
   assert.match(srcdoc, /stroke: var\(--trip-blue\)/);
   assert.match(srcdoc, /class: "map-legend-panel"/);
-  assert.match(srcdoc, /id: "naoshima",[\s\S]*?dx: 10,[\s\S]*?dy: 26/);
+  assert.match(srcdoc, /countries\/countries-10m/);
+  assert.match(srcdoc, /\.country \{[\s\S]*?vector-effect: non-scaling-stroke/);
+  assert.match(srcdoc, /const mapCoordinatesForStop = \(stop\) => stop\.mapCoordinates \|\| stop\.coordinates/);
+  assert.match(srcdoc, /const mapCoordinatesForSegment = \(segment\) => segment\.mapCoordinates \|\| segment\.coordinates/);
+  assert.match(srcdoc, /id: "hong-kong",[\s\S]*?mapCoordinates: \[114\.15820, 22\.28480\]/);
+  assert.match(srcdoc, /id: "naoshima",[\s\S]*?mapCoordinates: \[133\.99570, 34\.40000\],[\s\S]*?dx: 12,[\s\S]*?dy: 22/);
+  assert.match(srcdoc, /id: "teshima",[\s\S]*?mapCoordinates: \[134\.08150, 34\.43000\],[\s\S]*?dx: 14,[\s\S]*?dy: -12/);
 });
 
 test("adds a city-checkpoint progress bar driven by the travel day", async () => {
