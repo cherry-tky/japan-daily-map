@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const expectedSha256 =
-  "e10513388c43673c64b3e4115cd8a89ea1c8d9987bad4a1a9049ca3dfb185679";
+  "498fbea3d8aa08f5542e54a8baa9933635f09d31a630417998b7151f4d3d5e51";
 const visualizationUrl = new URL(
   "../public/japan-daily-map.html",
   import.meta.url,
@@ -21,6 +21,14 @@ function decodeDataSrcdoc(html) {
     .replaceAll("&lt;", "<")
     .replaceAll("&gt;", ">")
     .replaceAll("&amp;", "&");
+}
+
+function parseTransportSegments(srcdoc) {
+  const match = srcdoc.match(
+    /const transportSegments = (\[[\s\S]*?\]);\n  const categoryLabel/,
+  );
+  assert.ok(match, "expected transport segment data");
+  return Function(`return ${match[1]}`)();
 }
 
 async function render() {
@@ -168,9 +176,12 @@ test("uses a full-screen map with expandable city bubbles", async () => {
   assert.match(srcdoc, /id: "naoshima",[\s\S]*?coordinates: \[133\.97408, 34\.45697\],[\s\S]*?dx: 12,[\s\S]*?dy: 22/);
   assert.match(srcdoc, /id: "teshima",[\s\S]*?coordinates: \[134\.06090, 34\.48970\],[\s\S]*?dx: 14,[\s\S]*?dy: -12/);
   assert.match(srcdoc, /id: "odawara-kyoto",[\s\S]*?\[139\.07770, 35\.10390\][\s\S]*?\[137\.06080, 34\.96890\]/);
+  assert.match(srcdoc, /id: "narita-odawara",[\s\S]*?\[140\.02010, 35\.69170\][\s\S]*?\[139\.81430, 35\.69670\]/);
   assert.match(srcdoc, /id: "kyoto-uno",[\s\S]*?\[134\.47330, 34\.81830\][\s\S]*?\[133\.95390, 34\.49178\]/);
   assert.match(srcdoc, /id: "uno-naoshima",[\s\S]*?\[133\.95390, 34\.49178\][\s\S]*?\[133\.97408, 34\.45697\]/);
   assert.match(srcdoc, /id: "naoshima-teshima",[\s\S]*?\[133\.97408, 34\.45697\][\s\S]*?\[134\.06090, 34\.48970\]/);
+  assert.match(srcdoc, /id: "kanazawa-tokyo",[\s\S]*?\[137\.27800, 36\.72000\][\s\S]*?\[137\.47800, 36\.85300\][\s\S]*?\[138\.14000, 37\.10000\]/);
+  assert.match(srcdoc, /id: "tokyo-narita",[\s\S]*?\[139\.81430, 35\.69670\][\s\S]*?\[140\.02010, 35\.69170\][\s\S]*?\[140\.22580, 35\.70970\]/);
 });
 
 test("adds a city-checkpoint progress bar driven by the travel day", async () => {
@@ -314,6 +325,44 @@ test("contains the complete 23-day Hong Kong and Japan route", async () => {
   assert.doesNotMatch(srcdoc, /Shirakawa-go/);
   assert.doesNotMatch(srcdoc, /Takayama/);
   assert.match(srcdoc, /sideLinks = \[\["naoshima", "teshima"\]\]/);
+});
+
+test("keeps every train corridor detailed enough to follow its railway geography", async () => {
+  const html = await readFile(visualizationUrl, "utf8");
+  const srcdoc = decodeDataSrcdoc(html);
+  const trainSegments = parseTransportSegments(srcdoc).filter(
+    (segment) => segment.mode === "train",
+  );
+  const expectedMinimumPoints = new Map([
+    ["hong-kong-airport-express", 12],
+    ["narita-odawara", 19],
+    ["odawara-kyoto", 20],
+    ["kyoto-uno", 9],
+    ["uno-hikone", 13],
+    ["hikone-kaga-station", 7],
+    ["kaga-kanazawa", 3],
+    ["kanazawa-tokyo", 30],
+    ["tokyo-narita", 16],
+  ]);
+
+  assert.deepEqual(
+    trainSegments.map((segment) => segment.id),
+    [...expectedMinimumPoints.keys()],
+  );
+  for (const segment of trainSegments) {
+    assert.ok(
+      segment.coordinates.length >= expectedMinimumPoints.get(segment.id),
+      `${segment.id} needs more railway waypoints`,
+    );
+    for (let index = 1; index < segment.coordinates.length; index += 1) {
+      const previous = segment.coordinates[index - 1];
+      const current = segment.coordinates[index];
+      assert.ok(
+        Math.hypot(current[0] - previous[0], current[1] - previous[1]) < 0.65,
+        `${segment.id} contains an oversized straight-line shortcut`,
+      );
+    }
+  }
 });
 
 test("keeps only the current itinerary", async () => {
