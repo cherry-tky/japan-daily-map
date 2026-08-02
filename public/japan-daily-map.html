@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src 'self' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Hong Kong et Japon 2026 — itinéraire jour par jour</title>
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png?v=1">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1">
 <meta name="description" content="Un programme détaillé pour deux voyageurs, de Bruxelles à Hong Kong puis au Japon, du 3 au 25 août 2026.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hong Kong et Japon 2026 — itinéraire jour par jour">
@@ -44,11 +46,8 @@ iframe{display:block;width:100%;height:100vh;margin:0;border:0}
       <span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>
     </summary>
     <div class="route-menu">
-      <strong>Choisir un itinéraire</strong>
+      <strong>Itinéraire</strong>
       <a href="/japan-daily-map" data-route="current" aria-current="page"><span>Plan actuel</span><small>Kyoto + Hikone</small></a>
-      <a href="/japan-alternative-1" data-route="alternative-1"><span>Alternative 1</span><small>Osaka · 6 nuits à Tokyo</small></a>
-      <a href="/japan-alternative-2" data-route="alternative-2"><span>Alternative 2</span><small>Osaka + Kyoto</small></a>
-      <a href="/japan-alternative-3" data-route="alternative-3"><span>Alternative 3</span><small>Osaka + Hikone · 3 nuits à Kanazawa</small></a>
     </div>
   </details>
 </nav>
@@ -1120,8 +1119,12 @@ html&gt;body{padding:0}&lt;/style&gt;
         &lt;span&gt;&lt;i class=&quot;key-dot key-stop&quot;&gt;&lt;/i&gt;Correspondance&lt;/span&gt;
         &lt;span&gt;&lt;i class=&quot;key-dot key-airport&quot;&gt;&lt;/i&gt;Aéroport&lt;/span&gt;
       &lt;/div&gt;
+      &lt;div class=&quot;sidebar-order-switch&quot; role=&quot;group&quot; aria-label=&quot;Ordre du menu&quot;&gt;
+        &lt;button type=&quot;button&quot; data-sidebar-order=&quot;cities&quot; class=&quot;is-active&quot; aria-pressed=&quot;true&quot;&gt;Villes&lt;/button&gt;
+        &lt;button type=&quot;button&quot; data-sidebar-order=&quot;days&quot; aria-pressed=&quot;false&quot;&gt;Jours&lt;/button&gt;
+      &lt;/div&gt;
     &lt;/header&gt;
-    &lt;div id=&quot;japan-daily-map-city-list&quot; class=&quot;city-bubble-list&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+    &lt;div id=&quot;japan-daily-map-city-list&quot; class=&quot;city-bubble-list city-route-rail&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
     &lt;p id=&quot;japan-daily-map-status&quot; class=&quot;map-status&quot; hidden&gt;&lt;/p&gt;
   &lt;/aside&gt;
   &lt;main class=&quot;map-stage&quot;&gt;
@@ -1134,6 +1137,23 @@ html&gt;body{padding:0}&lt;/style&gt;
       &lt;/div&gt;
       &lt;div class=&quot;map-gesture-hint&quot;&gt;Glissez pour déplacer • Molette ou pincement pour zoomer&lt;/div&gt;
       &lt;svg class=&quot;route-map&quot; role=&quot;img&quot; tabindex=&quot;0&quot; aria-label=&quot;Carte interactive du voyage à Hong Kong et au Japon&quot; aria-describedby=&quot;japan-daily-map-desc&quot;&gt;&lt;/svg&gt;
+      &lt;section class=&quot;trip-progress&quot; aria-label=&quot;Progression du voyage&quot;&gt;
+        &lt;div class=&quot;trip-progress-header&quot;&gt;
+          &lt;button type=&quot;button&quot; data-progress-action=&quot;previous&quot; aria-label=&quot;Jour précédent&quot;&gt;‹&lt;/button&gt;
+          &lt;div class=&quot;trip-progress-day&quot;&gt;
+            &lt;strong id=&quot;japan-trip-progress-day&quot;&gt;Jour 1&lt;/strong&gt;
+            &lt;span id=&quot;japan-trip-progress-date&quot;&gt;lun. 3 août&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;button type=&quot;button&quot; data-progress-action=&quot;next&quot; aria-label=&quot;Jour suivant&quot;&gt;›&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div id=&quot;japan-trip-progress-scroll&quot; class=&quot;trip-progress-scroll&quot;&gt;
+          &lt;div class=&quot;trip-progress-track&quot;&gt;
+            &lt;div class=&quot;trip-progress-rail&quot;&gt;&lt;/div&gt;
+            &lt;div id=&quot;japan-trip-progress-fill&quot; class=&quot;trip-progress-fill&quot; role=&quot;progressbar&quot; aria-label=&quot;Progression en jours&quot; aria-valuemin=&quot;1&quot; aria-valuemax=&quot;23&quot; aria-valuenow=&quot;1&quot;&gt;&lt;/div&gt;
+            &lt;div id=&quot;japan-trip-progress-checkpoints&quot; class=&quot;trip-progress-checkpoints&quot;&gt;&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
     &lt;/div&gt;
   &lt;/main&gt;
 &lt;/div&gt;
@@ -1227,6 +1247,44 @@ html&gt;body{padding:0}&lt;/style&gt;
     border: 1px solid var(--trip-border);
     border-radius: 999px;
     background: var(--trip-panel);
+  }
+
+  #japan-daily-map .sidebar-order-switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.2rem;
+    margin-top: 0.8rem;
+    padding: 0.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  #japan-daily-map .sidebar-order-switch button {
+    padding: 0.42rem 0.7rem;
+    border: 0;
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.75);
+    background: transparent;
+    font: inherit;
+    font-size: calc(var(--font-size-base) * 0.76);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  #japan-daily-map .sidebar-order-switch button:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  #japan-daily-map .sidebar-order-switch button.is-active {
+    color: #4355c2;
+    background: #f4f6ff;
+  }
+
+  #japan-daily-map .sidebar-order-switch button:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 1px;
   }
 
   #japan-daily-map .key-dot {
@@ -1397,6 +1455,18 @@ html&gt;body{padding:0}&lt;/style&gt;
   #japan-daily-map .day-row {
     padding: 0.72rem 0 0;
     border-top: 1px solid var(--trip-border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 140ms ease;
+  }
+
+  #japan-daily-map .day-row:hover {
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  #japan-daily-map .day-row:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.82);
+    outline-offset: 2px;
   }
 
   #japan-daily-map .day-heading {
@@ -1582,6 +1652,16 @@ html&gt;body{padding:0}&lt;/style&gt;
     stroke-width: 18;
     vector-effect: non-scaling-stroke;
     pointer-events: stroke;
+  }
+
+  #japan-daily-map .transport-layer.has-travel-highlight .transport-segment:not(.is-travel-active):not(.is-active) .transport-line {
+    opacity: 0.1;
+  }
+
+  #japan-daily-map .transport-segment.is-travel-active .transport-line {
+    stroke: #405ccc;
+    stroke-width: 4.6;
+    opacity: 1;
   }
 
   #japan-daily-map .transport-layer.is-hovering .transport-segment:not(.is-active) .transport-line {
@@ -1841,6 +1921,241 @@ html&gt;body{padding:0}&lt;/style&gt;
     background: rgba(255, 255, 255, 0.24);
   }
 
+  #japan-daily-map .city-route-rail {
+    position: relative;
+    padding: 0.75rem 0.65rem 0.85rem 0.75rem;
+  }
+
+  #japan-daily-map .city-route-rail::before {
+    position: absolute;
+    top: 1.85rem;
+    bottom: 1.85rem;
+    left: 2.62rem;
+    width: 2px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.24);
+    content: &quot;&quot;;
+    pointer-events: none;
+  }
+
+  #japan-daily-map .city-route-rail .city-bubble {
+    position: relative;
+    margin-bottom: 0.18rem;
+    overflow: visible;
+    border: 0;
+    border-radius: 13px;
+    background: transparent;
+    transition: background-color 160ms ease;
+  }
+
+  #japan-daily-map .city-route-rail .city-bubble:hover {
+    border: 0;
+    background: rgba(255, 255, 255, 0.08);
+    transform: none;
+  }
+
+  #japan-daily-map .city-route-rail .city-bubble.is-selected,
+  #japan-daily-map .city-route-rail .city-bubble.is-expanded {
+    border: 0;
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  #japan-daily-map .city-route-rail .city-bubble-summary {
+    gap: 0.66rem;
+    padding: 0.62rem 0.7rem;
+  }
+
+  #japan-daily-map .city-route-rail .city-bubble-icon {
+    position: relative;
+    z-index: 1;
+    width: 2.15rem;
+    height: 2.15rem;
+    border: 3px solid rgba(255, 255, 255, 0.36);
+  }
+
+  #japan-daily-map .city-route-rail .city-bubble.is-selected .city-bubble-icon,
+  #japan-daily-map .city-route-rail .city-bubble.is-expanded .city-bubble-icon {
+    border-color: rgba(255, 255, 255, 0.88);
+  }
+
+  #japan-daily-map .city-route-rail .city-bubble-detail {
+    margin: 0 0 0.5rem 2.78rem;
+    padding: 0 0.7rem 0.72rem 0.72rem;
+    border-top: 0;
+    border-left: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  #japan-daily-map .city-route-rail .city-detail-meta {
+    padding-top: 0.18rem;
+  }
+
+  #japan-daily-map .city-route-rail .daily-schedule {
+    display: grid;
+    gap: 0.38rem;
+  }
+
+  #japan-daily-map .city-route-rail .day-row {
+    margin: 0;
+    padding: 0.62rem 0.68rem;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  #japan-daily-map .city-route-rail .day-row:hover {
+    border-color: rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  #japan-daily-map .city-route-rail .day-row.is-current-day {
+    border-color: rgba(255, 255, 255, 0.76);
+    color: #263044;
+    background: #f7f8ff;
+  }
+
+  #japan-daily-map .city-route-rail .day-row.is-current-day .day-plan,
+  #japan-daily-map .city-route-rail .day-row.is-current-day .food-line {
+    color: #263044;
+  }
+
+  #japan-daily-map .city-route-rail .day-row.is-current-day .practical-line {
+    color: #6f7890;
+  }
+
+  #japan-daily-map .city-route-rail .day-heading {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.16rem 0.48rem;
+  }
+
+  #japan-daily-map .city-route-rail .day-heading span:first-of-type {
+    justify-self: end;
+  }
+
+  #japan-daily-map .city-route-rail .day-heading span:last-of-type {
+    grid-column: 1 / -1;
+    color: inherit;
+    font-weight: 700;
+  }
+
+  #japan-daily-map .city-bubble-list.is-day-order {
+    position: relative;
+    padding: 0.75rem 0.65rem 0.85rem 0.75rem;
+  }
+
+  #japan-daily-map .city-bubble-list.is-day-order::before {
+    position: absolute;
+    top: 1.75rem;
+    bottom: 1.75rem;
+    left: 2.16rem;
+    width: 2px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.24);
+    content: &quot;&quot;;
+    pointer-events: none;
+  }
+
+  #japan-daily-map .day-order-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.45rem minmax(0, 1fr);
+    gap: 0.52rem;
+    margin-bottom: 0.4rem;
+  }
+
+  #japan-daily-map .day-order-marker {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: 2.1rem;
+    height: 2.1rem;
+    place-items: center;
+    align-self: start;
+    margin-top: 0.16rem;
+    border: 3px solid rgba(255, 255, 255, 0.38);
+    border-radius: 999px;
+    color: #4355c2;
+    background: #eef0ff;
+    font-size: calc(var(--font-size-base) * 0.69);
+    font-weight: 700;
+  }
+
+  #japan-daily-map .day-order-item.is-current-day .day-order-marker {
+    border-color: #ffffff;
+    background: #ffffff;
+  }
+
+  #japan-daily-map .day-order-content {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  #japan-daily-map .day-order-item.is-current-day .day-order-content {
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  #japan-daily-map .day-order-stop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.55rem;
+    padding: 0.55rem 0.68rem 0;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: calc(var(--font-size-base) * 0.72);
+  }
+
+  #japan-daily-map .day-order-stop strong {
+    color: #ffffff;
+  }
+
+  #japan-daily-map .is-day-order .daily-schedule {
+    margin: 0;
+  }
+
+  #japan-daily-map .is-day-order .day-row {
+    margin: 0;
+    padding: 0.5rem 0.68rem 0.66rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  #japan-daily-map .is-day-order .day-row:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  #japan-daily-map .is-day-order .day-row.is-current-day {
+    color: #263044;
+    background: #f7f8ff;
+  }
+
+  #japan-daily-map .is-day-order .day-row.is-current-day .day-plan,
+  #japan-daily-map .is-day-order .day-row.is-current-day .food-line {
+    color: #263044;
+  }
+
+  #japan-daily-map .is-day-order .day-row.is-current-day .practical-line {
+    color: #6f7890;
+  }
+
+  #japan-daily-map .is-day-order .day-heading {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.16rem 0.48rem;
+  }
+
+  #japan-daily-map .is-day-order .day-heading span:first-of-type {
+    justify-self: end;
+  }
+
+  #japan-daily-map .is-day-order .day-heading span:last-of-type {
+    grid-column: 1 / -1;
+    color: inherit;
+    font-weight: 700;
+  }
+
   #japan-daily-map .city-bubble-detail,
   #japan-daily-map .day-row {
     border-top-color: rgba(255, 255, 255, 0.19);
@@ -1930,6 +2245,185 @@ html&gt;body{padding:0}&lt;/style&gt;
     right: 4.7rem;
   }
 
+  #japan-daily-map .trip-progress {
+    position: absolute;
+    z-index: 4;
+    right: 0.85rem;
+    bottom: 0.35rem;
+    left: 0.85rem;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.3rem 0;
+    border: 0;
+    border-radius: 0;
+    color: #263044;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  #japan-daily-map .trip-progress-header {
+    display: grid;
+    grid-template-columns: auto minmax(8.5rem, auto) auto;
+    align-items: center;
+    gap: 0.42rem;
+  }
+
+  #japan-daily-map .trip-progress-header button {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border: 0;
+    border-radius: 999px;
+    color: #3d4a64;
+    background: #f3f5f9;
+    font: inherit;
+    font-size: 1.15rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  #japan-daily-map .trip-progress-header button:hover {
+    background: #e3e8f0;
+  }
+
+  #japan-daily-map .trip-progress-header button:disabled {
+    opacity: 0.38;
+    cursor: default;
+  }
+
+  #japan-daily-map .trip-progress-day {
+    display: grid;
+    gap: 0.08rem;
+    min-width: 0;
+    text-align: center;
+  }
+
+  #japan-daily-map .trip-progress-day strong {
+    color: #344fc1;
+    font-size: calc(var(--font-size-base) * 0.78);
+  }
+
+  #japan-daily-map .trip-progress-day span {
+    color: #7b879a;
+    font-size: calc(var(--font-size-base) * 0.64);
+    white-space: nowrap;
+  }
+
+  #japan-daily-map .trip-progress-scroll {
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 1.05rem 0.6rem 0.55rem;
+    scrollbar-width: none;
+  }
+
+  #japan-daily-map .trip-progress-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  #japan-daily-map .trip-progress-track {
+    position: relative;
+    min-width: 680px;
+    height: 2.45rem;
+  }
+
+  #japan-daily-map .trip-progress-rail,
+  #japan-daily-map .trip-progress-fill {
+    position: absolute;
+    top: 1.12rem;
+    left: 0;
+    height: 0.36rem;
+    border-radius: 999px;
+  }
+
+  #japan-daily-map .trip-progress-rail {
+    right: 0;
+    background: #dfe4ed;
+  }
+
+  #japan-daily-map .trip-progress-fill {
+    width: 0;
+    background: #526bc8;
+    transition: width 260ms ease;
+  }
+
+  #japan-daily-map .trip-progress-checkpoints {
+    position: absolute;
+    inset: 0;
+  }
+
+  #japan-daily-map .trip-progress-checkpoint {
+    position: absolute;
+    top: 0;
+    display: grid;
+    justify-items: center;
+    gap: 0.18rem;
+    width: 5.7rem;
+    padding: 0;
+    border: 0;
+    color: #8a94a6;
+    background: transparent;
+    font: inherit;
+    font-size: calc(var(--font-size-base) * 0.62);
+    font-weight: 650;
+    line-height: 1.1;
+    text-align: center;
+    cursor: pointer;
+    transform: translateX(-50%);
+  }
+
+  #japan-daily-map .trip-progress-checkpoint::after {
+    width: 0.72rem;
+    height: 0.72rem;
+    grid-row: 2;
+    border: 3px solid #ffffff;
+    border-radius: 999px;
+    background: #cbd2de;
+    outline: 1px solid #b9c2d1;
+    content: &quot;&quot;;
+  }
+
+  #japan-daily-map .trip-progress-checkpoint span {
+    max-width: 5.7rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  #japan-daily-map .trip-progress-checkpoint.is-reached {
+    color: #344fc1;
+  }
+
+  #japan-daily-map .trip-progress-checkpoint.is-reached::after {
+    background: #526bc8;
+    outline-color: #526bc8;
+  }
+
+  #japan-daily-map .trip-progress-checkpoint.is-current {
+    color: #263044;
+    font-weight: 800;
+  }
+
+  #japan-daily-map .trip-progress-checkpoint.is-current::after {
+    width: 0.88rem;
+    height: 0.88rem;
+    margin-top: -0.08rem;
+    background: #ffffff;
+    border-color: #526bc8;
+    outline: 2px solid #ffffff;
+  }
+
+  #japan-daily-map .day-row.is-current-day {
+    background: rgba(255, 255, 255, 0.11);
+  }
+
+  #japan-daily-map .map-gesture-hint {
+    bottom: 4.8rem;
+  }
+
   @media (max-width: 860px) {
     #japan-daily-map {
       gap: 0;
@@ -1944,6 +2438,31 @@ html&gt;body{padding:0}&lt;/style&gt;
     #japan-daily-map .map-toolbar {
       right: 4.2rem;
     }
+
+    #japan-daily-map .trip-progress {
+      right: 0.55rem;
+      bottom: 0.2rem;
+      left: 0.55rem;
+      grid-template-columns: 1fr;
+      gap: 0.28rem;
+      padding: 0.2rem 0;
+    }
+
+    #japan-daily-map .trip-progress-header {
+      justify-content: center;
+    }
+
+    #japan-daily-map .trip-progress-scroll {
+      padding-top: 0.8rem;
+    }
+
+    #japan-daily-map .trip-progress-track {
+      min-width: 620px;
+    }
+
+    #japan-daily-map .map-gesture-hint {
+      bottom: 7.1rem;
+    }
   }
 &lt;/style&gt;
 
@@ -1957,6 +2476,13 @@ html&gt;body{padding:0}&lt;/style&gt;
   const zoomInButton = root.querySelector(&quot;[data-map-action='zoom-in']&quot;);
   const zoomOutButton = root.querySelector(&quot;[data-map-action='zoom-out']&quot;);
   const resetMapButton = root.querySelector(&quot;[data-map-action='reset']&quot;);
+  const progressDay = document.getElementById(&quot;japan-trip-progress-day&quot;);
+  const progressDate = document.getElementById(&quot;japan-trip-progress-date&quot;);
+  const progressFill = document.getElementById(&quot;japan-trip-progress-fill&quot;);
+  const progressCheckpoints = document.getElementById(&quot;japan-trip-progress-checkpoints&quot;);
+  const previousProgressButton = root.querySelector(&quot;[data-progress-action='previous']&quot;);
+  const nextProgressButton = root.querySelector(&quot;[data-progress-action='next']&quot;);
+  const sidebarOrderButtons = [...root.querySelectorAll(&quot;[data-sidebar-order]&quot;)];
   const ns = &quot;http://www.w3.org/2000/svg&quot;;
 
   const days = [
@@ -2522,6 +3048,8 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
   let selectedId = &quot;hong-kong&quot;;
   let expandedId = &quot;hong-kong&quot;;
+  let currentDayId = days[0].id;
+  let sidebarOrder = &quot;cities&quot;;
   let resizeFrame = null;
   let mapViewport = null;
   let mapWidth = 736;
@@ -2533,7 +3061,10 @@ html&gt;body{padding:0}&lt;/style&gt;
   const maxZoom = 14;
   const activePointers = new Map();
   const projectedStopPositions = new Map();
+  const reducedMotionQuery = globalThis.matchMedia(&quot;(prefers-reduced-motion: reduce)&quot;);
   let gesture = null;
+  let mapAnimationFrame = null;
+  let highlightedSegmentIds = new Set();
 
   function svgElement(name, attributes = {}) {
     const node = document.createElementNS(ns, name);
@@ -2550,8 +3081,232 @@ html&gt;body{padding:0}&lt;/style&gt;
     return node;
   }
 
+  function normalizeText(value) {
+    return String(value || &quot;&quot;)
+      .normalize(&quot;NFD&quot;)
+      .replace(/[\u0300-\u036f]/g, &quot;&quot;)
+      .toLowerCase();
+  }
+
+  function stopLocationAliases(stop) {
+    const values = [stop.name, stop.id.replaceAll(&quot;-&quot;, &quot; &quot;)];
+    if (stop.id === &quot;hkg-airport&quot;) values.push(&quot;Hong Kong&quot;, &quot;Hong Kong Airport&quot;, &quot;HKG&quot;);
+    if (stop.id === &quot;hong-kong&quot;) values.push(&quot;Hong Kong&quot;);
+    if (stop.id === &quot;narita&quot;) values.push(&quot;Narita&quot;, &quot;Tokyo&quot;, &quot;Tokyo Airport&quot;);
+    if (stop.id === &quot;uno&quot;) values.push(&quot;Uno&quot;, &quot;Uno Port&quot;, &quot;Naoshima&quot;);
+    if (stop.id === &quot;naoshima&quot;) values.push(&quot;Naoshima&quot;);
+    if (stop.id === &quot;kaga&quot;) values.push(&quot;Kaga Onsen&quot;);
+    return values.map(normalizeText);
+  }
+
+  function stopForLocation(location) {
+    const target = normalizeText(location);
+    const categoryRank = { base: 0, side: 1, stop: 2, airport: 3 };
+    return stops
+      .filter((stop) =&gt; stopLocationAliases(stop).some((alias) =&gt;
+        alias &amp;&amp; (target.includes(alias) || alias.includes(target))
+      ))
+      .sort((a, b) =&gt; {
+        const categoryDifference = categoryRank[a.category] - categoryRank[b.category];
+        if (categoryDifference) return categoryDifference;
+        return routeIds.lastIndexOf(b.id) - routeIds.lastIndexOf(a.id);
+      })[0] || null;
+  }
+
+  function travelStopsForDay(day) {
+    const locations = day.area
+      .split(&quot;→&quot;)
+      .map((location) =&gt; location.split(&quot;—&quot;)[0].trim())
+      .filter(Boolean);
+    if (locations.length &lt; 2) return [];
+    const origin = stopForLocation(locations[0]);
+    const destination = stopForLocation(locations.at(-1));
+    if (!origin || !destination || origin.id === destination.id) return [];
+    return [origin, destination];
+  }
+
+  function transportSegmentIdsForDay(day) {
+    const travelStops = travelStopsForDay(day);
+    if (travelStops.length !== 2) return [];
+    const routeKey = `${travelStops[0].id}-to-${travelStops[1].id}`;
+    const segmentIdsByRoute = {
+      &quot;hong-kong-to-hakone&quot;: [&quot;hong-kong-airport-express&quot;, &quot;hong-kong-narita-flight&quot;, &quot;narita-odawara&quot;, &quot;odawara-hakone&quot;],
+      &quot;hakone-to-kyoto&quot;: [&quot;odawara-hakone&quot;, &quot;odawara-kyoto&quot;],
+      &quot;hakone-to-osaka&quot;: [&quot;odawara-hakone&quot;, &quot;odawara-osaka&quot;],
+      &quot;kyoto-to-naoshima&quot;: [&quot;kyoto-uno&quot;, &quot;uno-naoshima&quot;],
+      &quot;osaka-to-naoshima&quot;: [&quot;osaka-uno&quot;, &quot;uno-naoshima&quot;],
+      &quot;naoshima-to-hikone&quot;: [&quot;uno-naoshima&quot;, &quot;uno-hikone&quot;],
+      &quot;naoshima-to-kaga&quot;: [&quot;uno-naoshima&quot;, &quot;uno-kaga&quot;, &quot;kaga-local-transfer&quot;],
+      &quot;naoshima-to-kyoto&quot;: [&quot;uno-naoshima&quot;, &quot;uno-kyoto&quot;],
+      &quot;kyoto-to-kaga&quot;: [&quot;kyoto-kaga&quot;, &quot;kaga-local-transfer&quot;],
+      &quot;hikone-to-kaga&quot;: [&quot;hikone-kaga-station&quot;, &quot;kaga-local-transfer&quot;],
+      &quot;kaga-to-kanazawa&quot;: [&quot;kaga-local-transfer&quot;, &quot;kaga-kanazawa&quot;],
+      &quot;kanazawa-to-tokyo&quot;: [&quot;kanazawa-tokyo&quot;],
+      &quot;tokyo-to-hong-kong&quot;: [&quot;tokyo-narita&quot;, &quot;hong-kong-narita-flight&quot;, &quot;hong-kong-airport-express&quot;]
+    };
+    const availableSegmentIds = new Set(transportSegments.map((segment) =&gt; segment.id));
+    return (segmentIdsByRoute[routeKey] || []).filter((segmentId) =&gt; availableSegmentIds.has(segmentId));
+  }
+
+  function applyTravelHighlight() {
+    const transportLayer = svg.querySelector(&quot;.transport-layer&quot;);
+    if (!transportLayer) return;
+    transportLayer.classList.toggle(&quot;has-travel-highlight&quot;, highlightedSegmentIds.size &gt; 0);
+    transportLayer.querySelectorAll(&quot;.transport-segment&quot;).forEach((segment) =&gt; {
+      segment.classList.toggle(&quot;is-travel-active&quot;, highlightedSegmentIds.has(segment.dataset.segmentId));
+    });
+  }
+
+  function primaryStopForDay(day) {
+    const candidates = stops.filter((stop) =&gt; stop.dayIds.includes(day.id));
+    if (!candidates.length) return null;
+    const target = normalizeText(day.area.split(&quot;→&quot;).at(-1).split(&quot;—&quot;)[0]);
+    const matching = candidates.filter((stop) =&gt;
+      stopLocationAliases(stop).some((alias) =&gt; alias &amp;&amp; target.includes(alias))
+    );
+    const pool = matching.length ? matching : candidates;
+    const flightDay = /\bCX\d+\b/.test(day.area);
+    const categoryRank = { base: 0, side: 1, stop: 2, airport: 3 };
+    return [...pool].sort((a, b) =&gt; {
+      if (flightDay &amp;&amp; (target.includes(&quot;hong kong&quot;) || target.includes(&quot;narita&quot;))) {
+        const airportDifference = Number(b.category === &quot;airport&quot;) - Number(a.category === &quot;airport&quot;);
+        if (airportDifference) return airportDifference;
+      }
+      const categoryDifference = categoryRank[a.category] - categoryRank[b.category];
+      if (categoryDifference) return categoryDifference;
+      return routeIds.lastIndexOf(b.id) - routeIds.lastIndexOf(a.id);
+    })[0];
+  }
+
+  function progressPercent(dayId) {
+    const index = Math.max(0, days.findIndex((day) =&gt; day.id === dayId));
+    return days.length &lt; 2 ? 100 : index / (days.length - 1) * 100;
+  }
+
+  function itineraryCheckpoints() {
+    const checkpoints = stops
+      .filter((stop) =&gt; stop.category === &quot;base&quot; &amp;&amp; stop.order)
+      .sort((a, b) =&gt; a.order - b.order)
+      .map((stop) =&gt; ({
+        key: stop.id,
+        stop,
+        label: stop.name,
+        dayId: Math.min(...stop.dayIds)
+      }));
+    const returnDay = days.find((day) =&gt;
+      day.id &gt; 1 &amp;&amp; /→\s*Hong Kong\b/.test(day.area)
+    );
+    const hongKong = byId.get(&quot;hong-kong&quot;);
+    if (returnDay &amp;&amp; hongKong) {
+      checkpoints.push({
+        key: &quot;hong-kong-return&quot;,
+        stop: hongKong,
+        label: &quot;Hong Kong&quot;,
+        dayId: returnDay.id
+      });
+    }
+    return checkpoints.sort((a, b) =&gt; a.dayId - b.dayId);
+  }
+
+  function activeCheckpointForDay(checkpoints, dayId) {
+    return checkpoints.filter((checkpoint) =&gt; checkpoint.dayId &lt;= dayId).at(-1) || null;
+  }
+
+  function updateProgressTimeline({ selectCity = false, focusMap = false, scrollDay = false } = {}) {
+    const day = dayById.get(currentDayId);
+    if (!day) return;
+    const checkpoints = itineraryCheckpoints();
+    const activeCheckpoint = activeCheckpointForDay(checkpoints, currentDayId);
+    const stop = primaryStopForDay(day);
+    const travelStops = travelStopsForDay(day);
+    highlightedSegmentIds = new Set(transportSegmentIdsForDay(day));
+    applyTravelHighlight();
+    progressDay.textContent = `Jour ${day.id}`;
+    progressDate.textContent = `${day.date} · ${stop?.name || day.area}`;
+    progressDate.title = day.area;
+    const percent = progressPercent(day.id);
+    progressFill.style.width = `${percent}%`;
+    progressFill.setAttribute(&quot;aria-valuenow&quot;, String(day.id));
+    previousProgressButton.disabled = day.id === days[0].id;
+    nextProgressButton.disabled = day.id === days.at(-1).id;
+    progressCheckpoints.querySelectorAll(&quot;.trip-progress-checkpoint&quot;).forEach((checkpoint) =&gt; {
+      const checkpointDay = Number(checkpoint.dataset.dayId);
+      checkpoint.classList.toggle(&quot;is-reached&quot;, checkpointDay &lt;= day.id);
+      checkpoint.classList.toggle(&quot;is-current&quot;, checkpoint.dataset.checkpointKey === activeCheckpoint?.key);
+    });
+    cityBubbleList.querySelectorAll(&quot;.day-row&quot;).forEach((row) =&gt; {
+      row.classList.toggle(&quot;is-current-day&quot;, Number(row.dataset.dayId) === day.id);
+    });
+    cityBubbleList.querySelectorAll(&quot;.day-order-item&quot;).forEach((item) =&gt; {
+      item.classList.toggle(&quot;is-current-day&quot;, Number(item.dataset.dayId) === day.id);
+    });
+    if (selectCity &amp;&amp; stop) selectStop(stop);
+    if (focusMap &amp;&amp; travelStops.length === 2) {
+      requestAnimationFrame(() =&gt; focusMapOnStops(travelStops));
+    } else if (focusMap &amp;&amp; stop) {
+      requestAnimationFrame(() =&gt; focusMapOnStop(stop));
+    }
+    if (scrollDay) {
+      requestAnimationFrame(() =&gt; {
+        cityBubbleList.querySelector(`.day-row[data-day-id=&quot;${day.id}&quot;]`)?.scrollIntoView({
+          block: &quot;nearest&quot;,
+          behavior: &quot;smooth&quot;
+        });
+      });
+    }
+    const activeButton = progressCheckpoints.querySelector(&quot;.trip-progress-checkpoint.is-current&quot;);
+    activeButton?.scrollIntoView({ inline: &quot;center&quot;, block: &quot;nearest&quot;, behavior: &quot;smooth&quot; });
+  }
+
+  function setCurrentDay(dayId, options = {}) {
+    if (!dayById.has(Number(dayId))) return;
+    currentDayId = Number(dayId);
+    updateProgressTimeline(options);
+  }
+
+  function stepProgressDay(delta) {
+    const currentIndex = days.findIndex((day) =&gt; day.id === currentDayId);
+    const nextIndex = Math.max(0, Math.min(days.length - 1, currentIndex + delta));
+    if (nextIndex === currentIndex) return;
+    setCurrentDay(days[nextIndex].id, {
+      selectCity: true,
+      focusMap: true,
+      scrollDay: true
+    });
+  }
+
+  function buildProgressTimeline() {
+    progressCheckpoints.replaceChildren();
+    itineraryCheckpoints().forEach((checkpoint) =&gt; {
+      const button = htmlElement(&quot;button&quot;, &quot;trip-progress-checkpoint&quot;);
+      button.type = &quot;button&quot;;
+      button.dataset.checkpointKey = checkpoint.key;
+      button.dataset.dayId = String(checkpoint.dayId);
+      button.style.left = `${Math.max(3.5, Math.min(96.5, progressPercent(checkpoint.dayId)))}%`;
+      button.setAttribute(&quot;aria-label&quot;, `${checkpoint.label}, à partir du jour ${checkpoint.dayId}`);
+      button.appendChild(htmlElement(&quot;span&quot;, &quot;&quot;, checkpoint.label));
+      button.addEventListener(&quot;click&quot;, () =&gt; {
+        setCurrentDay(checkpoint.dayId, { selectCity: true, focusMap: true, scrollDay: true });
+      });
+      progressCheckpoints.appendChild(button);
+    });
+    updateProgressTimeline();
+  }
+
   function clampZoom(value) {
     return Math.max(minZoom, Math.min(maxZoom, value));
+  }
+
+  function cancelMapAnimation() {
+    if (mapAnimationFrame === null) return;
+    cancelAnimationFrame(mapAnimationFrame);
+    mapAnimationFrame = null;
+  }
+
+  function easeInOutCubic(value) {
+    return value &lt; 0.5
+      ? 4 * value * value * value
+      : 1 - Math.pow(-2 * value + 2, 3) / 2;
   }
 
   function updateZoomControls() {
@@ -2589,6 +3344,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
 
   function zoomTo(nextScale, clientX, clientY) {
+    cancelMapAnimation();
     const previousScale = zoomScale;
     const clampedScale = clampZoom(nextScale);
     if (Math.abs(clampedScale - previousScale) &lt; 0.0001) return;
@@ -2604,6 +3360,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
 
   function panByClientDelta(deltaX, deltaY) {
+    cancelMapAnimation();
     const bounds = svg.getBoundingClientRect();
     panX += deltaX * (mapWidth / Math.max(bounds.width, 1));
     panY += deltaY * (mapHeight / Math.max(bounds.height, 1));
@@ -2611,19 +3368,91 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
 
   function resetViewport() {
+    cancelMapAnimation();
     zoomScale = 1;
     panX = 0;
     panY = 0;
     applyViewport();
   }
 
+  function animateMapToView(point, requestedZoom) {
+    if (!point || !mapViewport) return;
+    cancelMapAnimation();
+    const startZoom = zoomScale;
+    const targetZoom = clampZoom(requestedZoom);
+    const startCenter = {
+      x: (mapWidth / 2 - panX) / Math.max(startZoom, 0.001),
+      y: (mapHeight / 2 - panY) / Math.max(startZoom, 0.001)
+    };
+    const normalizedDistance = Math.hypot(
+      (point.x - startCenter.x) / Math.max(mapWidth, 1),
+      (point.y - startCenter.y) / Math.max(mapHeight, 1)
+    );
+    if (reducedMotionQuery.matches || (normalizedDistance &lt; 0.001 &amp;&amp; Math.abs(targetZoom - startZoom) &lt; 0.001)) {
+      zoomScale = targetZoom;
+      panX = mapWidth / 2 - point.x * zoomScale;
+      panY = mapHeight / 2 - point.y * zoomScale;
+      applyViewport();
+      return;
+    }
+    const cruiseZoom = normalizedDistance &gt; 0.16
+      ? Math.min(startZoom, targetZoom, 2.35)
+      : Math.min(startZoom, targetZoom);
+    const duration = Math.min(1450, 720 + normalizedDistance * 620);
+    const startTime = performance.now();
+    const animate = (now) =&gt; {
+      const time = Math.min(1, (now - startTime) / duration);
+      const travel = easeInOutCubic(time);
+      const centerX = startCenter.x + (point.x - startCenter.x) * travel;
+      const centerY = startCenter.y + (point.y - startCenter.y) * travel;
+      const scaleProgress = time &lt; 0.38
+        ? easeInOutCubic(time / 0.38)
+        : easeInOutCubic((time - 0.38) / 0.62);
+      zoomScale = time &lt; 0.38
+        ? startZoom + (cruiseZoom - startZoom) * scaleProgress
+        : cruiseZoom + (targetZoom - cruiseZoom) * scaleProgress;
+      panX = mapWidth / 2 - centerX * zoomScale;
+      panY = mapHeight / 2 - centerY * zoomScale;
+      applyViewport();
+      if (time &lt; 1) {
+        mapAnimationFrame = requestAnimationFrame(animate);
+      } else {
+        mapAnimationFrame = null;
+      }
+    };
+    mapAnimationFrame = requestAnimationFrame(animate);
+  }
+
   function focusMapOnStop(stop) {
     const point = projectedStopPositions.get(stop.id);
-    if (!point || !mapViewport) return;
-    zoomScale = clampZoom(Math.max(zoomScale, 7));
-    panX = mapWidth / 2 - point.x * zoomScale;
-    panY = mapHeight / 2 - point.y * zoomScale;
-    applyViewport();
+    if (!point) return;
+    animateMapToView(point, Math.max(zoomScale, 7));
+  }
+
+  function focusMapOnStops(stopsToFrame) {
+    const points = stopsToFrame
+      .map((stop) =&gt; projectedStopPositions.get(stop.id))
+      .filter(Boolean);
+    if (points.length &lt; 2 || !mapViewport) {
+      if (stopsToFrame[0]) focusMapOnStop(stopsToFrame[0]);
+      return;
+    }
+    const xs = points.map((point) =&gt; point.x);
+    const ys = points.map((point) =&gt; point.y);
+    const minX = Math.min(...xs);
+    const maxX = Math.max(...xs);
+    const minY = Math.min(...ys);
+    const maxY = Math.max(...ys);
+    const targetCenter = {
+      x: (minX + maxX) / 2,
+      y: (minY + maxY) / 2
+    };
+    const targetZoom = Math.min(
+      7,
+      mapWidth * 0.66 / Math.max(maxX - minX, 1),
+      mapHeight * 0.52 / Math.max(maxY - minY, 1)
+    );
+    animateMapToView(targetCenter, targetZoom);
   }
 
   function googleMapsDirectionsUrl(segment) {
@@ -2650,6 +3479,27 @@ html&gt;body{padding:0}&lt;/style&gt;
   zoomInButton.addEventListener(&quot;click&quot;, () =&gt; zoomTo(zoomScale * 1.5));
   zoomOutButton.addEventListener(&quot;click&quot;, () =&gt; zoomTo(zoomScale / 1.5));
   resetMapButton.addEventListener(&quot;click&quot;, resetViewport);
+  previousProgressButton.addEventListener(&quot;click&quot;, () =&gt; stepProgressDay(-1));
+  nextProgressButton.addEventListener(&quot;click&quot;, () =&gt; stepProgressDay(1));
+  document.addEventListener(&quot;keydown&quot;, (event) =&gt; {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const target = event.target;
+    if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement || target?.isContentEditable) return;
+    if (event.key === &quot;ArrowLeft&quot;) {
+      event.preventDefault();
+      event.stopPropagation();
+      stepProgressDay(-1);
+    } else if (event.key === &quot;ArrowRight&quot;) {
+      event.preventDefault();
+      event.stopPropagation();
+      stepProgressDay(1);
+    }
+  }, { capture: true });
+  globalThis.addEventListener(&quot;message&quot;, (event) =&gt; {
+    const data = event.data;
+    if (event.source !== globalThis.parent || data?.type !== &quot;japan-step-progress-day&quot;) return;
+    if (data.delta === -1 || data.delta === 1) stepProgressDay(data.delta);
+  });
 
   svg.addEventListener(&quot;wheel&quot;, (event) =&gt; {
     event.preventDefault();
@@ -2663,6 +3513,7 @@ html&gt;body{padding:0}&lt;/style&gt;
 
   svg.addEventListener(&quot;pointerdown&quot;, (event) =&gt; {
     if (event.button !== 0 || event.target.closest(&quot;.stop-link, .transport-segment&quot;)) return;
+    cancelMapAnimation();
     activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     svg.setPointerCapture(event.pointerId);
     svg.classList.add(&quot;is-panning&quot;);
@@ -2720,20 +3571,14 @@ html&gt;body{padding:0}&lt;/style&gt;
     } else if (event.key === &quot;0&quot;) {
       event.preventDefault();
       resetViewport();
-    } else if (event.key === &quot;ArrowLeft&quot;) {
-      event.preventDefault();
-      panX += panStep;
-      applyViewport();
-    } else if (event.key === &quot;ArrowRight&quot;) {
-      event.preventDefault();
-      panX -= panStep;
-      applyViewport();
     } else if (event.key === &quot;ArrowUp&quot;) {
       event.preventDefault();
+      cancelMapAnimation();
       panY += panStep;
       applyViewport();
     } else if (event.key === &quot;ArrowDown&quot;) {
       event.preventDefault();
+      cancelMapAnimation();
       panY -= panStep;
       applyViewport();
     }
@@ -2741,8 +3586,13 @@ html&gt;body{padding:0}&lt;/style&gt;
 
   function renderSchedule(stop, target) {
     target.replaceChildren();
-    stop.dayIds.map((id) =&gt; dayById.get(id)).forEach((day) =&gt; {
+    stop.dayIds.map((id) =&gt; dayById.get(id)).filter(Boolean).forEach((day) =&gt; {
       const row = htmlElement(&quot;article&quot;, &quot;day-row&quot;);
+      row.dataset.dayId = String(day.id);
+      row.tabIndex = 0;
+      row.setAttribute(&quot;role&quot;, &quot;button&quot;);
+      row.setAttribute(&quot;aria-label&quot;, `Sélectionner le jour ${day.id} : ${day.area}`);
+      row.classList.toggle(&quot;is-current-day&quot;, day.id === currentDayId);
       const heading = htmlElement(&quot;div&quot;, &quot;day-heading&quot;);
       heading.appendChild(htmlElement(&quot;strong&quot;, &quot;&quot;, `Jour ${day.id}`));
       heading.appendChild(htmlElement(&quot;span&quot;, &quot;text-small&quot;, day.date));
@@ -2766,12 +3616,27 @@ html&gt;body{padding:0}&lt;/style&gt;
       practical.append(day.practical);
       plan.append(morning, afternoon, evening, food, practical);
       row.append(heading, plan);
+      const selectDay = () =&gt; {
+        setCurrentDay(day.id, {
+          selectCity: true,
+          focusMap: true,
+          scrollDay: false
+        });
+      };
+      row.addEventListener(&quot;click&quot;, selectDay);
+      row.addEventListener(&quot;keydown&quot;, (event) =&gt; {
+        if (event.key !== &quot;Enter&quot; &amp;&amp; event.key !== &quot; &quot;) return;
+        event.preventDefault();
+        selectDay();
+      });
       target.appendChild(row);
     });
   }
 
   function buildCityBubbles() {
     cityBubbleList.replaceChildren();
+    cityBubbleList.classList.add(&quot;city-route-rail&quot;);
+    cityBubbleList.classList.remove(&quot;is-day-order&quot;);
     const itineraryStops = [...stops].sort((a, b) =&gt; {
       const firstDayDifference = Math.min(...a.dayIds) - Math.min(...b.dayIds);
       if (firstDayDifference !== 0) return firstDayDifference;
@@ -2819,11 +3684,59 @@ html&gt;body{padding:0}&lt;/style&gt;
       summary.addEventListener(&quot;click&quot;, () =&gt; {
         const isClosing = expandedId === stop.id;
         selectStop(stop, { scrollBubble: false, toggleBubble: true });
-        if (!isClosing) focusMapOnStop(stop);
+        if (!isClosing) {
+          setCurrentDay(Math.min(...stop.dayIds));
+          focusMapOnStop(stop);
+        }
       });
       bubble.append(summary, detail);
       cityBubbleList.appendChild(bubble);
     });
+  }
+
+  function buildDayOrderList() {
+    cityBubbleList.replaceChildren();
+    cityBubbleList.classList.remove(&quot;city-route-rail&quot;);
+    cityBubbleList.classList.add(&quot;is-day-order&quot;);
+    days.forEach((day) =&gt; {
+      const stop = primaryStopForDay(day);
+      const item = htmlElement(&quot;article&quot;, &quot;day-order-item&quot;);
+      item.dataset.dayId = String(day.id);
+      item.classList.toggle(&quot;is-current-day&quot;, day.id === currentDayId);
+
+      const marker = htmlElement(&quot;span&quot;, &quot;day-order-marker&quot;, String(day.id));
+      marker.setAttribute(&quot;aria-hidden&quot;, &quot;true&quot;);
+      const content = htmlElement(&quot;div&quot;, &quot;day-order-content&quot;);
+      const stopLine = htmlElement(&quot;div&quot;, &quot;day-order-stop&quot;);
+      stopLine.appendChild(htmlElement(&quot;strong&quot;, &quot;&quot;, stop?.name || &quot;Voyage&quot;));
+      stopLine.appendChild(htmlElement(&quot;span&quot;, &quot;&quot;, day.date));
+      const schedule = htmlElement(&quot;div&quot;, &quot;daily-schedule&quot;);
+      renderSchedule({ dayIds: [day.id] }, schedule);
+      content.append(stopLine, schedule);
+      item.append(marker, content);
+      cityBubbleList.appendChild(item);
+    });
+  }
+
+  function updateSidebarOrderSwitch() {
+    sidebarOrderButtons.forEach((button) =&gt; {
+      const isActive = button.dataset.sidebarOrder === sidebarOrder;
+      button.classList.toggle(&quot;is-active&quot;, isActive);
+      button.setAttribute(&quot;aria-pressed&quot;, String(isActive));
+    });
+  }
+
+  function setSidebarOrder(nextOrder) {
+    if (nextOrder !== &quot;cities&quot; &amp;&amp; nextOrder !== &quot;days&quot;) return;
+    sidebarOrder = nextOrder;
+    if (sidebarOrder === &quot;days&quot;) {
+      buildDayOrderList();
+    } else {
+      buildCityBubbles();
+      selectStop(byId.get(selectedId), { scrollBubble: false, preserveExpanded: true });
+    }
+    updateSidebarOrderSwitch();
+    updateProgressTimeline({ scrollDay: true });
   }
 
   function selectStop(stop, {
@@ -2918,6 +3831,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     link.addEventListener(&quot;click&quot;, (event) =&gt; {
       event.preventDefault();
       selectStop(stop);
+      setCurrentDay(Math.min(...stop.dayIds));
     });
     group.appendChild(link);
   }
@@ -2966,7 +3880,12 @@ html&gt;body{padding:0}&lt;/style&gt;
     });
   }
 
+  sidebarOrderButtons.forEach((button) =&gt; {
+    button.addEventListener(&quot;click&quot;, () =&gt; setSidebarOrder(button.dataset.sidebarOrder));
+  });
   buildCityBubbles();
+  updateSidebarOrderSwitch();
+  buildProgressTimeline();
   selectStop(byId.get(&quot;hong-kong&quot;), { scrollBubble: false });
 
   try {
@@ -2982,6 +3901,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     if (!countries.some((country) =&gt; country.properties.id === &quot;JPN&quot;)) throw new Error(&quot;Fond de carte du Japon introuvable&quot;);
 
     function render() {
+      cancelMapAnimation();
       const width = Math.max(320, Math.round(mapFrame.clientWidth || 960));
       const height = Math.max(420, Math.round(mapFrame.clientHeight || 700));
       mapWidth = width;
@@ -3030,6 +3950,7 @@ html&gt;body{padding:0}&lt;/style&gt;
           class: &quot;transport-segment&quot;,
           &quot;aria-label&quot;: `${segment.label}. Ouvrir l’itinéraire dans Google Maps.`
         });
+        segmentGroup.dataset.segmentId = segment.id;
         const transportPath = svgElement(&quot;path&quot;, {
           class: `transport-line route-${segment.mode}`,
           d: segmentPathData
@@ -3081,6 +4002,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       svg.appendChild(source);
 
       applyViewport();
+      applyTravelHighlight();
       selectStop(byId.get(selectedId), { scrollBubble: false, preserveExpanded: true });
     }
 
@@ -3421,6 +4343,15 @@ html&gt;body{padding:0}&lt;/style&gt;
     }
   });
   channel.port1.start();
+  globalThis.addEventListener("keydown", (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const target = event.target;
+    if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement || target?.isContentEditable) return;
+    const delta = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
+    if (!delta) return;
+    event.preventDefault();
+    frame.contentWindow?.postMessage({ type: "japan-step-progress-day", delta }, "*");
+  }, { capture: true });
   const srcdoc = frame.dataset.srcdoc;
   if (srcdoc == null) {
     return;

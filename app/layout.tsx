@@ -6,6 +6,10 @@ export const metadata: Metadata = {
   title: "Hong Kong et Japon 2026 — itinéraire jour par jour",
   description:
     "Un programme détaillé pour deux voyageurs, de Bruxelles à Hong Kong puis au Japon, du 3 au 25 août 2026.",
+  icons: {
+    icon: [{ url: "/favicon.png", type: "image/png", sizes: "512x512" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
   openGraph: {
     type: "website",
     title: "Hong Kong et Japon 2026 — itinéraire jour par jour",

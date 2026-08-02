@@ -4,46 +4,14 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const expectedSha256 =
-  "c85b74ea06eee56c3ecaa157af9c812493c5cb3b5d6b0589a2d8d43c21df6e88";
+  "81c8b6c0204e99be4c3ca9040697aaa3b50045a67189811093dbe5fb8871a315";
 const visualizationUrl = new URL(
   "../public/japan-daily-map.html",
   import.meta.url,
 );
-const alternatives = [
-  {
-    key: "alternative-1",
-    url: new URL("../public/japan-alternative-1.html", import.meta.url),
-    heading: "Osaka et six nuits à Tokyo, jour par jour",
-    checks: [
-      /&quot;id&quot;: &quot;osaka&quot;/,
-      /&quot;meta&quot;: &quot;2 nuits • Jours 7–9&quot;/,
-      /&quot;meta&quot;: &quot;6 nuits • Jours 16–22&quot;/,
-      /&quot;id&quot;: &quot;uno-kaga&quot;/,
-    ],
-  },
-  {
-    key: "alternative-2",
-    url: new URL("../public/japan-alternative-2.html", import.meta.url),
-    heading: "Osaka, Naoshima et Kyoto, jour par jour",
-    checks: [
-      /&quot;id&quot;: &quot;osaka&quot;/,
-      /&quot;meta&quot;: &quot;2 nuits • Jours 11–13&quot;/,
-      /&quot;id&quot;: &quot;uno-kyoto&quot;/,
-      /&quot;id&quot;: &quot;kyoto-kaga&quot;/,
-    ],
-  },
-  {
-    key: "alternative-3",
-    url: new URL("../public/japan-alternative-3.html", import.meta.url),
-    heading: "Osaka, Hikone et Kanazawa, jour par jour",
-    checks: [
-      /&quot;id&quot;: &quot;osaka&quot;/,
-      /&quot;meta&quot;: &quot;1 nuit • Jours 11–12&quot;/,
-      /&quot;meta&quot;: &quot;3 nuits • Jours 14–17&quot;/,
-      /&quot;id&quot;: &quot;hikone-kaga-station&quot;/,
-    ],
-  },
-];
+const removedAlternativeUrls = [1, 2, 3].map(
+  (index) => new URL(`../public/japan-alternative-${index}.html`, import.meta.url),
+);
 
 function decodeDataSrcdoc(html) {
   const match = html.match(/data-srcdoc="([\s\S]*?)"><\/iframe>/i);
@@ -105,6 +73,8 @@ test("keeps the supplied CSP and sandboxed iframe", async () => {
     /<iframe[^>]+sandbox=["']allow-scripts allow-popups allow-popups-to-escape-sandbox["']/i,
   );
   assert.equal((html.match(/<iframe\b/gi) ?? []).length, 1);
+  assert.match(html, /rel="icon"[^>]+href="\/favicon\.png\?v=1"/);
+  assert.match(html, /rel="apple-touch-icon"[^>]+href="\/apple-touch-icon\.png\?v=1"/);
 });
 
 test("includes valid drag and zoom controls in the sandboxed map", async () => {
@@ -139,7 +109,7 @@ test("uses a full-screen map with expandable city bubbles", async () => {
 
   assert.match(html, /iframe\{[^}]*width:100%;height:100vh/);
   assert.match(srcdoc, /class="city-sidebar"/);
-  assert.match(srcdoc, /class="city-bubble-list"/);
+  assert.match(srcdoc, /class="city-bubble-list city-route-rail"/);
   assert.match(srcdoc, /class="map-stage"/);
   assert.match(srcdoc, /grid-template-columns:\s*minmax\(330px, 420px\)/);
   assert.match(srcdoc, /function buildCityBubbles\(\)/);
@@ -151,19 +121,32 @@ test("uses a full-screen map with expandable city bubbles", async () => {
   assert.match(srcdoc, /Math\.max\(zoomScale, 7\)/);
   assert.match(srcdoc, /panX = mapWidth \/ 2 - point\.x \* zoomScale/);
   assert.match(srcdoc, /panY = mapHeight \/ 2 - point\.y \* zoomScale/);
+  assert.match(srcdoc, /function cancelMapAnimation\(\)/);
+  assert.match(srcdoc, /function easeInOutCubic\(value\)/);
+  assert.match(srcdoc, /prefers-reduced-motion: reduce/);
+  assert.match(srcdoc, /const cruiseZoom = normalizedDistance > 0\.16/);
+  assert.match(srcdoc, /const duration = Math\.min\(1450, 720 \+ normalizedDistance \* 620\)/);
+  assert.match(srcdoc, /mapAnimationFrame = requestAnimationFrame\(animate\)/);
+  assert.match(srcdoc, /cancelMapAnimation\(\);[\s\S]*?activePointers\.set/);
   assert.match(srcdoc, /focusMapOnStop\(stop\)/);
   assert.match(srcdoc, /const itineraryStops = \[\.\.\.stops\]\.sort/);
   assert.match(srcdoc, /Math\.min\(\.\.\.a\.dayIds\) - Math\.min\(\.\.\.b\.dayIds\)/);
   assert.match(srcdoc, /aria-controls/);
   assert.match(srcdoc, /toggleBubble && expandedId === stop\.id \? null : stop\.id/);
   assert.match(srcdoc, /const isClosing = expandedId === stop\.id/);
-  assert.match(srcdoc, /if \(!isClosing\) focusMapOnStop\(stop\)/);
+  assert.match(srcdoc, /if \(!isClosing\) \{[\s\S]*?focusMapOnStop\(stop\)/);
   assert.doesNotMatch(srcdoc, /radial-gradient\(circle at 70% 20%/);
   assert.doesNotMatch(srcdoc, /drop-shadow\(/);
   assert.match(srcdoc, /--trip-map: #252c31/);
   assert.match(srcdoc, /--trip-terracotta: #cd8b69/);
   assert.match(srcdoc, /--trip-sidebar: #6373eb/);
   assert.match(srcdoc, /background: linear-gradient\(180deg, #7480f2 0%, #5d6ee7 100%\)/);
+  assert.match(srcdoc, /\.city-route-rail::before/);
+  assert.match(srcdoc, /\.city-route-rail \.city-bubble-detail \{[\s\S]*?margin: 0 0 0\.5rem 2\.78rem/);
+  assert.match(srcdoc, /\.city-route-rail \.city-bubble \{[\s\S]*?background: transparent/);
+  assert.match(srcdoc, /\.city-route-rail \.daily-schedule \{[\s\S]*?display: grid/);
+  assert.match(srcdoc, /\.city-route-rail \.day-row\.is-current-day \{[\s\S]*?background: #f7f8ff/);
+  assert.match(srcdoc, /\.city-route-rail \.day-heading \{[\s\S]*?grid-template-columns: auto minmax\(0, 1fr\)/);
   assert.match(srcdoc, /border-radius: 16px/);
   assert.match(srcdoc, /background: #fbfcfe/);
   assert.match(srcdoc, /rgba\(255, 255, 255, 0\.24\)/);
@@ -171,6 +154,89 @@ test("uses a full-screen map with expandable city bubbles", async () => {
   assert.match(srcdoc, /stroke: var\(--trip-blue\)/);
   assert.match(srcdoc, /class: "map-legend-panel"/);
   assert.match(srcdoc, /id: "naoshima",[\s\S]*?dx: 10,[\s\S]*?dy: 26/);
+});
+
+test("adds a city-checkpoint progress bar driven by the travel day", async () => {
+  const html = await readFile(visualizationUrl, "utf8");
+  const srcdoc = decodeDataSrcdoc(html);
+
+  assert.match(srcdoc, /class="trip-progress"/);
+  assert.match(srcdoc, /class="sidebar-order-switch"/);
+  assert.match(srcdoc, /data-sidebar-order="cities"/);
+  assert.match(srcdoc, /data-sidebar-order="days"/);
+  assert.match(srcdoc, /aria-label="Ordre du menu"/);
+  assert.match(srcdoc, /role="progressbar"/);
+  assert.match(srcdoc, /data-progress-action="previous"/);
+  assert.match(srcdoc, /data-progress-action="next"/);
+  assert.match(srcdoc, /id="japan-trip-progress-checkpoints"/);
+  assert.match(srcdoc, /function buildProgressTimeline\(\)/);
+  assert.match(srcdoc, /function setCurrentDay\(dayId, options = \{\}\)/);
+  assert.match(srcdoc, /function stepProgressDay\(delta\)/);
+  assert.match(srcdoc, /currentIndex \+ delta/);
+  assert.match(srcdoc, /previousProgressButton\.addEventListener\("click", \(\) => stepProgressDay\(-1\)\)/);
+  assert.match(srcdoc, /nextProgressButton\.addEventListener\("click", \(\) => stepProgressDay\(1\)\)/);
+  assert.match(srcdoc, /document\.addEventListener\("keydown"/);
+  assert.match(srcdoc, /\{ capture: true \}/);
+  assert.match(srcdoc, /data\?\.type !== "japan-step-progress-day"/);
+  assert.match(srcdoc, /event\.source !== globalThis\.parent/);
+  assert.match(html, /frame\.contentWindow\?\.postMessage\(\{ type: "japan-step-progress-day", delta \}/);
+  assert.match(srcdoc, /event\.key === "ArrowLeft"/);
+  assert.match(srcdoc, /event\.key === "ArrowRight"/);
+  assert.doesNotMatch(srcdoc, /panX \+= panStep/);
+  assert.doesNotMatch(srcdoc, /panX -= panStep/);
+  assert.match(srcdoc, /function progressPercent\(dayId\)/);
+  assert.match(srcdoc, /progressFill\.style\.width = `\$\{percent\}%`/);
+  assert.match(srcdoc, /progressFill\.setAttribute\("aria-valuenow", String\(day\.id\)\)/);
+  assert.match(srcdoc, /stop\.category === "base" && stop\.order/);
+  assert.match(srcdoc, /key: "hong-kong-return"/);
+  assert.match(srcdoc, /classList\.toggle\("is-reached"/);
+  assert.match(srcdoc, /classList\.toggle\("is-current"/);
+  assert.match(srcdoc, /row\.classList\.toggle\("is-current-day"/);
+  assert.match(srcdoc, /function buildDayOrderList\(\)/);
+  assert.match(srcdoc, /function setSidebarOrder\(nextOrder\)/);
+  assert.match(srcdoc, /cityBubbleList\.classList\.add\("is-day-order"\)/);
+  assert.match(srcdoc, /cityBubbleList\.classList\.add\("city-route-rail"\)/);
+  assert.match(srcdoc, /renderSchedule\(\{ dayIds: \[day\.id\] \}, schedule\)/);
+  assert.match(srcdoc, /classList\.toggle\("is-current-day", Number\(item\.dataset\.dayId\) === day\.id\)/);
+  assert.match(srcdoc, /button\.addEventListener\("click", \(\) => setSidebarOrder\(button\.dataset\.sidebarOrder\)\)/);
+  assert.match(srcdoc, /updateProgressTimeline\(\{ scrollDay: true \}\)/);
+  assert.match(srcdoc, /\.sidebar-order-switch button\.is-active/);
+  assert.match(srcdoc, /\.city-bubble-list\.is-day-order::before/);
+  assert.match(srcdoc, /\.day-order-item\.is-current-day \.day-order-content/);
+  assert.match(srcdoc, /row\.tabIndex = 0/);
+  assert.match(srcdoc, /row\.setAttribute\("role", "button"\)/);
+  assert.match(srcdoc, /row\.setAttribute\("aria-label", `Sélectionner le jour/);
+  assert.match(srcdoc, /row\.addEventListener\("click", selectDay\)/);
+  assert.match(srcdoc, /row\.addEventListener\("keydown"/);
+  assert.match(srcdoc, /setCurrentDay\(day\.id, \{[\s\S]*?selectCity: true,[\s\S]*?focusMap: true,[\s\S]*?scrollDay: false/);
+  assert.match(srcdoc, /\.day-row\.is-current-day \{\s*background:/);
+  assert.doesNotMatch(srcdoc, /\.day-row\.is-current-day \{[^}]*margin-inline:/);
+  assert.doesNotMatch(srcdoc, /\.day-row\.is-current-day \{[^}]*padding:/);
+  assert.match(srcdoc, /\.day-row:hover/);
+  assert.match(srcdoc, /\.day-row:focus-visible/);
+  assert.match(srcdoc, /function primaryStopForDay\(day\)/);
+  assert.match(srcdoc, /function travelStopsForDay\(day\)/);
+  assert.match(srcdoc, /function transportSegmentIdsForDay\(day\)/);
+  assert.match(srcdoc, /function applyTravelHighlight\(\)/);
+  assert.match(srcdoc, /function focusMapOnStops\(stopsToFrame\)/);
+  assert.match(srcdoc, /const travelStops = travelStopsForDay\(day\)/);
+  assert.match(srcdoc, /highlightedSegmentIds = new Set\(transportSegmentIdsForDay\(day\)\)/);
+  assert.match(srcdoc, /focusMapOnStops\(travelStops\)/);
+  assert.match(srcdoc, /segmentGroup\.dataset\.segmentId = segment\.id/);
+  assert.match(srcdoc, /classList\.toggle\("is-travel-active"/);
+  assert.match(srcdoc, /has-travel-highlight/);
+  assert.match(srcdoc, /"hong-kong-to-hakone": \["hong-kong-airport-express", "hong-kong-narita-flight", "narita-odawara", "odawara-hakone"\]/);
+  assert.match(srcdoc, /"kanazawa-to-tokyo": \["kanazawa-tokyo"\]/);
+  assert.match(srcdoc, /mapWidth \* 0\.66 \/ Math\.max\(maxX - minX, 1\)/);
+  assert.match(srcdoc, /mapHeight \* 0\.52 \/ Math\.max\(maxY - minY, 1\)/);
+  assert.match(srcdoc, /setCurrentDay\(checkpoint\.dayId, \{ selectCity: true, focusMap: true, scrollDay: true \}\)/);
+  assert.match(srcdoc, /buildProgressTimeline\(\)/);
+  assert.doesNotMatch(srcdoc, /class="day-navigator"/);
+  assert.doesNotMatch(srcdoc, /function bookingItemsForDay\(day\)/);
+  assert.doesNotMatch(srcdoc, /class="mobile-view-switch"/);
+  assert.match(srcdoc, /\.trip-progress \{[\s\S]*?box-shadow: none/);
+  assert.match(srcdoc, /\.trip-progress \{[\s\S]*?border: 0;[\s\S]*?background: transparent/);
+  assert.match(srcdoc, /\.trip-progress-header button \{[\s\S]*?border: 0;[\s\S]*?border-radius: 999px/);
 });
 
 test("contains the complete 23-day Hong Kong and Japan route", async () => {
@@ -233,34 +299,17 @@ test("contains the complete 23-day Hong Kong and Japan route", async () => {
   assert.match(srcdoc, /sideLinks = \[\["naoshima", "teshima"\]\]/);
 });
 
-test("provides a navigable page for every workbook alternative", async () => {
+test("keeps only the current itinerary", async () => {
   const currentHtml = await readFile(visualizationUrl, "utf8");
-  for (const route of ["current", ...alternatives.map((item) => item.key)]) {
-    assert.match(currentHtml, new RegExp(`data-route="${route}"`));
-  }
   assert.match(
     currentHtml,
     /data-route="current" aria-current="page"/,
   );
   assert.match(currentHtml, /class="route-switcher"/);
-
-  for (const alternative of alternatives) {
-    const html = await readFile(alternative.url, "utf8");
-    const srcdoc = decodeDataSrcdoc(html);
-    assert.match(
-      html,
-      new RegExp(
-        `data-route="${alternative.key}" aria-current="page"`,
-      ),
-    );
-    assert.match(srcdoc, new RegExp(alternative.heading));
-    assert.match(srcdoc, /"id": 22/);
-    assert.match(srcdoc, /"id": 23/);
-    assert.match(srcdoc, /const transportSegments = \[/);
-    assert.match(
-      html,
-      /sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"/,
-    );
-    for (const check of alternative.checks) assert.match(html, check);
+  assert.match(currentHtml, />Plan actuel</);
+  assert.doesNotMatch(currentHtml, /data-route="alternative-/);
+  assert.doesNotMatch(currentHtml, /\/japan-alternative-/);
+  for (const url of removedAlternativeUrls) {
+    await assert.rejects(readFile(url, "utf8"), { code: "ENOENT" });
   }
 });
