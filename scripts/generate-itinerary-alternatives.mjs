@@ -65,7 +65,7 @@ const currentDay = (id, newId = id) => ({
 const osakaArrival = day(
   7,
   "Hakone → Osaka",
-  "Petit-déjeuner au ryokan, transfert vers Odawara et Tokaido Shinkansen réservé pour Shin-Osaka.",
+  "Petit-déjeuner à l’hôtel, transfert vers Odawara et Tokaido Shinkansen réservé pour Shin-Osaka.",
   "Déposer les bagages à l’hôtel près de la gare, déjeuner, puis rejoindre Namba et les ruelles de Hozenji sans programme horodaté.",
   "Dotonbori et promenade au bord du canal lorsque la chaleur baisse.",
   "Ekiben dans le train; okonomiyaki ou kushikatsu autour de Namba le soir.",

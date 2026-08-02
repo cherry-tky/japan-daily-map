@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const expectedSha256 =
-  "8436cbded7e85ce799e825f5735b78744e30ebf49b3cd85d77f9a2c40eeb89a1";
+  "c85b74ea06eee56c3ecaa157af9c812493c5cb3b5d6b0589a2d8d43c21df6e88";
 const visualizationUrl = new URL(
   "../public/japan-daily-map.html",
   import.meta.url,
@@ -181,6 +181,8 @@ test("contains the complete 23-day Hong Kong and Japan route", async () => {
   assert.equal((srcdoc.match(/\bid: \d+,/g) ?? []).length, 23);
   assert.match(srcdoc, /Bruxelles → Hong Kong — CX294/);
   assert.match(srcdoc, /Hong Kong → Narita → Hakone — CX520/);
+  assert.match(srcdoc, /Arrivée tardive à Hakone et installation à l’hôtel/);
+  assert.match(srcdoc, /Hôtel comme base pour le musée en plein air/);
   assert.match(srcdoc, /Hakone → Kyoto/);
   assert.match(srcdoc, /Kyoto → Naoshima/);
   assert.match(srcdoc, /Naoshima → Hikone/);
