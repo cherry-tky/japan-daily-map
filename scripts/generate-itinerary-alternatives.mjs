@@ -55,7 +55,7 @@ const day = (id, area, morning, afternoon, evening, eat, practical) => ({
 });
 
 const commonDays = currentDays.filter((item) => item.id <= 6);
-const departureDay = currentDays.find((item) => item.id === 22);
+const departureDays = currentDays.filter((item) => item.id >= 22);
 const currentDay = (id, newId = id) => ({
   ...currentDays.find((item) => item.id === id),
   id: newId,
@@ -284,7 +284,7 @@ const alternativeDays = {
     kanazawaMonday(15),
     kanazawaToTokyo(16, 6),
     ...tokyoFiveDays(),
-    departureDay,
+    ...departureDays,
   ],
   "alternative-2": [
     ...commonDays,
@@ -300,7 +300,7 @@ const alternativeDays = {
     currentDay(16),
     kanazawaToTokyo(17, 5),
     ...tokyoFourDays(),
-    departureDay,
+    ...departureDays,
   ],
   "alternative-3": [
     ...commonDays,
@@ -316,7 +316,7 @@ const alternativeDays = {
     kanazawaArt(16),
     kanazawaToTokyo(17, 5),
     ...tokyoFourDays(),
-    departureDay,
+    ...departureDays,
   ],
 };
 
@@ -346,7 +346,7 @@ function sharedStops() {
   ];
 }
 
-const tailStops = () => [cloneStop("tokyo-airport")];
+const tailStops = () => [];
 
 const alternativeStops = {
   "alternative-1": [
@@ -399,7 +399,7 @@ const finalSegments = () => [
   segment("kaga-local-transfer"),
   segment("kaga-kanazawa"),
   segment("kanazawa-tokyo"),
-  segment("tokyo-haneda"),
+  segment("tokyo-narita"),
 ];
 
 const odawaraOsaka = {
@@ -458,25 +458,25 @@ const configs = [
     key: "alternative-1",
     slug: "japan-alternative-1",
     title: "Alternative 1 — Osaka et 6 nuits à Tokyo",
-    eyebrow: "Alternative 1 • 22 jours • 2 voyageurs",
+    eyebrow: "Alternative 1 • 23 jours • 2 voyageurs",
     heading: "Osaka et six nuits à Tokyo, jour par jour",
-    routeIds: ["hkg-airport", "hong-kong", "hkg-airport", "narita", "hakone", "osaka", "uno", "naoshima", "uno", "kaga", "kanazawa", "tokyo", "tokyo-airport"],
+    routeIds: ["hkg-airport", "hong-kong", "hkg-airport", "narita", "hakone", "osaka", "uno", "naoshima", "uno", "kaga", "kanazawa", "tokyo", "narita"],
   },
   {
     key: "alternative-2",
     slug: "japan-alternative-2",
     title: "Alternative 2 — Osaka, Naoshima et Kyoto",
-    eyebrow: "Alternative 2 • 22 jours • 2 voyageurs",
+    eyebrow: "Alternative 2 • 23 jours • 2 voyageurs",
     heading: "Osaka, Naoshima et Kyoto, jour par jour",
-    routeIds: ["hkg-airport", "hong-kong", "hkg-airport", "narita", "hakone", "osaka", "uno", "naoshima", "uno", "kyoto", "kaga", "kanazawa", "tokyo", "tokyo-airport"],
+    routeIds: ["hkg-airport", "hong-kong", "hkg-airport", "narita", "hakone", "osaka", "uno", "naoshima", "uno", "kyoto", "kaga", "kanazawa", "tokyo", "narita"],
   },
   {
     key: "alternative-3",
     slug: "japan-alternative-3",
     title: "Alternative 3 — Osaka, Hikone et trois nuits à Kanazawa",
-    eyebrow: "Alternative 3 • 22 jours • 2 voyageurs",
+    eyebrow: "Alternative 3 • 23 jours • 2 voyageurs",
     heading: "Osaka, Hikone et Kanazawa, jour par jour",
-    routeIds: ["hkg-airport", "hong-kong", "hkg-airport", "narita", "hakone", "osaka", "uno", "naoshima", "uno", "hikone", "kaga", "kanazawa", "tokyo", "tokyo-airport"],
+    routeIds: ["hkg-airport", "hong-kong", "hkg-airport", "narita", "hakone", "osaka", "uno", "naoshima", "uno", "hikone", "kaga", "kanazawa", "tokyo", "narita"],
   },
 ];
 

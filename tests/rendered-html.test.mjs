@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const expectedSha256 =
-  "3f31bb639a0693583b835de84a57825e46dcc5a1a93ef301a7333f7ec0ff9f5d";
+  "cdc09e986c79e321d363008b68ad54a150f16ada7f23abc25830ae1e580f6ce2";
 const visualizationUrl = new URL(
   "../public/japan-daily-map.html",
   import.meta.url,
@@ -173,21 +173,24 @@ test("uses a full-screen map with expandable city bubbles", async () => {
   assert.match(srcdoc, /id: "naoshima",[\s\S]*?dx: 10,[\s\S]*?dy: 26/);
 });
 
-test("contains the complete 22-day Hong Kong and Japan route", async () => {
+test("contains the complete 23-day Hong Kong and Japan route", async () => {
   const html = await readFile(visualizationUrl, "utf8");
   const srcdoc = decodeDataSrcdoc(html);
 
-  assert.match(srcdoc, /Hong Kong \+ Japon • 22 jours • 2 voyageurs/);
-  assert.equal((srcdoc.match(/\bid: \d+,/g) ?? []).length, 22);
-  assert.match(srcdoc, /Bruxelles → Hong Kong/);
-  assert.match(srcdoc, /Hong Kong → Narita → Hakone/);
+  assert.match(srcdoc, /Hong Kong \+ Japon • 23 jours • 2 voyageurs/);
+  assert.equal((srcdoc.match(/\bid: \d+,/g) ?? []).length, 23);
+  assert.match(srcdoc, /Bruxelles → Hong Kong — CX294/);
+  assert.match(srcdoc, /Hong Kong → Narita → Hakone — CX520/);
   assert.match(srcdoc, /Hakone → Kyoto/);
   assert.match(srcdoc, /Kyoto → Naoshima/);
   assert.match(srcdoc, /Naoshima → Hikone/);
   assert.match(srcdoc, /Hikone → Kaga Onsen/);
   assert.match(srcdoc, /Kanazawa → Tokyo/);
   assert.match(srcdoc, /5 nuits • Jours 17–22/);
-  assert.match(srcdoc, /Tokyo → Bruxelles/);
+  assert.match(srcdoc, /Tokyo → Narita → Hong Kong — CX505/);
+  assert.match(srcdoc, /Hong Kong → Bruxelles — CX275/);
+  assert.match(srcdoc, /Terminal 2/);
+  assert.match(srcdoc, /23 kg/);
   assert.match(srcdoc, /routeIds = \["hkg-airport", "hong-kong"/);
   assert.match(srcdoc, /const transportSegments = \[/);
   assert.match(srcdoc, /id: "narita-odawara"/);
@@ -195,6 +198,8 @@ test("contains the complete 22-day Hong Kong and Japan route", async () => {
   assert.match(srcdoc, /id: "kyoto-uno"/);
   assert.match(srcdoc, /id: "uno-hikone"/);
   assert.match(srcdoc, /id: "kanazawa-tokyo"/);
+  assert.match(srcdoc, /id: "tokyo-narita"/);
+  assert.doesNotMatch(srcdoc, /tokyo-haneda/);
   assert.match(srcdoc, /route-train/);
   assert.match(srcdoc, /route-local/);
   assert.match(srcdoc, /route-ferry/);
@@ -248,6 +253,7 @@ test("provides a navigable page for every workbook alternative", async () => {
     );
     assert.match(srcdoc, new RegExp(alternative.heading));
     assert.match(srcdoc, /"id": 22/);
+    assert.match(srcdoc, /"id": 23/);
     assert.match(srcdoc, /const transportSegments = \[/);
     assert.match(
       html,
