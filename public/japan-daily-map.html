@@ -2,7 +2,7 @@
 <html lang="fr-FR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src 'self' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Hong Kong et Japon 2026 — itinéraire jour par jour</title>
@@ -28,7 +28,7 @@
 :root{color-scheme:light dark;background:light-dark(rgb(255 255 255),rgb(24 24 24))}
 html,body{width:100%;height:100%;margin:0;overflow:hidden}
 body{box-sizing:border-box;background:inherit;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-iframe{display:block;width:100%;height:100vh;margin:0;border:0}
+iframe{display:block;width:100%;height:100vh;height:100dvh;margin:0;border:0}
 .route-switcher{position:fixed;top:14px;right:14px;z-index:20;color:#263044}
 .route-switcher details{position:relative}
 .route-switcher summary{display:grid;width:44px;height:44px;padding:0;place-items:center;list-style:none;cursor:pointer;border:1px solid #e2e7ef;border-radius:14px;background:#fff}
@@ -62,7 +62,7 @@ iframe{display:block;width:100%;height:100vh;margin:0;border:0}
 &lt;html lang=&quot;fr-FR&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
-&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
 &lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
 &lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'&quot;&gt;
 &lt;title&gt;Hong Kong et Japon 2026 — itinéraire jour par jour&lt;/title&gt;
@@ -1115,7 +1115,21 @@ html&gt;body{padding:0}&lt;/style&gt;
 &lt;/script&gt;
 
 &lt;div id=&quot;japan-daily-map&quot;&gt;
-  &lt;aside class=&quot;city-sidebar&quot; aria-label=&quot;Itinéraire par ville&quot;&gt;
+  &lt;aside class=&quot;city-sidebar&quot; data-mobile-sheet-state=&quot;normal&quot; aria-label=&quot;Itinéraire par ville&quot;&gt;
+    &lt;div class=&quot;mobile-sheet-chrome&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;mobile-sheet-handle&quot; data-mobile-sheet-action=&quot;cycle&quot; aria-label=&quot;Agrandir le menu&quot; aria-controls=&quot;japan-daily-map-city-list&quot; aria-expanded=&quot;true&quot;&gt;
+        &lt;span aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;div class=&quot;mobile-sheet-summary&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mobile-sheet-day-step&quot; data-mobile-progress-action=&quot;previous&quot; aria-label=&quot;Jour précédent&quot;&gt;‹&lt;/button&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mobile-sheet-current&quot; data-mobile-sheet-action=&quot;open&quot; aria-label=&quot;Ouvrir le programme du jour&quot;&gt;
+          &lt;span id=&quot;japan-mobile-sheet-day&quot;&gt;Jour 1&lt;/span&gt;
+          &lt;strong id=&quot;japan-mobile-sheet-stop&quot;&gt;Aéroport de Hong Kong&lt;/strong&gt;
+          &lt;small id=&quot;japan-mobile-sheet-date&quot;&gt;lun. 3 août&lt;/small&gt;
+        &lt;/button&gt;
+        &lt;button type=&quot;button&quot; class=&quot;mobile-sheet-day-step&quot; data-mobile-progress-action=&quot;next&quot; aria-label=&quot;Jour suivant&quot;&gt;›&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
     &lt;header class=&quot;city-sidebar-header&quot;&gt;
       &lt;div class=&quot;sidebar-eyebrow&quot;&gt;Hong Kong + Japon • 23 jours • 2 voyageurs&lt;/div&gt;
       &lt;h1&gt;Hong Kong et Japon, jour par jour&lt;/h1&gt;
@@ -1207,6 +1221,10 @@ html&gt;body{padding:0}&lt;/style&gt;
     border-right: 1px solid var(--trip-border);
     background: var(--trip-sidebar);
     box-shadow: none;
+  }
+
+  #japan-daily-map .mobile-sheet-chrome {
+    display: none;
   }
 
   #japan-daily-map .city-sidebar-header {
@@ -2472,6 +2490,228 @@ html&gt;body{padding:0}&lt;/style&gt;
       bottom: 7.1rem;
     }
   }
+
+  @media (max-width: 680px) {
+    #japan-daily-map {
+      position: relative;
+      display: block;
+      height: 100dvh;
+      min-height: 0;
+      overflow: hidden;
+      background: #fbfcfe;
+    }
+
+    #japan-daily-map .map-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      border-radius: 0;
+    }
+
+    #japan-daily-map .city-sidebar {
+      position: absolute;
+      right: 0.5rem;
+      bottom: max(0.5rem, env(safe-area-inset-bottom));
+      left: 0.5rem;
+      z-index: 8;
+      width: auto;
+      height: clamp(360px, 56dvh, 560px);
+      min-height: 0;
+      overflow: hidden;
+      border: 0;
+      border-radius: 28px;
+      background: #6373eb;
+      box-shadow: 0 14px 38px rgba(35, 47, 92, 0.24);
+      transition:
+        height 360ms cubic-bezier(0.22, 0.72, 0, 1),
+        inset 360ms cubic-bezier(0.22, 0.72, 0, 1),
+        border-radius 360ms cubic-bezier(0.22, 0.72, 0, 1);
+    }
+
+    #japan-daily-map .city-sidebar[data-mobile-sheet-state=&quot;minimized&quot;] {
+      height: calc(92px + env(safe-area-inset-bottom));
+      border-radius: 26px;
+    }
+
+    #japan-daily-map .city-sidebar[data-mobile-sheet-state=&quot;expanded&quot;] {
+      top: max(0.5rem, env(safe-area-inset-top));
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: auto;
+      border-radius: 30px 30px 0 0;
+    }
+
+    #japan-daily-map .city-sidebar[data-mobile-sheet-state=&quot;expanded&quot;] .mobile-sheet-handle {
+      height: 3.4rem;
+    }
+
+    #japan-daily-map .city-sidebar.is-mobile-sheet-dragging {
+      top: auto;
+      bottom: max(0.5rem, env(safe-area-inset-bottom));
+      height: var(--mobile-sheet-drag-height);
+      border-radius: 28px;
+      transition: none;
+      user-select: none;
+    }
+
+    #japan-daily-map .mobile-sheet-chrome {
+      position: relative;
+      z-index: 2;
+      display: block;
+      flex: 0 0 auto;
+      padding: 0 0.72rem;
+      background: #6373eb;
+    }
+
+    #japan-daily-map .mobile-sheet-handle {
+      display: grid;
+      width: 100%;
+      height: 1.7rem;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      color: inherit;
+      background: transparent;
+      cursor: ns-resize;
+      touch-action: none;
+    }
+
+    #japan-daily-map .mobile-sheet-handle span {
+      width: 2.7rem;
+      height: 0.3rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.62);
+    }
+
+    #japan-daily-map .mobile-sheet-handle:focus-visible,
+    #japan-daily-map .mobile-sheet-current:focus-visible,
+    #japan-daily-map .mobile-sheet-day-step:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 2px;
+    }
+
+    #japan-daily-map .mobile-sheet-summary {
+      display: grid;
+      grid-template-columns: 2.55rem minmax(0, 1fr) 2.55rem;
+      align-items: center;
+      gap: 0.42rem;
+      min-height: 3.85rem;
+      padding-bottom: 0.6rem;
+    }
+
+    #japan-daily-map .mobile-sheet-day-step {
+      display: grid;
+      width: 2.55rem;
+      height: 2.55rem;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      color: #4355c2;
+      background: #f4f6ff;
+      font: inherit;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    #japan-daily-map .mobile-sheet-day-step:disabled {
+      opacity: 0.38;
+    }
+
+    #japan-daily-map .mobile-sheet-current {
+      display: grid;
+      min-width: 0;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.08rem 0.5rem;
+      align-items: baseline;
+      padding: 0.25rem 0.35rem;
+      border: 0;
+      color: #ffffff;
+      background: transparent;
+      font: inherit;
+      text-align: left;
+    }
+
+    #japan-daily-map .mobile-sheet-current span {
+      color: #dfe3ff;
+      font-size: calc(var(--font-size-base) * 0.73);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    #japan-daily-map .mobile-sheet-current strong {
+      min-width: 0;
+      overflow: hidden;
+      color: #ffffff;
+      font-size: calc(var(--font-size-base) * 1.02);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    #japan-daily-map .mobile-sheet-current small {
+      grid-column: 1 / -1;
+      overflow: hidden;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: calc(var(--font-size-base) * 0.72);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    #japan-daily-map .city-sidebar-header {
+      padding: 0.12rem 0.85rem 0.68rem;
+      border-bottom-color: rgba(255, 255, 255, 0.2);
+    }
+
+    #japan-daily-map .sidebar-eyebrow,
+    #japan-daily-map .city-sidebar h1,
+    #japan-daily-map .city-sidebar-header &gt; p,
+    #japan-daily-map .route-key {
+      display: none;
+    }
+
+    #japan-daily-map .sidebar-order-switch {
+      margin-top: 0;
+    }
+
+    #japan-daily-map .city-bubble-list {
+      overscroll-behavior: contain;
+      padding: 0.42rem 0.64rem calc(0.9rem + env(safe-area-inset-bottom));
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #japan-daily-map .city-sidebar[data-mobile-sheet-state=&quot;minimized&quot;] .city-sidebar-header,
+    #japan-daily-map .city-sidebar[data-mobile-sheet-state=&quot;minimized&quot;] .city-bubble-list,
+    #japan-daily-map .city-sidebar[data-mobile-sheet-state=&quot;minimized&quot;] .map-status {
+      display: none;
+    }
+
+    #japan-daily-map .city-sidebar[data-mobile-sheet-state=&quot;minimized&quot;] .mobile-sheet-summary {
+      min-height: 3.6rem;
+      padding-bottom: calc(0.45rem + env(safe-area-inset-bottom));
+    }
+
+    #japan-daily-map .trip-progress,
+    #japan-daily-map .map-gesture-hint,
+    #japan-daily-map .map-legend {
+      display: none;
+    }
+
+    #japan-daily-map .map-toolbar {
+      top: max(0.5rem, env(safe-area-inset-top));
+      right: 0.5rem;
+    }
+  }
+
+  @media (max-width: 680px) and (prefers-reduced-motion: reduce) {
+    #japan-daily-map .city-sidebar {
+      transition: none;
+    }
+  }
 &lt;/style&gt;
 
 &lt;script type=&quot;module&quot;&gt;
@@ -2491,6 +2731,14 @@ html&gt;body{padding:0}&lt;/style&gt;
   const previousProgressButton = root.querySelector(&quot;[data-progress-action='previous']&quot;);
   const nextProgressButton = root.querySelector(&quot;[data-progress-action='next']&quot;);
   const sidebarOrderButtons = [...root.querySelectorAll(&quot;[data-sidebar-order]&quot;)];
+  const citySidebar = root.querySelector(&quot;.city-sidebar&quot;);
+  const mobileSheetHandle = root.querySelector(&quot;.mobile-sheet-handle&quot;);
+  const mobileSheetCurrent = root.querySelector(&quot;.mobile-sheet-current&quot;);
+  const mobileSheetDay = document.getElementById(&quot;japan-mobile-sheet-day&quot;);
+  const mobileSheetStop = document.getElementById(&quot;japan-mobile-sheet-stop&quot;);
+  const mobileSheetDate = document.getElementById(&quot;japan-mobile-sheet-date&quot;);
+  const previousMobileDayButton = root.querySelector(&quot;[data-mobile-progress-action='previous']&quot;);
+  const nextMobileDayButton = root.querySelector(&quot;[data-mobile-progress-action='next']&quot;);
   const ns = &quot;http://www.w3.org/2000/svg&quot;;
 
   const days = [
@@ -3061,6 +3309,9 @@ html&gt;body{padding:0}&lt;/style&gt;
   let expandedId = &quot;hong-kong&quot;;
   let currentDayId = days[0].id;
   let sidebarOrder = &quot;cities&quot;;
+  let mobileSheetState = &quot;normal&quot;;
+  let mobileSheetGesture = null;
+  let suppressMobileSheetClick = false;
   let resizeFrame = null;
   let mapViewport = null;
   let mapWidth = 736;
@@ -3235,11 +3486,16 @@ html&gt;body{padding:0}&lt;/style&gt;
     progressDay.textContent = `Jour ${day.id}`;
     progressDate.textContent = `${day.date} · ${stop?.name || day.area}`;
     progressDate.title = day.area;
+    mobileSheetDay.textContent = `Jour ${day.id}`;
+    mobileSheetStop.textContent = stop?.name || day.area;
+    mobileSheetDate.textContent = day.date;
     const percent = progressPercent(day.id);
     progressFill.style.width = `${percent}%`;
     progressFill.setAttribute(&quot;aria-valuenow&quot;, String(day.id));
     previousProgressButton.disabled = day.id === days[0].id;
     nextProgressButton.disabled = day.id === days.at(-1).id;
+    previousMobileDayButton.disabled = day.id === days[0].id;
+    nextMobileDayButton.disabled = day.id === days.at(-1).id;
     progressCheckpoints.querySelectorAll(&quot;.trip-progress-checkpoint&quot;).forEach((checkpoint) =&gt; {
       const checkpointDay = Number(checkpoint.dataset.dayId);
       checkpoint.classList.toggle(&quot;is-reached&quot;, checkpointDay &lt;= day.id);
@@ -3284,6 +3540,63 @@ html&gt;body{padding:0}&lt;/style&gt;
       focusMap: true,
       scrollDay: true
     });
+  }
+
+  function mobileSheetSnapHeights() {
+    const viewportHeight = root.clientHeight || globalThis.innerHeight || 760;
+    return {
+      minimized: 92,
+      normal: Math.max(360, Math.min(560, viewportHeight * 0.56)),
+      expanded: Math.max(420, viewportHeight - 8)
+    };
+  }
+
+  function setMobileSheetState(nextState) {
+    if (![&quot;minimized&quot;, &quot;normal&quot;, &quot;expanded&quot;].includes(nextState)) return;
+    mobileSheetState = nextState;
+    citySidebar.dataset.mobileSheetState = nextState;
+    citySidebar.classList.remove(&quot;is-mobile-sheet-dragging&quot;);
+    citySidebar.style.removeProperty(&quot;--mobile-sheet-drag-height&quot;);
+    const isOpen = nextState !== &quot;minimized&quot;;
+    mobileSheetHandle.setAttribute(&quot;aria-expanded&quot;, String(isOpen));
+    mobileSheetHandle.setAttribute(
+      &quot;aria-label&quot;,
+      nextState === &quot;minimized&quot;
+        ? &quot;Ouvrir le menu&quot;
+        : nextState === &quot;normal&quot;
+          ? &quot;Agrandir le menu&quot;
+          : &quot;Réduire le menu&quot;
+    );
+  }
+
+  function closestMobileSheetState(height) {
+    return Object.entries(mobileSheetSnapHeights())
+      .sort((first, second) =&gt; Math.abs(first[1] - height) - Math.abs(second[1] - height))[0][0];
+  }
+
+  function endMobileSheetGesture(event) {
+    if (!mobileSheetGesture || event.pointerId !== mobileSheetGesture.pointerId) return;
+    const gestureData = mobileSheetGesture;
+    const deltaY = event.clientY - gestureData.startY;
+    const duration = Math.max(performance.now() - gestureData.startedAt, 1);
+    const velocity = deltaY / duration;
+    const currentHeight = gestureData.startHeight - deltaY;
+    const snapOrder = [&quot;minimized&quot;, &quot;normal&quot;, &quot;expanded&quot;];
+    let nextState = closestMobileSheetState(currentHeight);
+    const currentIndex = snapOrder.indexOf(mobileSheetState);
+    if (Math.abs(deltaY) &gt; 28 || Math.abs(velocity) &gt; 0.32) {
+      const direction = deltaY &lt; 0 ? 1 : -1;
+      nextState = snapOrder[Math.max(0, Math.min(snapOrder.length - 1, currentIndex + direction))];
+    }
+    suppressMobileSheetClick = Math.abs(deltaY) &gt; 5;
+    mobileSheetGesture = null;
+    setMobileSheetState(nextState);
+    if (mobileSheetHandle.hasPointerCapture(event.pointerId)) {
+      mobileSheetHandle.releasePointerCapture(event.pointerId);
+    }
+    if (suppressMobileSheetClick) {
+      globalThis.setTimeout(() =&gt; { suppressMobileSheetClick = false; }, 0);
+    }
   }
 
   function buildProgressTimeline() {
@@ -3492,6 +3805,46 @@ html&gt;body{padding:0}&lt;/style&gt;
   resetMapButton.addEventListener(&quot;click&quot;, resetViewport);
   previousProgressButton.addEventListener(&quot;click&quot;, () =&gt; stepProgressDay(-1));
   nextProgressButton.addEventListener(&quot;click&quot;, () =&gt; stepProgressDay(1));
+  previousMobileDayButton.addEventListener(&quot;click&quot;, () =&gt; stepProgressDay(-1));
+  nextMobileDayButton.addEventListener(&quot;click&quot;, () =&gt; stepProgressDay(1));
+  mobileSheetCurrent.addEventListener(&quot;click&quot;, () =&gt; {
+    if (mobileSheetState === &quot;minimized&quot;) setMobileSheetState(&quot;normal&quot;);
+  });
+  mobileSheetHandle.addEventListener(&quot;click&quot;, () =&gt; {
+    if (suppressMobileSheetClick) return;
+    setMobileSheetState(
+      mobileSheetState === &quot;minimized&quot;
+        ? &quot;normal&quot;
+        : mobileSheetState === &quot;normal&quot;
+          ? &quot;expanded&quot;
+          : &quot;normal&quot;
+    );
+  });
+  mobileSheetHandle.addEventListener(&quot;pointerdown&quot;, (event) =&gt; {
+    if (!globalThis.matchMedia(&quot;(max-width: 680px)&quot;).matches || event.button !== 0) return;
+    const snapHeights = mobileSheetSnapHeights();
+    mobileSheetGesture = {
+      pointerId: event.pointerId,
+      startY: event.clientY,
+      startHeight: snapHeights[mobileSheetState],
+      startedAt: performance.now()
+    };
+    suppressMobileSheetClick = false;
+    mobileSheetHandle.setPointerCapture(event.pointerId);
+    citySidebar.classList.add(&quot;is-mobile-sheet-dragging&quot;);
+    citySidebar.style.setProperty(&quot;--mobile-sheet-drag-height&quot;, `${mobileSheetGesture.startHeight}px`);
+  });
+  mobileSheetHandle.addEventListener(&quot;pointermove&quot;, (event) =&gt; {
+    if (!mobileSheetGesture || event.pointerId !== mobileSheetGesture.pointerId) return;
+    const snapHeights = mobileSheetSnapHeights();
+    const nextHeight = Math.max(
+      snapHeights.minimized,
+      Math.min(snapHeights.expanded, mobileSheetGesture.startHeight + mobileSheetGesture.startY - event.clientY)
+    );
+    citySidebar.style.setProperty(&quot;--mobile-sheet-drag-height&quot;, `${nextHeight}px`);
+  });
+  mobileSheetHandle.addEventListener(&quot;pointerup&quot;, endMobileSheetGesture);
+  mobileSheetHandle.addEventListener(&quot;pointercancel&quot;, endMobileSheetGesture);
   document.addEventListener(&quot;keydown&quot;, (event) =&gt; {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     const target = event.target;
@@ -3999,7 +4352,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       });
       mapViewport.appendChild(markerGroup);
 
-      const legendGroup = svgElement(&quot;g&quot;, { &quot;aria-hidden&quot;: &quot;true&quot; });
+      const legendGroup = svgElement(&quot;g&quot;, { class: &quot;map-legend&quot;, &quot;aria-hidden&quot;: &quot;true&quot; });
       addLegend(legendGroup);
       svg.appendChild(legendGroup);
 

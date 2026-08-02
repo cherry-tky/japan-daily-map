@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const expectedSha256 =
-  "498fbea3d8aa08f5542e54a8baa9933635f09d31a630417998b7151f4d3d5e51";
+  "765430160ddee378022f25142c9027931bfd506c1d644e3266a8f12312482b75";
 const visualizationUrl = new URL(
   "../public/japan-daily-map.html",
   import.meta.url,
@@ -265,6 +265,42 @@ test("adds a city-checkpoint progress bar driven by the travel day", async () =>
   assert.match(srcdoc, /\.trip-progress \{[\s\S]*?box-shadow: none/);
   assert.match(srcdoc, /\.trip-progress \{[\s\S]*?border: 0;[\s\S]*?background: transparent/);
   assert.match(srcdoc, /\.trip-progress-header button \{[\s\S]*?border: 0;[\s\S]*?border-radius: 999px/);
+});
+
+test("turns the phone sidebar into a solid three-position bottom sheet", async () => {
+  const html = await readFile(visualizationUrl, "utf8");
+  const srcdoc = decodeDataSrcdoc(html);
+
+  assert.match(html, /viewport-fit=cover/);
+  assert.match(html, /height:100vh;height:100dvh/);
+  assert.match(srcdoc, /data-mobile-sheet-state="normal"/);
+  assert.match(srcdoc, /class="mobile-sheet-handle"/);
+  assert.match(srcdoc, /aria-controls="japan-daily-map-city-list"/);
+  assert.match(srcdoc, /class="mobile-sheet-summary"/);
+  assert.match(srcdoc, /data-mobile-progress-action="previous"/);
+  assert.match(srcdoc, /data-mobile-progress-action="next"/);
+  assert.match(srcdoc, /@media \(max-width: 680px\)/);
+  assert.match(srcdoc, /data-mobile-sheet-state="minimized"/);
+  assert.match(srcdoc, /data-mobile-sheet-state="expanded"/);
+  assert.match(srcdoc, /height: clamp\(360px, 56dvh, 560px\)/);
+  assert.match(srcdoc, /height: calc\(92px \+ env\(safe-area-inset-bottom\)\)/);
+  assert.match(srcdoc, /overscroll-behavior: contain/);
+  assert.match(srcdoc, /-webkit-overflow-scrolling: touch/);
+  assert.match(srcdoc, /background: #6373eb/);
+  assert.match(srcdoc, /touch-action: none/);
+  assert.match(srcdoc, /\.map-legend \{[\s\S]*?display: none/);
+  assert.match(srcdoc, /function mobileSheetSnapHeights\(\)/);
+  assert.match(srcdoc, /function setMobileSheetState\(nextState\)/);
+  assert.match(srcdoc, /function closestMobileSheetState\(height\)/);
+  assert.match(srcdoc, /function endMobileSheetGesture\(event\)/);
+  assert.match(srcdoc, /const snapOrder = \["minimized", "normal", "expanded"\]/);
+  assert.match(srcdoc, /mobileSheetHandle\.addEventListener\("pointerdown"/);
+  assert.match(srcdoc, /mobileSheetHandle\.addEventListener\("pointermove"/);
+  assert.match(srcdoc, /mobileSheetHandle\.addEventListener\("pointerup", endMobileSheetGesture\)/);
+  assert.match(srcdoc, /mobileSheetCurrent\.addEventListener\("click"/);
+  assert.match(srcdoc, /previousMobileDayButton\.addEventListener\("click", \(\) => stepProgressDay\(-1\)\)/);
+  assert.match(srcdoc, /nextMobileDayButton\.addEventListener\("click", \(\) => stepProgressDay\(1\)\)/);
+  assert.doesNotMatch(srcdoc, /backdrop-filter:\s*blur/);
 });
 
 test("contains the complete 23-day Hong Kong and Japan route", async () => {
