@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const expectedSha256 =
-  "cdc09e986c79e321d363008b68ad54a150f16ada7f23abc25830ae1e580f6ce2";
+  "8436cbded7e85ce799e825f5735b78744e30ebf49b3cd85d77f9a2c40eeb89a1";
 const visualizationUrl = new URL(
   "../public/japan-daily-map.html",
   import.meta.url,
