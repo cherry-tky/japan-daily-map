@@ -30,6 +30,9 @@ jobs:
           mkdir -p _site
           cp -R public/. _site/
           cp _site/japan-daily-map.html _site/index.html
+          mkdir -p _site/japan-daily-map
+          cp -R public/. _site/japan-daily-map/
+          cp public/japan-daily-map.html _site/japan-daily-map/index.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
